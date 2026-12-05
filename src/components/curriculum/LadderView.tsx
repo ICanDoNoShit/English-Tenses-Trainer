@@ -67,6 +67,7 @@ export function LadderView() {
   const [statusMsg, setStatusMsg] = useState<string>('');
   const [theoryStep, setTheoryStep] = useState<CurriculumStep | null>(null);
   const [theoryTopicId, setTheoryTopicId] = useState<string>('');
+  const [showAllBadges, setShowAllBadges] = useState(false);
 
   useEffect(() => {
     void getAllQuestions().then(setQuestions);
@@ -353,21 +354,52 @@ export function LadderView() {
             <span className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300">
               👑 100% шагов: {perfectStepsCount} / {CURRICULUM_STEPS.length}
             </span>
-            {badges.map((b) => (
-              <span
-                key={b.id}
-                title={b.description}
-                className={`rounded-lg border px-2 py-1 text-[11px] font-medium ${
-                  b.unlocked
-                    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
-                    : 'border-slate-800 bg-slate-950/60 text-slate-500 opacity-60'
-                }`}
-              >
-                {b.icon} {b.title}
-              </span>
-            ))}
+            <button
+              type="button"
+              onClick={() => setShowAllBadges((v) => !v)}
+              className="rounded-lg border border-indigo-500/35 bg-indigo-500/15 px-2.5 py-1 text-[11px] font-semibold text-indigo-200 hover:border-indigo-400"
+            >
+              🏅 Награды: {badges.filter((b) => b.unlocked).length} / {badges.length}{' '}
+              {showAllBadges ? '▲' : '▼'}
+            </button>
+            {!showAllBadges &&
+              [...badges.filter((b) => b.unlocked), ...badges.filter((b) => !b.unlocked)]
+                .slice(0, 4)
+                .map((b) => (
+                  <span
+                    key={b.id}
+                    title={b.description}
+                    className={`rounded-lg border px-2 py-1 text-[11px] font-medium ${
+                      b.unlocked
+                        ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
+                        : 'border-slate-800 bg-slate-950/60 text-slate-500 opacity-60'
+                    }`}
+                  >
+                    {b.icon} {b.title}
+                  </span>
+                ))}
           </div>
         </div>
+
+        {showAllBadges && (
+          <div className="mt-3 grid gap-2 border-t border-slate-800/80 pt-3 sm:grid-cols-2 lg:grid-cols-4">
+            {badges.map((b) => (
+              <div
+                key={b.id}
+                className={`rounded-xl border p-2.5 text-xs ${
+                  b.unlocked
+                    ? 'border-emerald-500/40 bg-emerald-950/20 text-emerald-100'
+                    : 'border-slate-800 bg-slate-950/50 text-slate-500 opacity-70'
+                }`}
+              >
+                <p className="font-bold">
+                  {b.icon} {b.title}
+                </p>
+                <p className="mt-0.5 text-[11px] opacity-85">{b.description}</p>
+              </div>
+            ))}
+          </div>
+        )}
 
         {statusMsg && (
           <div className="mt-3 rounded-xl border border-indigo-400/30 bg-indigo-950/60 px-3.5 py-2 text-xs text-indigo-200">
