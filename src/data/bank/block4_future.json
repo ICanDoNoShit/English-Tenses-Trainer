@@ -273,12 +273,12 @@
     "level": "B1",
     "vibe": "gaming",
     "prompt": "Look at his health bar and zero mana — he ___ that boss fight.",
-    "options": ["isn't going to survive", "won't survive", "doesn't survive", "isn't surviving"],
+    "options": ["isn't going to survive", "didn't survive", "doesn't survive", "isn't surviving"],
     "correctIndex": 0,
-    "correctExplanation": "Прогноз, основанный на очевидных признаках в настоящем (Look at his health bar and zero mana), требует конструкции be going to.",
+    "correctExplanation": "Прогноз неизбежного исхода на основе очевидных признаков прямо сейчас (Look at his health bar and zero mana) требует конструкции be going to.",
     "optionExplanations": {
       "0": "Верно: видимые прямо сейчас доказательства неизбежного исхода требуют isn't going to survive.",
-      "1": "Won't используется для общего мнения без прямой опоры на видимые факты.",
+      "1": "Past Simple описывает уже завершённое событие в прошлом, а речь о текущем бое.",
       "2": "Present Simple описывает регулярные события, а не конкретный текущий бой.",
       "3": "Present Continuous не выражает прогноз по внешним признакам."
     }
@@ -371,8 +371,8 @@
     "level": "B2",
     "vibe": "youtube",
     "prompt": "Wait, ___ you ___ (really / delete) your whole VOD archive?",
-    "acceptedAnswers": ["are you really going to delete", "are / really going to delete"],
-    "explanation": "В вопросах с be going to порядок слов: Are + подлежащее + (really) + going to + глагол. Принимается как полный вопрос, так и заполнение двух пропусков."
+    "acceptedAnswers": ["are / really going to delete"],
+    "explanation": "В вопросах с be going to порядок слов: Are + подлежащее + (really) + going to + глагол: are / really going to delete."
   },
   {
     "id": "b4_gt_10",
@@ -619,7 +619,7 @@
     "level": "B2",
     "vibe": "tech",
     "prompt": "___ you ___ (pass) by the IT helpdesk on your way back from lunch?",
-    "acceptedAnswers": ["will you be passing", "will / be passing"],
+    "acceptedAnswers": ["will / be passing"],
     "explanation": "Вежливый вопрос о том, будет ли действие происходить по пути/в ходе обычных планов: Will you be passing...?"
   },
   {
@@ -863,8 +863,8 @@
     "level": "B2",
     "vibe": "university",
     "prompt": "I've already enrolled in the course, so I ___ (learn) Python this semester.",
-    "acceptedAnswers": ["'m going to learn", "am going to learn"],
-    "explanation": "Заранее принятое решение и сделанный шаг (already enrolled) требуют be going to: 'm going to learn / am going to learn."
+    "acceptedAnswers": ["'m going to learn", "am going to learn", "'m learning", "am learning", "'ll be learning", "will be learning"],
+    "explanation": "Заранее принятое решение и сделанный шаг (already enrolled) требуют be going to ('m going to learn / am going to learn), а для запланированного процесса в этом семестре также допустимы Present Continuous и Future Continuous."
   },
   {
     "id": "b4_mix_09",

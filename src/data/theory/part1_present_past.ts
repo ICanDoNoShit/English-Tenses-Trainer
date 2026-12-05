@@ -92,7 +92,7 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
           ru: 'Я монтирую ролики для YouTube по выходным (регулярная привычка).',
         },
         pairB: {
-          en: 'I’m editing a YouTube video right now, call you later.',
+          en: 'I’m editing a YouTube video right now; I’ll call you later.',
           ru: 'Я прямо сейчас монтирую ролик для YouTube, перезвоню позже.',
         },
       },
@@ -105,7 +105,7 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
           ru: 'Поезд отправляется в 7:45 утра (официальное расписание).',
         },
         pairB: {
-          en: 'Wait for me, I’ll grab a taxi and meet you at the station.',
+          en: 'Wait for me; I’ll grab a taxi and meet you at the station.',
           ru: 'Подожди меня, я вызову такси и встречу тебя на вокзале (решение сейчас).',
         },
       },
@@ -113,8 +113,8 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
     exceptionsAndNuancesRu: [
       'Окончание -s / -es в 3-м лице ед. ч. (he/she/it): после шипящих и -o пишем -es (watches, fixes, goes); согласная + y → -ies (tries, studies), но гласная + y → просто -s (plays, buys).',
       'Эмфатический do/does в утверждениях: «I DO like your idea!» или «He DOES work hard» — добавляет сильное эмоциональное ударение («Да правда же нравится!» / «Он реально пашет»).',
-      'Частая ошибка русскоязычных — забывать -s в длинных предложениях, где подлежащее далеко от глагола: «The guy who streams every night *plays* (не play) support».',
-      'Глаголы состояния (know, want, understand, believe) почти всегда идут в Present Simple, даже если речь о моменте «прямо сейчас»: «I don’t understand this meme» (не *I’m not understanding*).',
+      'Частая ошибка русскоязычных — забывать -s в длинных предложениях, где подлежащее далеко от глагола: «The guy who streams every night `plays` (не `play`) support».',
+      'Глаголы состояния (know, want, understand, believe) почти всегда идут в Present Simple, даже если речь о моменте «прямо сейчас»: «I don’t understand this meme» (❌ I’m not understanding).',
     ],
   },
 
@@ -134,7 +134,7 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
           },
           {
             en: 'Why are you whispering? Everyone in the dorm is already awake.',
-            ru: 'Почему ты шепчешься? В общаге уже все проснулись.',
+            ru: 'Почему ты шепчешь? В общаге уже все проснулись.',
           },
         ],
       },
@@ -231,7 +231,7 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
       'Глаголы-перевёртыши в Continuous: have = «принимать/проводить» (having lunch, having a great time), see = «встречаться» (I’m seeing my dentist / dating someone), taste/smell = «пробовать на вкус/нюхать» (She’s tasting the ramen), feel = «ощупывать» или подчёркивать текущее самочувствие (I’m feeling much better today).',
       'Орфография -ing: немая -e отпадает (make → making, но see → seeing); короткая ударная гласная + одна согласная удваивается (run → running, stop → stopping, но open → opening — ударение на первый слог); -ie меняется на -y (lie → lying, die → dying).',
       '«Be being + прилагательное» означает временное нетипичное поведение, а не черту характера: «You’re being toxic today» = «Ты сегодня ведёшь себя токсично (хотя обычно ты нормальный)».',
-      'Типичная ошибка — использовать Continuous с глаголами владения и чувств: нельзя говорить *I’m having a new iPhone* или *I’m knowing him*. Правильно: «I have a new iPhone» и «I know him».',
+      'Типичная ошибка — использовать Continuous с глаголами владения и чувств: нельзя говорить ❌ I’m having a new iPhone или ❌ I’m knowing him. Правильно: «I have a new iPhone» и «I know him».',
     ],
   },
 
@@ -348,7 +348,7 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
       '«Been to» vs «Gone to»: «She’s been to Tokyo» = она съездила в Токио и уже вернулась (жизненный опыт). «She’s gone to Tokyo» = она уехала в Токио и сейчас там (или в пути).',
       'Позиция маркеров: just и already обычно стоят между have/has и V3 («I’ve already seen it»), а yet — в самом конце вопросов и отрицаний («Have you finished yet?» / «Not yet»).',
       'В американском английском в разговорной речи с just, already, yet нередко используют Past Simple («Did you eat yet?»), но на экзаменах и в стандарте B2–C1 ожидается Present Perfect («Have you eaten yet?»).',
-      'После конструкции «It’s the first / second time…» почти всегда идёт Present Perfect: «It’s the first time I’ve ever tried VR» (не *I try* или *I tried*).',
+      'После конструкции «It’s the first / second time…» почти всегда идёт Present Perfect: «It’s the first time I’ve ever tried VR» (❌ I try / ❌ I tried).',
     ],
   },
 
@@ -447,9 +447,9 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
       },
     ],
     exceptionsAndNuancesRu: [
-      'Глаголы состояния (know, believe, own, hate, understand) НЕ ставятся в Present Perfect Continuous! Нельзя сказать *I’ve been knowing him for 5 years* — только «I’ve known him for 5 years».',
+      'Глаголы состояния (know, believe, own, hate, understand) НЕ ставятся в Present Perfect Continuous! Нельзя сказать ❌ I’ve been knowing him for 5 years — только «I’ve known him for 5 years».',
       'Глаголы live и work могут использоваться в обеих формах (have lived / have been living) почти без разницы, но Continuous звучит чуть более временно и живо, а Simple — более постоянно.',
-      'В отрицаниях Present Perfect Continuous звучит редко и неестественно для обозначения «я давно этого не делал»: вместо *I haven’t been playing CS for a year* носители скажут «I haven’t played CS for a year» (Present Perfect).',
+      'В отрицаниях Present Perfect Continuous звучит редко и неестественно для обозначения «я давно этого не делал»: вместо ❌ I haven’t been playing CS for a year носители скажут «I haven’t played CS for a year» (Present Perfect).',
       'В живой речи «have been» и «has been» почти всегда стягиваются: I’ve been (/aɪv bɪn/), she’s been (/ʃiːz bɪn/). Не путайте «she’s been» (she has been) с «she’s» (she is).',
     ],
   },
@@ -549,9 +549,9 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
       },
     ],
     exceptionsAndNuancesRu: [
-      'В вопросах и отрицаниях с did / didn’t смысловой глагол возвращается в начальную форму (V1): «Did you *go*?» (не *Did you went?*), «I didn’t *know*» (не *didn’t knew*).',
+      'В вопросах и отрицаниях с did / didn’t смысловой глагол возвращается в начальную форму (V1): «Did you `go`?» (❌ Did you went?), «I didn’t `know`» (❌ didn’t knew).',
       'Орфография -ed: согласная + y → -ied (tried, studied), но гласная + y → -ed (played); удвоение конечной согласной в ударном закрытом слоге (stopped, planned, но visited).',
-      'Вопросы к подлежащему обходятся без did: «Who *broke* the build?» (а не *Who did break?*), «What *happened* in the last episode?».',
+      'Вопросы к подлежащему обходятся без did: «Who `broke` the build?» (❌ Who did break?), «What `happened` in the last episode?».',
       'Уточнение времени в прошлом всегда требует Past Simple, даже если период кажется недавним: «in the morning» (если уже вечер) или «just now» («минуту назад») чаще идут в Past Simple.',
     ],
   },
@@ -597,7 +597,7 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
           'Когда два длительных действия идут синхронно бок о бок в один и тот же период прошлого.',
         examples: [
           {
-            en: 'While I was rendering the video, my laptop fans were sounding like a jet engine.',
+            en: 'While I was rendering the video, my laptop fans were roaring like a jet engine.',
             ru: 'Пока я рендерил видео, кулеры ноута гудели как реактивный двигатель.',
           },
           {
@@ -639,7 +639,7 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
     ],
     contrasts: [
       {
-        vsTitleRu: 'Past Continuous vs Past Simple (просто длительность vs стоп-кадр)',
+        vsTitleRu: 'Past Simple vs Past Continuous (просто длительность vs стоп-кадр)',
         explanationRu:
           'Слова «5 hours» или «2 years» сами по себе НЕ делают время Continuous. Если вы подводите итог, сколько длилось действие — это Past Simple. Continuous нужен, если вы погружаетесь внутрь процесса (или подчёркиваете, что всё время было занято им).',
         pairA: {
@@ -666,9 +666,9 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
       },
     ],
     exceptionsAndNuancesRu: [
-      'НЕ путайте длительность с процессом: «I lived in Moscow for 10 years» (Past Simple — факт), а не *I was living for 10 years*. Continuous с «all day / all evening» допустим только тогда, когда вы хотите подчеркнуть непрерывную суету и атмосферу («I was working all day and didn’t even check my phone»).',
-      'Глаголы состояния (know, want, believe, have = владеть) не ставятся в Past Continuous, даже если ситуация была «в моменте»: «When I saw him, I *knew* (не *was knowing*) something was wrong».',
-      '«When» обычно стоит перед коротким действием (Past Simple), а «While» — перед длительным (Past Continuous). Ставить «while» перед мгновенным действием вроде *while the glass broke* — ошибка.',
+      'НЕ путайте длительность с процессом: «I lived in Moscow for 10 years» (Past Simple — факт), а не ❌ I was living for 10 years. Continuous с «all day / all evening» допустим только тогда, когда вы хотите подчеркнуть непрерывную суету и атмосферу («I was working all day and didn’t even check my phone»).',
+      'Глаголы состояния (know, want, believe, have = владеть) не ставятся в Past Continuous, даже если ситуация была «в моменте»: «When I saw him, I `knew` (❌ was knowing) something was wrong».',
+      '«When» обычно стоит перед коротким действием (Past Simple), а «While» — перед длительным (Past Continuous). Ставить «while» перед мгновенным действием вроде ❌ while the glass broke — ошибка.',
       'Если в прошлом два коротких действия произошли одновременно или одно за другим, оба идут в Past Simple: «I clicked the link and the page froze».',
     ],
   },

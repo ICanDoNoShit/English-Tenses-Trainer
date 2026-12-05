@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { getAllErrorLogs, getAllJournalEntries, getAllQuestions, getAllSrsRecords } from '../services/db';
+import { getAllErrorLogs, getAllJournalEntries, getAllQuestions } from '../services/db';
 import {
   loadGroqKeys,
   loadSettings,
@@ -31,6 +31,8 @@ export interface SessionReward {
 }
 
 export interface PracticeSession {
+  runId: string;
+  summaryRecorded?: boolean;
   title: string;
   topics: TopicId[];
   questions: StoredQuestion[];
@@ -51,6 +53,8 @@ export interface PracticeSession {
 
 type StartSessionInput = Omit<
   PracticeSession,
+  | 'runId'
+  | 'summaryRecorded'
   | 'currentIndex'
   | 'correctCount'
   | 'answeredCount'
@@ -95,6 +99,17 @@ interface AppState {
   setCheatSheetOpen: (open: boolean) => void;
 }
 
+function getLocalDateKey(date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function createRunId(): string {
+  return `run_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
 function applyThemeToDom(theme: 'dark' | 'light') {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
@@ -130,7 +145,6 @@ export const useAppStore = create<AppState>((set, get) => ({
       getDueSrsQuestionIds(),
       getAllJournalEntries(),
       getAllErrorLogs(),
-      getAllSrsRecords(),
     ]);
     set({
       questionsCount: questions.length,
@@ -202,7 +216,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   recordTopicAttempt: (topics, isCorrect, mode) => {
     const current = get().settings;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getLocalDateKey();
     const updatedStats = { ...current.topicStats };
     for (const t of topics) {
       const prev = updatedStats[t] ?? { attempts: 0, correct: 0, lastPracticedAt: 0 };
@@ -224,7 +238,9 @@ export const useAppStore = create<AppState>((set, get) => ({
 
     let streakDays = current.streakDays;
     if (current.lastPracticeDate !== today) {
-      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const yesterdayDate = new Date();
+      yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+      const yesterday = getLocalDateKey(yesterdayDate);
       streakDays = current.lastPracticeDate === yesterday ? streakDays + 1 : 1;
     }
 
@@ -233,6 +249,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       topicStats: updatedStats,
       modeStats: updatedModes,
       streakDays,
+      bestStreakDays: Math.max(current.bestStreakDays ?? 0, streakDays),
       lastPracticeDate: today,
     };
     saveSettings(next);
@@ -243,6 +260,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({
       session: {
         ...session,
+        runId: createRunId(),
+        summaryRecorded: false,
         currentIndex: 0,
         correctCount: 0,
         answeredCount: 0,
@@ -297,14 +316,29 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   overrideAnswerToCorrect: (topics, mode) => {
     const s = get().session;
+    let deltaXp = 0;
     if (s) {
-      set({
-        session: {
-          ...s,
-          correctCount: Math.min(s.answeredCount, s.correctCount + 1),
-          comboStreak: s.infiniteMode ? (s.comboStreak ?? 0) + 1 : s.comboStreak,
-        },
-      });
+      if (s.infiniteMode) {
+        const nextCombo = (s.comboStreak ?? 0) + 1;
+        const nextBestCombo = Math.max(s.bestCombo ?? 0, nextCombo);
+        deltaXp = 10 + (nextCombo % 5 === 0 ? 15 : 0);
+        set({
+          session: {
+            ...s,
+            correctCount: Math.min(s.answeredCount, s.correctCount + 1),
+            comboStreak: nextCombo,
+            bestCombo: nextBestCombo,
+            infiniteEarnedXp: (s.infiniteEarnedXp ?? 0) + deltaXp,
+          },
+        });
+      } else {
+        set({
+          session: {
+            ...s,
+            correctCount: Math.min(s.answeredCount, s.correctCount + 1),
+          },
+        });
+      }
     }
     const current = get().settings;
     const updatedStats = { ...current.topicStats };
@@ -328,6 +362,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       ...current,
       topicStats: updatedStats,
       modeStats: updatedModes,
+      xp: (current.xp ?? 0) + deltaXp,
     };
     saveSettings(next);
     set({ settings: next });
@@ -350,6 +385,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   recordCompletedSession: (entry, stepId) => {
     const current = get().settings;
     const activeSession = get().session;
+    if (activeSession?.summaryRecorded) return;
     const history = [...(current.sessionHistory ?? []), entry].slice(-30);
 
     if (activeSession?.infiniteMode) {
@@ -363,6 +399,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         settings: next,
         session: {
           ...activeSession,
+          summaryRecorded: true,
           lastSessionReward: { earnedXp, isNewRecord: false, isFirstPerfect: false },
         },
       });
@@ -414,6 +451,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       session: activeSession
         ? {
             ...activeSession,
+            summaryRecorded: true,
             lastSessionReward: { earnedXp, isNewRecord, isFirstPerfect },
           }
         : null,
@@ -426,6 +464,8 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({
       session: {
         ...s,
+        runId: createRunId(),
+        summaryRecorded: false,
         questions: [...s.questions].sort(() => Math.random() - 0.5),
         currentIndex: 0,
         correctCount: 0,

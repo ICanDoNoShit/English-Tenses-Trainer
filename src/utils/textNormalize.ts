@@ -7,7 +7,7 @@
 export function normalizeClozeText(input: string): string {
   let text = input
     .toLowerCase()
-    .replace(/[’`]/g, "'")
+    .replace(/[’‘`]/g, "'")
     .replace(/\s*\/\s*/g, ' / ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -17,10 +17,15 @@ export function normalizeClozeText(input: string): string {
 
   // Expand ONLY unambiguous contractions
   text = text
+    .replace(/\bcan not\b/g, 'cannot')
     .replace(/\bwon't\b/g, 'will not')
     .replace(/\bcan't\b/g, 'cannot')
     .replace(/\bshan't\b/g, 'shall not')
     .replace(/([a-z]+)n't\b/g, '$1 not')
+    .replace(/(^|\/\s*)'m\b/g, '$1am')
+    .replace(/(^|\/\s*)'ve\b/g, '$1have')
+    .replace(/(^|\/\s*)'ll\b/g, '$1will')
+    .replace(/(^|\/\s*)'re\b/g, '$1are')
     .replace(/\bi'm\b/g, 'i am')
     .replace(/([a-z]+)'ve\b/g, '$1 have')
     .replace(/([a-z]+)'ll\b/g, '$1 will')

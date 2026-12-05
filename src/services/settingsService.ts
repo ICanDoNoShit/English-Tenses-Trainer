@@ -2,7 +2,7 @@ import type { AppSettings, GroqKeyRecord } from '../types/storage';
 
 const SETTINGS_KEY = 'tense_lab_settings_v1';
 const GROQ_KEYS_KEY = 'tense_lab_groq_keys_v1';
-const RESET_1_1_1_2_FLAG = 'tense_lab_reset_1_1_1_2_v2';
+const LAST_KEY_INDEX_KEY = 'tense_lab_last_key_idx_v1';
 
 export const AVAILABLE_GROQ_MODELS = [
   { id: 'openai/gpt-oss-120b', label: 'OpenAI GPT-OSS 120B (рекомендуется)' },
@@ -54,28 +54,6 @@ export function loadSettings(): AppSettings {
       saveSettings(result);
     }
 
-    // One-time reset of Step 1.1 & 1.2 progress
-    if (!localStorage.getItem(RESET_1_1_1_2_FLAG)) {
-      localStorage.setItem(RESET_1_1_1_2_FLAG, '1');
-      const nextMastery = { ...result.stepMastery };
-      let changed = false;
-      for (const stepId of ['step_1_1', 'step_1_2']) {
-        const m = nextMastery[stepId];
-        if (m || result.completedStepIds.includes(stepId)) {
-          delete nextMastery[stepId];
-          result.completedStepIds = result.completedStepIds.filter((id) => id !== stepId);
-          if (m && m.perfectRuns > 0) {
-            result.xp = Math.max(0, result.xp - 75);
-          }
-          changed = true;
-        }
-      }
-      if (changed) {
-        result.stepMastery = nextMastery;
-        saveSettings(result);
-      }
-    }
-
     return result;
   } catch {
     return { ...DEFAULT_SETTINGS };
@@ -84,6 +62,25 @@ export function loadSettings(): AppSettings {
 
 export function saveSettings(settings: AppSettings): void {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+}
+
+export function loadLastKeyIndex(): number {
+  try {
+    const raw = localStorage.getItem(LAST_KEY_INDEX_KEY);
+    if (raw === null) return 0;
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function saveLastKeyIndex(index: number): void {
+  try {
+    localStorage.setItem(LAST_KEY_INDEX_KEY, String(Math.max(0, Math.floor(index))));
+  } catch {
+    // ignore storage errors
+  }
 }
 
 export function getActiveGroqModel(settings: AppSettings): string {

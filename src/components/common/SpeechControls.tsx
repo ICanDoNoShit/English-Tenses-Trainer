@@ -1,13 +1,20 @@
 import { Mic, MicOff, Volume2 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   isSpeechRecognitionSupported,
   isSpeechSynthesisSupported,
   speakEnglish,
   startEnglishDictation,
+  stopEnglishSpeech,
 } from '../../services/speechService';
 
 export function TTSButton({ text, label = 'Озвучить' }: { text: string; label?: string }) {
+  useEffect(() => {
+    return () => {
+      stopEnglishSpeech();
+    };
+  }, []);
+
   if (!isSpeechSynthesisSupported() || !text.trim()) return null;
   return (
     <button
@@ -32,6 +39,12 @@ export function MicButton({
   const [listening, setListening] = useState(false);
   const stopRef = useRef<(() => void) | null>(null);
   const supported = isSpeechRecognitionSupported();
+
+  useEffect(() => {
+    return () => {
+      stopRef.current?.();
+    };
+  }, []);
 
   const handleToggle = () => {
     if (!supported) {

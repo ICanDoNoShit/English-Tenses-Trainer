@@ -206,7 +206,7 @@ export const TOPIC_THEORY: Record<string, TopicTheory> = {
     whenToUse: [
       {
         scenarioRu: 'Процесс начался в прошлом и продолжается прямо сейчас',
-        exampleEn: 'I’ve been learning English passively for years, now I’m training writing.',
+        exampleEn: 'I’ve been learning English passively for years; now I’m practicing writing.',
         translationRu: 'Я пассивно учу английский уже много лет, а теперь тренирую письмо.',
       },
       {
@@ -397,7 +397,7 @@ export const TOPIC_THEORY: Record<string, TopicTheory> = {
       {
         wrongEn: 'Call me when you will get home.',
         rightEn: 'Call me when you get home.',
-        whyRu: 'В придаточных времени и условия (after when, if, until, as soon as) будущее выражается через Present Simple, без will!',
+        whyRu: 'В придаточных времени и условия (после when, if, until, as soon as) будущее выражается через Present Simple, без will!',
       },
     ],
     markersRu: 'I think, probably, maybe, I promise, right now (решение).',
@@ -765,8 +765,8 @@ export const TOPIC_THEORY: Record<string, TopicTheory> = {
       'В английском пассив очень любят в новостях, описании багов, патчей и историй, когда исполнитель неизвестен или неважен. Время меняется только в глаголе be, а смысловой глагол всегда замирает в V3.',
     formulas: {
       pos: 'be (в нужном времени) + V3',
-      neg: 'be + not + V3',
-      q: 'Aux + S + be + V3?',
+      neg: 'S + be (в нужном времени) + not + V3 (в Perfect/Future: Aux + not + be/been + V3)',
+      q: 'Be / Aux + S + (be/been) + V3? (Is it fixed? / Was it fixed? / Has it been fixed?)',
     },
     whenToUse: [
       {
@@ -804,8 +804,8 @@ export const TOPIC_THEORY: Record<string, TopicTheory> = {
     whenToUse: [
       {
         scenarioRu: 'Глаголы со сменой смысла: stop, remember, forget, try',
-        exampleEn: 'I stopped scrolling Twitter (бросил) vs I stopped to check my phone (остановился, чтобы проверить).',
-        translationRu: 'Перестал скроллить vs остановился, чтобы проверить телефон.',
+        exampleEn: 'I stopped scrolling Twitter vs I stopped to check my phone.',
+        translationRu: 'Я перестал скроллить Twitter (бросил) vs я остановился, чтобы проверить телефон (сделал паузу ради другого дела).',
       },
       {
         scenarioRu: 'После предлогов (about, in, of, without, before) — ВСЕГДА герундий (-ing)',
@@ -850,7 +850,7 @@ export const TOPIC_THEORY: Record<string, TopicTheory> = {
       {
         wrongEn: 'Despite it was raining, we went out.',
         rightEn: 'Despite the rain, we went out. / Although it was raining, we went out.',
-        whyRu: 'После despite нельзя ставить целое придаточное с глаголом (unless добавить the fact that).',
+        whyRu: 'После despite нельзя ставить целое придаточное с глаголом (если только не добавить the fact that).',
       },
     ],
     markersRu: 'although, even though, despite, however, meanwhile, in case, unless.',

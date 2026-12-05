@@ -1,5 +1,5 @@
 import { CheckCircle2, MessageSquare, RotateCcw, Send, Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ALL_TOPIC_IDS, TOPIC_CATALOG } from '../../data/curriculum';
 import {
   reviewRoleplayTranscriptViaGroq,
@@ -38,7 +38,7 @@ const SCENARIOS: ScenarioPreset[] = [
     title: 'YouTube и привычки дня',
     scenario: 'Casual chat about daily routines, YouTube channels, and learning English',
     defaultTopics: ['present_simple', 'present_continuous'],
-    openerEn: 'I feel like my YouTube feed is full of 3-hour video essays lately. What do you usually watch?',
+    openerEn: 'I feel like my YouTube feed has been full of 3-hour video essays lately. What do you usually watch?',
   },
   {
     id: 'plans_future',
@@ -73,18 +73,22 @@ export function RoleplayChatView() {
   const [reviewLoading, setReviewLoading] = useState(false);
   const [review, setReview] = useState<RoleplayReviewResult | null>(null);
   const [error, setError] = useState('');
+  const sessionTokenRef = useRef(0);
 
   const activePreset = SCENARIOS.find((s) => s.id === selectedPresetId) ?? SCENARIOS[0];
   const scenarioText = customScenario.trim() || activePreset.scenario;
   const userTurns = messages.filter((m) => m.role === 'user').length;
 
   const handleStart = async () => {
+    const token = ++sessionTokenRef.current;
     setReview(null);
     setError('');
     setInput('');
     setActive(true);
 
     if (!customScenario.trim()) {
+      setLoading(false);
+      setReviewLoading(false);
       setMessages([{ role: 'assistant', content: activePreset.openerEn }]);
       return;
     }
@@ -106,12 +110,16 @@ export function RoleplayChatView() {
         },
         setGroqKeys
       );
+      if (sessionTokenRef.current !== token) return;
       setMessages([{ role: 'assistant', content: opener }]);
     } catch {
+      if (sessionTokenRef.current !== token) return;
       // Fallback: let the user send the first message
       setMessages([]);
     } finally {
-      setLoading(false);
+      if (sessionTokenRef.current === token) {
+        setLoading(false);
+      }
     }
   };
 
@@ -120,6 +128,7 @@ export function RoleplayChatView() {
     const text = input.trim();
     if (!text || loading) return;
 
+    const token = sessionTokenRef.current;
     const nextMessages = [...messages, { role: 'user' as const, content: text }];
     setMessages(nextMessages);
     setInput('');
@@ -135,16 +144,21 @@ export function RoleplayChatView() {
         },
         setGroqKeys
       );
+      if (sessionTokenRef.current !== token) return;
       setMessages([...nextMessages, { role: 'assistant', content: reply }]);
     } catch (err) {
+      if (sessionTokenRef.current !== token) return;
       setError(err instanceof Error ? err.message : 'Ошибка ответа Groq');
     } finally {
-      setLoading(false);
+      if (sessionTokenRef.current === token) {
+        setLoading(false);
+      }
     }
   };
 
   const handleFinishAndReview = async () => {
     if (userTurns === 0 || reviewLoading) return;
+    const token = sessionTokenRef.current;
     setReviewLoading(true);
     setError('');
     try {
@@ -156,14 +170,18 @@ export function RoleplayChatView() {
         },
         setGroqKeys
       );
+      if (sessionTokenRef.current !== token) return;
       setReview(result);
       recordTopicAttempt(topics, result.overallScore >= 75, 'micro_dialogue');
       addXp(25);
       await refreshCounts();
     } catch (err) {
+      if (sessionTokenRef.current !== token) return;
       setError(err instanceof Error ? err.message : 'Ошибка разбора диалога');
     } finally {
-      setReviewLoading(false);
+      if (sessionTokenRef.current === token) {
+        setReviewLoading(false);
+      }
     }
   };
 
@@ -194,6 +212,7 @@ export function RoleplayChatView() {
                     onClick={() => {
                       setSelectedPresetId(sc.id);
                       setTopics(sc.defaultTopics);
+                      setCustomScenario('');
                     }}
                     className={`rounded-xl border p-3 text-left text-xs transition ${
                       chosen
@@ -229,7 +248,7 @@ export function RoleplayChatView() {
               Целевые времена (ИИ будет мягко подводить диалог к ним):
             </p>
             <div className="flex flex-wrap gap-1.5">
-              {ALL_TOPIC_IDS.slice(0, 19).map((id) => {
+              {ALL_TOPIC_IDS.map((id) => {
                 const chosen = topics.includes(id);
                 return (
                   <button
@@ -293,7 +312,12 @@ export function RoleplayChatView() {
           )}
           <button
             type="button"
-            onClick={() => setActive(false)}
+            onClick={() => {
+              sessionTokenRef.current += 1;
+              setLoading(false);
+              setReviewLoading(false);
+              setActive(false);
+            }}
             className="inline-flex items-center gap-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs text-slate-600 hover:border-indigo-500 dark:border-slate-700 dark:text-slate-300"
           >
             <RotateCcw className="h-3.5 w-3.5" />

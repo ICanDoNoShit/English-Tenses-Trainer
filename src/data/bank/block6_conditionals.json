@@ -5,7 +5,7 @@
     "topics": ["cond_zero", "cond_first"],
     "level": "B1",
     "vibe": "gaming",
-    "prompt": "If your ping spikes above 200 ms, the game ___ you from ranked matches automatically.",
+    "prompt": "According to the server rules, if any player's ping spikes above 200 ms, the system always ___ them from ranked matches automatically.",
     "options": ["kicks", "will kick", "kicked", "would kick"],
     "correctIndex": 0,
     "correctExplanation": "Zero Conditional: речь о постоянном правиле работы сервера — при высоком пинге игра всегда автоматически выкидывает игрока (Present Simple + Present Simple).",
@@ -148,7 +148,7 @@
     "level": "B2",
     "vibe": "university",
     "prompt": "If the professor doesn't reply by 5 p.m., I ___ (send) a polite follow-up email.",
-    "acceptedAnswers": ["'ll send", "will send"],
+    "acceptedAnswers": ["'ll send", "will send", "'m going to send", "am going to send"],
     "explanation": "First Conditional: конкретный план на будущее при реальном условии (doesn't reply) — will send."
   },
   {
@@ -502,7 +502,7 @@
     "topics": ["cond_first", "cond_second"],
     "level": "B1",
     "vibe": "daily_life",
-    "prompt": "Look at those dark clouds—if it ___ in ten minutes, we'll have to grab a cab.",
+    "prompt": "Look at those dark clouds—if it ___ raining in ten minutes, we'll have to move the picnic indoors.",
     "options": ["starts", "started", "would start", "will start"],
     "correctIndex": 0,
     "correctExplanation": "First Conditional: тёмные тучи — реальная угроза прямо сейчас, и главная часть (we'll have to) тоже указывает на реальное будущее, поэтому после if нужен Present Simple.",
@@ -635,8 +635,8 @@
     "level": "B2",
     "vibe": "travel",
     "prompt": "Tickets to Japan cost a fortune right now. If they ___ (be) half the price, I'd book one today.",
-    "acceptedAnswers": ["were", "was"],
-    "explanation": "Second Conditional: сейчас билеты дорогие, поэтому 'были бы в два раза дешевле' — нереальное условие (Past Simple: were или разговорное was)."
+    "acceptedAnswers": ["were"],
+    "explanation": "Second Conditional: сейчас билеты дорогие, поэтому 'были бы в два раза дешевле' — нереальное условие (Past Simple: were)."
   },
   {
     "id": "b6_c12_11",
@@ -1012,7 +1012,7 @@
     "topics": ["cond_mixed"],
     "level": "C1",
     "vibe": "anime",
-    "prompt": "If I ___ Japanese, I wouldn't have needed subtitles for the raw stream yesterday.",
+    "prompt": "I still can't read a single kanji—if I ___ Japanese, I wouldn't have needed subtitles for the raw stream yesterday.",
     "options": ["spoke", "had spoken", "speak", "would speak"],
     "correctIndex": 0,
     "correctExplanation": "Mixed Conditional (постоянное свойство в настоящем -> результат в прошлом): я в целом не знаю японский (Past Simple — spoke), поэтому вчера не обошёлся бы без субтитров (wouldn't have needed).",
@@ -1046,7 +1046,7 @@
     "topics": ["cond_mixed"],
     "level": "C1",
     "vibe": "gaming",
-    "prompt": "If she ___ so afraid of horror games, she would have joined our Phasmophobia stream last night.",
+    "prompt": "She's still terrified of horror games—if she ___ so afraid of them, she would have joined our Phasmophobia stream last night.",
     "options": ["weren't", "hadn't been", "isn't", "wouldn't be"],
     "correctIndex": 0,
     "correctExplanation": "Mixed Conditional (черта характера в настоящем -> действие в прошлом): она вообще боится хорроров (weren't — Past Simple), поэтому не присоединилась к стриму вчера (would have joined).",
@@ -1080,7 +1080,7 @@
     "topics": ["cond_mixed"],
     "level": "C1",
     "vibe": "university",
-    "prompt": "If Mark ___ better at time management, he wouldn't have missed the scholarship deadline on Monday.",
+    "prompt": "Mark is still terrible with deadlines—if he ___ better at time management, he wouldn't have missed the scholarship deadline on Monday.",
     "options": ["were", "had been", "is", "would be"],
     "correctIndex": 0,
     "correctExplanation": "Mixed Conditional (постоянное качество в настоящем -> промах в прошлом): Марк в целом неорганизованный (were), из-за чего в понедельник пропустил дедлайн (wouldn't have missed).",
@@ -1107,7 +1107,7 @@
     "topics": ["cond_mixed"],
     "level": "C1",
     "vibe": "tech",
-    "prompt": "If she ___ (know) Python, she wouldn't have spent four hours cleaning that CSV manually yesterday.",
+    "prompt": "She still doesn't write code—if she ___ (know) Python, she wouldn't have spent four hours cleaning that CSV manually yesterday.",
     "acceptedAnswers": ["knew"],
     "explanation": "Mixed Conditional (настоящее -> прошлое): владение языком — постоянный навык (Past Simple: knew), который избавил бы от ручной работы вчера (wouldn't have spent)."
   },
@@ -1127,7 +1127,7 @@
     "topics": ["cond_mixed"],
     "level": "C1",
     "vibe": "travel",
-    "prompt": "If I ___ (not / hate) flying so much, I would have gone to Bali with the group last month.",
+    "prompt": "I still hate flying—if I ___ (not / hate) it so much, I would have gone to Bali with the group last month.",
     "acceptedAnswers": ["didn't hate", "did not hate"],
     "explanation": "Mixed Conditional (настоящее -> прошлое): нелюбовь к перелётам — постоянная особенность в настоящем (didn't hate), которая повлияла на поездку в прошлом (would have gone)."
   },

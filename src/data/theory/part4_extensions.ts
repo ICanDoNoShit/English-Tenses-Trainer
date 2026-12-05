@@ -46,7 +46,7 @@ export const PART4_THEORY: Record<string, DetailedTopicTheory> = {
             ru: 'Возможно, они свернули не на тот съезд на трассе, поэтому и опаздывают.',
           },
           {
-            en: 'You could have texted me instead of letting me wait outside in the cold.',
+            en: 'You could have texted me instead of leaving me waiting outside in the cold.',
             ru: 'Ты мог бы хотя бы написать мне, вместо того чтобы заставлять ждать на морозе.',
           },
         ],
@@ -76,7 +76,7 @@ export const PART4_THEORY: Record<string, DetailedTopicTheory> = {
             ru: 'Не стоило приносить закуски — мы и так заказали слишком много пиццы.',
           },
           {
-            en: 'Because the meeting moved online, I didn\'t need to commute to downtown.',
+            en: 'Because the meeting moved online, I didn\'t need to commute downtown.',
             ru: 'Поскольку встречу перенесли в онлайн, мне не пришлось ехать в центр.',
           },
         ],

@@ -41,6 +41,7 @@ export function WritingView() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
+  const [savedDraftText, setSavedDraftText] = useState<string | null>(null);
 
   const loadJournal = async () => {
     const all = await getAllJournalEntries();
@@ -53,7 +54,7 @@ export function WritingView() {
 
   const handleSaveEntry = async (checkNow: boolean) => {
     const text = userText.trim();
-    if (!text) return;
+    if (!text || text === savedDraftText) return;
 
     const newEntry: JournalEntry = {
       id: `j_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -67,6 +68,7 @@ export function WritingView() {
 
     if (!checkNow) {
       await saveJournalEntry(newEntry);
+      setSavedDraftText(text);
       setUserText('');
       await loadJournal();
       await refreshCounts();
@@ -92,6 +94,7 @@ export function WritingView() {
         status: 'reviewed_groq',
         aiFeedback: result,
       });
+      setSavedDraftText(text);
       const passed = result.status === 'perfect' || result.status === 'acceptable';
       recordTopicAttempt(newEntry.topics, passed, 'free_writing');
       setUserText('');
@@ -99,6 +102,7 @@ export function WritingView() {
       await refreshCounts();
     } catch (err) {
       await saveJournalEntry(newEntry);
+      setSavedDraftText(text);
       await loadJournal();
       await refreshCounts();
       setStatusMsg(
@@ -117,14 +121,29 @@ export function WritingView() {
       setStatusMsg('Нет непроверенных или отмеченных предложений.');
       return;
     }
+    const batchTargets = targets.slice(0, 8);
     setLoading(true);
     setStatusMsg('');
     try {
-      const count = await reviewJournalEntriesViaGroq(targets, setGroqKeys);
-      setSelectedIds([]);
-      await loadJournal();
+      const count = await reviewJournalEntriesViaGroq(batchTargets, setGroqKeys);
+      const reviewedIds = new Set(batchTargets.slice(0, count).map((e) => e.id));
+      const all = await getAllJournalEntries();
+      setEntries(all);
+      for (const id of reviewedIds) {
+        const updated = all.find((e) => e.id === id);
+        if (updated?.aiFeedback) {
+          const passed =
+            updated.aiFeedback.status === 'perfect' || updated.aiFeedback.status === 'acceptable';
+          recordTopicAttempt(updated.topics, passed, updated.sourceMode);
+        }
+      }
+      setSelectedIds((prev) => prev.filter((id) => !reviewedIds.has(id)));
       await refreshCounts();
-      setStatusMsg(`Проверено через Groq: ${count} предл.`);
+      setStatusMsg(
+        targets.length > 8
+          ? `Проверено через Groq: ${count} предл. (максимум 8 за один запрос — осталось ещё ${targets.length - count}).`
+          : `Проверено через Groq: ${count} предл.`
+      );
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : 'Ошибка пакетной проверки');
     } finally {
@@ -156,34 +175,36 @@ export function WritingView() {
     ? entries.filter((e) => e.status === 'unreviewed')
     : entries;
 
+  const isDuplicateDraft = savedDraftText !== null && userText.trim() === savedDraftText;
+
   return (
     <div className="space-y-6">
       {/* Writing Composer */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-            <PenLine className="h-5 w-5 text-indigo-400" />
+          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
+            <PenLine className="h-5 w-5 text-indigo-500 dark:text-indigo-400" />
             <span>Тренажёр свободного письма и дневник</span>
           </h2>
           <button
             type="button"
             onClick={() => setIdeaIdx((i) => (i + 1) % WRITING_IDEAS.length)}
-            className="text-xs font-medium text-indigo-400 hover:text-indigo-300"
+            className="text-xs font-medium text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
             Другая мини-ситуация →
           </button>
         </div>
 
-        <p className="mt-2 rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2.5 text-xs text-slate-300">
-          <strong className="text-amber-300">Идея:</strong> {WRITING_IDEAS[ideaIdx]}
+        <p className="mt-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300">
+          <strong className="text-amber-600 dark:text-amber-300">Идея:</strong> {WRITING_IDEAS[ideaIdx]}
         </p>
 
         <div className="mt-3">
-          <p className="mb-1.5 text-[11px] font-medium text-slate-400">
+          <p className="mb-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
             Какие времена/конструкции тренируешь:
           </p>
           <div className="flex flex-wrap gap-1.5">
-            {ALL_TOPIC_IDS.slice(0, 19).map((id) => {
+            {ALL_TOPIC_IDS.map((id) => {
               const active = selectedTopics.includes(id);
               return (
                 <button
@@ -197,7 +218,7 @@ export function WritingView() {
                   className={`rounded-md border px-2 py-0.5 text-[11px] transition ${
                     active
                       ? 'border-indigo-500 bg-indigo-600 text-white'
-                      : 'border-slate-700 bg-slate-950 text-slate-400 hover:border-slate-500'
+                      : 'border-slate-300 bg-slate-50 text-slate-600 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-400 dark:hover:border-slate-500'
                   }`}
                 >
                   {TOPIC_CATALOG[id].shortTitle}
@@ -212,7 +233,7 @@ export function WritingView() {
           value={userText}
           onChange={(e) => setUserText(e.target.value)}
           placeholder="Напиши 1–3 предложения на английском или надиктуй голосом..."
-          className="mt-3 w-full rounded-xl border border-slate-700 bg-slate-950 p-3.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+          className="mt-3 w-full rounded-xl border border-slate-300 bg-slate-50 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500"
         />
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -224,7 +245,7 @@ export function WritingView() {
           />
           <button
             type="button"
-            disabled={loading || !userText.trim()}
+            disabled={loading || !userText.trim() || isDuplicateDraft}
             onClick={() => handleSaveEntry(true)}
             className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
           >
@@ -233,9 +254,9 @@ export function WritingView() {
           </button>
           <button
             type="button"
-            disabled={loading || !userText.trim()}
+            disabled={loading || !userText.trim() || isDuplicateDraft}
             onClick={() => handleSaveEntry(false)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-indigo-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2 text-xs font-medium text-slate-800 hover:border-indigo-500 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <Plus className="h-4 w-4" />
             <span>Просто сохранить в дневник</span>
@@ -243,20 +264,20 @@ export function WritingView() {
         </div>
 
         {statusMsg && (
-          <p className="mt-3 rounded-lg border border-indigo-500/30 bg-indigo-950/40 px-3 py-2 text-xs text-indigo-200">
+          <p className="mt-3 rounded-lg border border-indigo-500/30 bg-indigo-50 px-3 py-2 text-xs text-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-200">
             {statusMsg}
           </p>
         )}
       </div>
 
       {/* Journal List & Batch Actions */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <h3 className="text-base font-bold text-white">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
               Дневник предложений ({entries.length})
             </h3>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-300">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
               <input
                 type="checkbox"
                 checked={filterUnreviewed}
@@ -276,13 +297,15 @@ export function WritingView() {
               <CheckSquare className="h-3.5 w-3.5" />
               <span>
                 Проверить через Groq{' '}
-                {selectedIds.length > 0 ? `(${selectedIds.length})` : '(непроверенные)'}
+                {selectedIds.length > 0
+                  ? `(${Math.min(selectedIds.length, 8)}${selectedIds.length > 8 ? ` из ${selectedIds.length}` : ''})`
+                  : '(до 8 непроверенных)'}
               </span>
             </button>
             <button
               type="button"
               onClick={handleCopyBatchPrompt}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-indigo-500"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-800 hover:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               <Copy className="h-3.5 w-3.5" />
               <span>Скопировать промпт для любого ИИ</span>
@@ -301,7 +324,7 @@ export function WritingView() {
               return (
                 <div
                   key={entry.id}
-                  className="rounded-xl border border-slate-800 bg-slate-950/60 p-4"
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <label className="flex cursor-pointer items-start gap-2.5">
@@ -318,12 +341,12 @@ export function WritingView() {
                         className="mt-1"
                       />
                       <div>
-                        <p className="text-sm font-medium text-white">{entry.userText}</p>
+                        <p className="text-sm font-medium text-slate-900 dark:text-white">{entry.userText}</p>
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                           {entry.topics.map((t) => (
                             <span
                               key={t}
-                              className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-indigo-300"
+                              className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] text-indigo-700 dark:bg-slate-800 dark:text-indigo-300"
                             >
                               {TOPIC_CATALOG[t]?.shortTitle ?? t}
                             </span>
@@ -331,8 +354,8 @@ export function WritingView() {
                           <span
                             className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
                               entry.status === 'unreviewed'
-                                ? 'bg-amber-500/15 text-amber-300'
-                                : 'bg-emerald-500/15 text-emerald-300'
+                                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                                : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                             }`}
                           >
                             {entry.status === 'unreviewed' ? 'Не проверено' : 'Проверено'}
@@ -347,7 +370,7 @@ export function WritingView() {
                     <button
                       type="button"
                       onClick={() => handleDelete(entry.id)}
-                      className="text-slate-500 hover:text-rose-400"
+                      className="text-slate-400 hover:text-rose-500 dark:text-slate-500 dark:hover:text-rose-400"
                       title="Удалить запись"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -355,18 +378,18 @@ export function WritingView() {
                   </div>
 
                   {entry.aiFeedback && (
-                    <div className="mt-3 space-y-2 border-t border-slate-800 pt-3 text-xs text-slate-300">
+                    <div className="mt-3 space-y-2 border-t border-slate-200 pt-3 text-xs text-slate-700 dark:border-slate-800 dark:text-slate-300">
                       <div>
-                        <strong className="text-indigo-300">Время:</strong>
+                        <strong className="text-indigo-700 dark:text-indigo-300">Время:</strong>
                         <MarkdownText text={entry.aiFeedback.tenseFeedbackRu} className="mt-0.5" />
                       </div>
                       <div>
-                        <strong className="text-slate-200">Грамматика:</strong>
+                        <strong className="text-slate-800 dark:text-slate-200">Грамматика:</strong>
                         <MarkdownText text={entry.aiFeedback.grammarFeedbackRu} className="mt-0.5" />
                       </div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-900 p-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-2 dark:border-transparent dark:bg-slate-900">
                         <span>
-                          <strong className="text-emerald-300">Носитель:</strong>{' '}
+                          <strong className="text-emerald-700 dark:text-emerald-300">Носитель:</strong>{' '}
                           {entry.aiFeedback.nativeVersion}
                         </span>
                         <TTSButton text={entry.aiFeedback.nativeVersion} label="Слушать" />

@@ -1,6 +1,6 @@
 import { CANONICAL_TAG_MAP } from '../data/errorTags';
 import type { ErrorLogEntry, ErrorTagItem } from '../types/storage';
-import { clearAllErrorLogs, getAllErrorLogs, saveErrorLog } from './db';
+import { clearAllErrorLogs, deleteErrorLog, getAllErrorLogs, saveErrorLog } from './db';
 
 export async function recordCanonicalErrorTags(
   tags: ErrorTagItem[],
@@ -67,6 +67,14 @@ export function inferErrorTagFromTopics(topics: string[]): ErrorTagItem | null {
     tag = 'present_simple_vs_continuous';
   } else if (has('past_continuous') || has('past_simple')) {
     tag = 'past_simple_vs_continuous';
+  } else if (has('future_perfect') || has('future_perfect_continuous')) {
+    tag = 'future_perfect_error';
+  } else if (has('future_continuous')) {
+    tag = 'future_continuous_vs_simple';
+  } else if (has('future_simple') || has('future_going_to')) {
+    tag = 'will_vs_going_to';
+  } else if (has('connectors')) {
+    tag = 'connectors_error';
   }
 
   if (!tag || !CANONICAL_TAG_MAP[tag]) return null;
@@ -76,7 +84,11 @@ export function inferErrorTagFromTopics(topics: string[]): ErrorTagItem | null {
 export async function decrementCanonicalErrorTag(tag: string): Promise<void> {
   const existing = await getAllErrorLogs();
   const entry = existing.find((e) => e.tag === tag);
-  if (!entry || entry.count <= 1) return;
+  if (!entry) return;
+  if (entry.count <= 1) {
+    await deleteErrorLog(tag);
+    return;
+  }
   await saveErrorLog({
     ...entry,
     count: entry.count - 1,

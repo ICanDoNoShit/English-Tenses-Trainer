@@ -99,7 +99,7 @@ export const ARTICLE_RULES: ArticleRuleCard[] = [
     badge: 'the + конструкция',
     title: 'Железные связки и группы людей',
     summary:
-      'Уточнение через of, превосходная степень, слова first/last/same/only/main, музыкальные инструменты (play the piano) и группы прилагательных (the rich, the elderly) требуют the.',
+      'Уточнение через of, превосходная степень, слова first/last/same/only/main, музыкальные инструменты (play the piano) и группы людей (the + прилагательное) (the rich, the elderly) требуют the.',
     examples: [
       { en: 'the release of the new season · the same movie', ru: 'Но в спорте БЕЗ артикля: play tennis / chess.' },
       { en: 'The elderly need better support.', ru: 'the + прилагательное = вся группа людей.' },
@@ -641,9 +641,10 @@ export const ARTICLES_BANK: ArticleQuestion[] = [
     sentenceBefore: 'I do not have ',
     sentenceAfter: ' time to finish this book today.',
     answer: 'none',
+    acceptedAlso: ['the'],
     ruleTagRu: 'Ресурс time → ∅',
     explanationRu:
-      'Время как ресурс («у меня нет времени») — неисчисляемое, артикль a не нужен.',
+      'Время как ресурс («у меня нет времени») в общем смысле — неисчисляемое, поэтому базовый вариант — ∅ («don’t have time»). Однако «don’t have the time» тоже естественно звучит, когда речь идёт о времени, нужном на конкретную задачу.',
   },
   {
     id: 'art-tr-10',
@@ -661,10 +662,11 @@ export const ARTICLES_BANK: ArticleQuestion[] = [
     sentenceBefore: 'He broke his leg skiing and is in ',
     sentenceAfter: ' hospital right now.',
     answer: 'none',
+    acceptedAlso: ['the'],
     ruleTagRu: 'Функция (пациент) ∅',
     contextHintRu: 'Контекст: он там лечится как пациент.',
     explanationRu:
-      'Когда человек лежит в больнице как пациент, в британском/международном английском говорят «in hospital» (в американском часто «in the hospital», но в тестах на функцию — ∅).',
+      'Когда человек лежит в больнице как пациент, в британском английском (BrE) используют «in hospital» (∅), а в американском (AmE) обычно говорят «in the hospital» — оба варианта засчитываются.',
   },
   {
     id: 'art-tr-12',
@@ -742,10 +744,11 @@ export const ARTICLES_BANK: ArticleQuestion[] = [
   {
     id: 'art-tr-19',
     category: 'traps',
-    sentenceBefore: 'Be careful, there is broken ',
-    sentenceAfter: ' glass on the floor!',
+    sentenceBefore: 'Be careful, there is ',
+    sentenceAfter: ' broken glass on the floor!',
     answer: 'none',
     ruleTagRu: 'Перевёртыш glass ∅',
+    contextHintRu: 'Контекст: на полу рассыпаны осколки стекла (вещество, а не стакан).',
     explanationRu:
       'Glass как материал «стекло» — неисчисляемое → «broken glass» без артикля.',
   },
@@ -840,9 +843,10 @@ export const ARTICLES_BANK: ArticleQuestion[] = [
     sentenceBefore: 'I have been learning to play ',
     sentenceAfter: ' guitar in my free time.',
     answer: 'the',
+    acceptedAlso: ['none'],
     ruleTagRu: 'Музыкальный инструмент',
     explanationRu:
-      'В конструкции «play + музыкальный инструмент» в стандартном английском ставится the: play the guitar / the piano.',
+      'В конструкции «play + музыкальный инструмент» в стандартном и британском английском (BrE) ставится the: play the guitar / the piano, но в американском (AmE) артикль часто опускают (play guitar) — оба варианта принимаются.',
   },
   {
     id: 'art-pat-9',
@@ -932,7 +936,7 @@ export const ARTICLES_BANK: ArticleQuestion[] = [
     answer: 'the',
     ruleTagRu: 'Конструкция the ... of ...',
     explanationRu:
-      'Неисчисляемый «smell» становится конкретным за счёт уточнения «of fresh bread» → «the smell of fresh bread».',
+      'Слово smell здесь конкретизировано уточнением «of fresh bread», поэтому ставится the — «the smell of fresh bread».',
   },
   {
     id: 'art-pat-18',
@@ -1071,7 +1075,7 @@ export const ARTICLES_BANK: ArticleQuestion[] = [
   {
     id: 'art-geo-11',
     category: 'geography',
-    sentenceBefore: 'Cross ',
+    sentenceBefore: 'Crossing ',
     sentenceAfter: ' Sahara Desert is extremely challenging.',
     answer: 'the',
     ruleTagRu: 'Пустыня → the',

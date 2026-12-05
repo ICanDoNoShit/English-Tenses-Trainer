@@ -1,9 +1,10 @@
 import {
   getActiveGroqModel,
   loadGroqKeys,
+  loadLastKeyIndex,
   loadSettings,
   saveGroqKeys,
-  saveSettings,
+  saveLastKeyIndex,
 } from './settingsService';
 import type { GroqKeyRecord } from '../types/storage';
 
@@ -69,14 +70,21 @@ async function performRawFetch(
     body.response_format = { type: 'json_object' };
   }
 
-  return fetch(GROQ_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify(body),
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 45_000);
+  try {
+    return await fetch(GROQ_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 export async function callGroqWithRotation(
@@ -92,7 +100,7 @@ export async function callGroqWithRotation(
     throw new Error('Нет активных ключей Groq. Добавь рабочий ключ в разделе «Настройки».');
   }
 
-  let currentStartIdx = (settings.lastKeyIndex ?? 0) % Math.max(1, keys.length);
+  let currentStartIdx = loadLastKeyIndex() % Math.max(1, keys.length);
   const maxAttempts = Math.max(enabledCount * 2, 2);
   let lastErrorMsg = 'Неизвестная ошибка Groq API';
 
@@ -110,8 +118,7 @@ export async function callGroqWithRotation(
 
     const { record, index } = picked;
     currentStartIdx = (index + 1) % keys.length;
-    settings.lastKeyIndex = currentStartIdx;
-    saveSettings(settings);
+    saveLastKeyIndex(currentStartIdx);
 
     const tryWithJsonMode = Boolean(options.expectJson);
 
@@ -184,7 +191,10 @@ export async function callGroqWithRotation(
         choices?: { message?: { content?: string } }[];
       };
       const rawContent = data.choices?.[0]?.message?.content?.trim();
-      const content = rawContent?.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+      const content = rawContent
+        ?.replace(/<think>[\s\S]*?<\/think>/gi, '')
+        .replace(/<think>[\s\S]*$/gi, '')
+        .trim();
       if (!content) {
         throw new Error('Groq вернул пустой ответ.');
       }

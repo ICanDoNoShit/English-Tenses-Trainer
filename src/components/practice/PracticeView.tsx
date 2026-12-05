@@ -14,7 +14,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TOPIC_CATALOG } from '../../data/curriculum';
 import { buildExternalBatchReviewPrompt } from '../../data/prompts';
 import { TOPIC_THEORY } from '../../data/theoryGuides';
@@ -39,11 +39,47 @@ import { TopicTheoryCard } from '../reference/TopicTheoryCard';
 
 const BLITZ_SECONDS = 15;
 
+const AI_STATUS_LABELS: Record<AiEvaluationResult['status'], string> = {
+  perfect: 'Идеально',
+  acceptable: 'Зачтено',
+  tense_error: 'Ошибка времени',
+  grammar_error: 'Грамматика',
+};
+
+function hashSeed(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function getShuffledOptionOrder(seedKey: string, count = 4): number[] {
+  const order = Array.from({ length: count }, (_, i) => i);
+  let state = hashSeed(seedKey) || 1;
+  for (let i = order.length - 1; i > 0; i--) {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    const j = (state >>> 0) % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+function fillPromptBlanks(prompt: string, answer: string): string {
+  const parts = answer.split(' / ').map((s) => s.trim());
+  let idx = 0;
+  return prompt.replace(/___\s*(\([^)]*\))?/g, () => parts[idx++] ?? parts[0] ?? '');
+}
+
 export function PracticeView() {
   const session = useAppStore((s) => s.session);
   const nextQuestion = useAppStore((s) => s.nextQuestion);
   const finishInfiniteSession = useAppStore((s) => s.finishInfiniteSession);
   const endSession = useAppStore((s) => s.endSession);
+  const cheatSheetOpen = useAppStore((s) => s.cheatSheetOpen);
   const setCheatSheetOpen = useAppStore((s) => s.setCheatSheetOpen);
   const recordTopicAttempt = useAppStore((s) => s.recordTopicAttempt);
   const recordSessionAnswer = useAppStore((s) => s.recordSessionAnswer);
@@ -82,13 +118,34 @@ export function PracticeView() {
   const [speechNotice, setSpeechNotice] = useState('');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [blitzLeft, setBlitzLeft] = useState(BLITZ_SECONDS);
+  const [answeredKey, setAnsweredKey] = useState<string>('');
 
-  const recordedSummaryRef = useRef<string | null>(null);
+  const activeKeyRef = useRef<string>('');
+  const scoredKeyRef = useRef<string | null>(null);
 
   const currentQuestion: StoredQuestion | undefined =
     session && session.currentIndex < session.questions.length
       ? session.questions[session.currentIndex]
       : undefined;
+
+  const activeKey = session
+    ? `${session.runId}:${session.currentIndex}:${currentQuestion?.id ?? 'summary'}`
+    : '';
+  activeKeyRef.current = activeKey;
+
+  const isCurrentAnswer = answeredKey === activeKey;
+  const effectiveMcSelected = isCurrentAnswer ? mcSelected : null;
+  const effectiveClozeResult = isCurrentAnswer ? clozeResult : null;
+  const effectiveAiResult = isCurrentAnswer ? aiResult : null;
+  const effectiveOfflineRevealed = isCurrentAnswer ? offlineRevealed : false;
+  const effectiveOfflineGraded = isCurrentAnswer ? offlineGraded : null;
+  const effectiveAppealResult = isCurrentAnswer ? appealResult : null;
+
+  const mcOptionOrder = useMemo(() => {
+    if (!currentQuestion || currentQuestion.type !== 'mc') return [0, 1, 2, 3];
+    const seedKey = `${session?.runId ?? ''}:${currentQuestion.id}`;
+    return getShuffledOptionOrder(seedKey, currentQuestion.options.length);
+  }, [session?.runId, currentQuestion]);
 
   const clozeBlankCount =
     currentQuestion?.type === 'cloze'
@@ -97,16 +154,24 @@ export function PracticeView() {
 
   const isBlind = blindOverride ?? session?.blindMode ?? false;
   const isQuestionAnswered =
-    mcSelected !== null || clozeResult !== null || aiResult !== null || offlineRevealed;
+    effectiveMcSelected !== null ||
+    effectiveClozeResult !== null ||
+    effectiveAiResult !== null ||
+    effectiveOfflineRevealed;
+  const canProceed =
+    effectiveMcSelected !== null ||
+    effectiveClozeResult !== null ||
+    effectiveAiResult !== null ||
+    (effectiveOfflineRevealed && effectiveOfflineGraded !== null);
 
   useEffect(() => {
     if (session?.topics.length) {
       setTheoryTabId(session.topics[0]);
     }
-    recordedSummaryRef.current = null;
   }, [session?.title, session?.topics]);
 
   const resetLocalQuestionState = useCallback(() => {
+    setAnsweredKey('');
     setTextInput('');
     setMcSelected(null);
     setShowOtherMc(false);
@@ -125,10 +190,17 @@ export function PracticeView() {
     setBlitzLeft(BLITZ_SECONDS);
   }, []);
 
+  const goNextQuestion = useCallback(() => {
+    resetLocalQuestionState();
+    setClozeInputs(['']);
+    nextQuestion();
+  }, [resetLocalQuestionState, nextQuestion]);
+
   useEffect(() => {
     resetLocalQuestionState();
     setClozeInputs(Array(clozeBlankCount).fill(''));
-  }, [session?.currentIndex, session?.title, currentQuestion?.id, clozeBlankCount, resetLocalQuestionState]);
+    scoredKeyRef.current = null;
+  }, [activeKey, clozeBlankCount, resetLocalQuestionState]);
 
   // Speed Blitz countdown
   useEffect(() => {
@@ -151,10 +223,7 @@ export function PracticeView() {
 
   // Record session history once when reaching summary
   useEffect(() => {
-    if (!session || currentQuestion) return;
-    const summaryKey = `${session.title}_${session.questions.length}_${session.answeredCount}`;
-    if (recordedSummaryRef.current === summaryKey) return;
-    recordedSummaryRef.current = summaryKey;
+    if (!session || currentQuestion || session.summaryRecorded) return;
 
     const total = session.infiniteMode
       ? session.answeredCount
@@ -177,7 +246,8 @@ export function PracticeView() {
 
   const handleMcSelect = useCallback(
     async (idx: number) => {
-      if (!currentQuestion || currentQuestion.type !== 'mc' || mcSelected !== null) return;
+      if (!currentQuestion || currentQuestion.type !== 'mc' || effectiveMcSelected !== null) return;
+      setAnsweredKey(activeKey);
       setMcSelected(idx);
       const isCorrect = idx === currentQuestion.correctIndex;
       recordTopicAttempt(currentQuestion.topics, isCorrect, currentQuestion.type);
@@ -195,32 +265,52 @@ export function PracticeView() {
       await markSrsResult(currentQuestion.id, isCorrect);
       await refreshCounts();
     },
-    [currentQuestion, mcSelected, recordTopicAttempt, recordSessionAnswer, refreshCounts]
+    [currentQuestion, effectiveMcSelected, activeKey, recordTopicAttempt, recordSessionAnswer, refreshCounts]
   );
 
   // Hotkeys 1-4 for MC and Enter to proceed
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!currentQuestion || session?.lessonPhase === 'theory') return;
+      if (cheatSheetOpen || e.ctrlKey || e.metaKey || e.altKey) return;
       const targetTag = (e.target as HTMLElement)?.tagName;
       const inInput = targetTag === 'INPUT' || targetTag === 'TEXTAREA';
 
-      if (currentQuestion.type === 'mc' && mcSelected === null && !inInput) {
+      if (currentQuestion.type === 'mc' && effectiveMcSelected === null && !inInput) {
         if (['1', '2', '3', '4'].includes(e.key)) {
-          e.preventDefault();
-          void handleMcSelect(Number(e.key) - 1);
+          const origIdx = mcOptionOrder[Number(e.key) - 1];
+          if (origIdx !== undefined) {
+            e.preventDefault();
+            void handleMcSelect(origIdx);
+          }
           return;
         }
       }
 
-      if (e.key === 'Enter' && !e.shiftKey && !inInput && isQuestionAnswered) {
+      if (
+        e.key === 'Enter' &&
+        !e.shiftKey &&
+        !inInput &&
+        targetTag !== 'BUTTON' &&
+        targetTag !== 'A' &&
+        canProceed
+      ) {
         e.preventDefault();
-        nextQuestion();
+        goNextQuestion();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [currentQuestion, session?.lessonPhase, mcSelected, isQuestionAnswered, handleMcSelect, nextQuestion]);
+  }, [
+    currentQuestion,
+    session?.lessonPhase,
+    cheatSheetOpen,
+    effectiveMcSelected,
+    mcOptionOrder,
+    canProceed,
+    handleMcSelect,
+    goNextQuestion,
+  ]);
 
   if (!session) {
     return (
@@ -468,7 +558,8 @@ export function PracticeView() {
     referenceAnswers: string[],
     explanation: string
   ) => {
-    if (!currentQuestion || appealLoading || appealResult) return;
+    if (!currentQuestion || appealLoading || effectiveAppealResult) return;
+    const reqKey = activeKey;
     setAppealLoading(true);
     setAppealError('');
     try {
@@ -483,10 +574,11 @@ export function PracticeView() {
         },
         setGroqKeys
       );
+      if (activeKeyRef.current !== reqKey) return;
       setAppealResult(res);
       if (res.acceptable) {
         overrideAnswerToCorrect(currentQuestion.topics, currentQuestion.type);
-        await markSrsResult(currentQuestion.id, true);
+        await markSrsResult(currentQuestion.id, true, { forceRemove: true });
         const inferred = inferErrorTagFromTopics(currentQuestion.topics);
         if (inferred) {
           await decrementCanonicalErrorTag(inferred.tag);
@@ -497,9 +589,12 @@ export function PracticeView() {
         }
       }
     } catch (err) {
+      if (activeKeyRef.current !== reqKey) return;
       setAppealError(err instanceof Error ? err.message : 'Ошибка проверки через Groq');
     } finally {
-      setAppealLoading(false);
+      if (activeKeyRef.current === reqKey) {
+        setAppealLoading(false);
+      }
     }
   };
 
@@ -510,6 +605,7 @@ export function PracticeView() {
     if (filled.some((v) => !v)) return;
     const submitted = clozeBlankCount > 1 ? filled.join(' / ') : filled[0];
     const isCorrect = isClozeMatch(submitted, currentQuestion.acceptedAnswers);
+    setAnsweredKey(activeKey);
     setClozeResult({ correct: isCorrect });
     recordTopicAttempt(currentQuestion.topics, isCorrect, currentQuestion.type);
     recordSessionAnswer(isCorrect);
@@ -554,8 +650,9 @@ export function PracticeView() {
 
   const handleCheckWithGroq = async () => {
     const info = getPromptContextAndRefs(currentQuestion);
-    if (!info || !textInput.trim() || aiLoading) return;
+    if (!info || !textInput.trim() || aiLoading || effectiveAiResult !== null) return;
 
+    const reqKey = activeKey;
     setAiLoading(true);
     setAiError('');
     try {
@@ -569,17 +666,25 @@ export function PracticeView() {
         },
         setGroqKeys
       );
+      if (activeKeyRef.current !== reqKey) return;
+      setAnsweredKey(reqKey);
       setAiResult(result);
-      const passed = result.status === 'perfect' || result.status === 'acceptable';
-      recordTopicAttempt(currentQuestion.topics, passed, currentQuestion.type);
-      recordSessionAnswer(passed);
-      markQuestionSeen(currentQuestion.id);
-      await markSrsResult(currentQuestion.id, passed);
-      await refreshCounts();
+      if (scoredKeyRef.current !== reqKey) {
+        scoredKeyRef.current = reqKey;
+        const passed = result.status === 'perfect' || result.status === 'acceptable';
+        recordTopicAttempt(currentQuestion.topics, passed, currentQuestion.type);
+        recordSessionAnswer(passed);
+        markQuestionSeen(currentQuestion.id);
+        await markSrsResult(currentQuestion.id, passed);
+        await refreshCounts();
+      }
     } catch (err) {
+      if (activeKeyRef.current !== reqKey) return;
       setAiError(err instanceof Error ? err.message : 'Ошибка проверки через Groq');
     } finally {
-      setAiLoading(false);
+      if (activeKeyRef.current === reqKey) {
+        setAiLoading(false);
+      }
     }
   };
 
@@ -689,7 +794,7 @@ export function PracticeView() {
               await deleteQuestionById(currentQuestion.id);
               await deleteSrsRecord(currentQuestion.id);
               await refreshCounts();
-              nextQuestion();
+              goNextQuestion();
             }}
             title="Удалить битый/неподходящий вопрос из базы"
             className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-500 hover:border-rose-500 hover:text-rose-500 dark:border-slate-700 dark:text-slate-400"
@@ -763,12 +868,13 @@ export function PracticeView() {
               {currentQuestion.prompt}
             </p>
             <div className="grid gap-2.5">
-              {currentQuestion.options.map((opt, idx) => {
-                const chosen = mcSelected === idx;
-                const isCorrect = idx === currentQuestion.correctIndex;
+              {mcOptionOrder.map((origIdx, displayIdx) => {
+                const opt = currentQuestion.options[origIdx];
+                const chosen = effectiveMcSelected === origIdx;
+                const isCorrect = origIdx === currentQuestion.correctIndex;
                 let style =
                   'border-slate-200 bg-slate-50 text-slate-800 hover:border-indigo-500 dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-200';
-                if (mcSelected !== null) {
+                if (effectiveMcSelected !== null) {
                   if (isCorrect) {
                     style =
                       'border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-200';
@@ -782,20 +888,22 @@ export function PracticeView() {
                 }
                 return (
                   <button
-                    key={idx}
+                    key={origIdx}
                     type="button"
-                    disabled={mcSelected !== null}
-                    onClick={() => handleMcSelect(idx)}
+                    disabled={effectiveMcSelected !== null}
+                    onClick={() => handleMcSelect(origIdx)}
                     className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left text-sm transition ${style}`}
                   >
                     <span>
-                      <span className="mr-2.5 font-mono text-xs text-slate-400">[{idx + 1}]</span>
+                      <span className="mr-2.5 font-mono text-xs text-slate-400">
+                        [{displayIdx + 1}]
+                      </span>
                       {opt}
                     </span>
-                    {mcSelected !== null && isCorrect && (
+                    {effectiveMcSelected !== null && isCorrect && (
                       <Check className="h-4 w-4 text-emerald-500" />
                     )}
-                    {mcSelected !== null && chosen && !isCorrect && (
+                    {effectiveMcSelected !== null && chosen && !isCorrect && (
                       <X className="h-4 w-4 text-rose-500" />
                     )}
                   </button>
@@ -803,18 +911,18 @@ export function PracticeView() {
               })}
             </div>
 
-            {mcSelected !== null && (
+            {effectiveMcSelected !== null && (
               <div className="space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
-                {mcSelected !== currentQuestion.correctIndex ? (
+                {effectiveMcSelected !== currentQuestion.correctIndex ? (
                   <div className="grid gap-3 md:grid-cols-2">
                     <div className="rounded-xl border border-rose-500/30 bg-rose-50 p-3.5 dark:bg-rose-950/25">
                       <p className="text-xs font-bold text-rose-700 dark:text-rose-300">
-                        Почему твой вариант «{currentQuestion.options[mcSelected]}» не подходит:
+                        Почему твой вариант «{currentQuestion.options[effectiveMcSelected]}» не подходит:
                       </p>
                       <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
                         {
                           currentQuestion.optionExplanations[
-                            String(mcSelected) as '0' | '1' | '2' | '3'
+                            String(effectiveMcSelected) as '0' | '1' | '2' | '3'
                           ]
                         }
                       </p>
@@ -842,8 +950,8 @@ export function PracticeView() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <TTSButton
-                      text={currentQuestion.prompt.replace(
-                        '___',
+                      text={fillPromptBlanks(
+                        currentQuestion.prompt,
                         currentQuestion.options[currentQuestion.correctIndex]
                       )}
                       label="Озвучить верную фразу"
@@ -855,29 +963,30 @@ export function PracticeView() {
                     >
                       {showOtherMc ? 'Скрыть остальные варианты' : 'Разбор всех 4 вариантов'}
                     </button>
-                    {mcSelected !== currentQuestion.correctIndex && !appealResult?.acceptable && (
-                      <button
-                        type="button"
-                        disabled={appealLoading}
-                        onClick={() =>
-                          void handleAppealAnswer(
-                            'mc',
-                            currentQuestion.options[mcSelected],
-                            [currentQuestion.options[currentQuestion.correctIndex]],
-                            currentQuestion.correctExplanation
-                          )
-                        }
-                        className="inline-flex items-center gap-1 rounded-lg border border-purple-500/40 bg-purple-500/10 px-2.5 py-1 text-xs font-semibold text-purple-300 hover:bg-purple-500/20 disabled:opacity-50"
-                      >
-                        <Sparkles className="h-3 w-3" />
-                        <span>{appealLoading ? 'Проверяю...' : '⚖️ Спорно? Проверить через Groq'}</span>
-                      </button>
-                    )}
+                    {effectiveMcSelected !== currentQuestion.correctIndex &&
+                      !effectiveAppealResult?.acceptable && (
+                        <button
+                          type="button"
+                          disabled={appealLoading}
+                          onClick={() =>
+                            void handleAppealAnswer(
+                              'mc',
+                              currentQuestion.options[effectiveMcSelected],
+                              [currentQuestion.options[currentQuestion.correctIndex]],
+                              currentQuestion.correctExplanation
+                            )
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg border border-purple-500/40 bg-purple-500/10 px-2.5 py-1 text-xs font-semibold text-purple-700 hover:bg-purple-500/20 disabled:opacity-50 dark:text-purple-300"
+                        >
+                          <Sparkles className="h-3 w-3" />
+                          <span>{appealLoading ? 'Проверяю...' : '⚖️ Спорно? Проверить через Groq'}</span>
+                        </button>
+                      )}
                   </div>
 
                   <button
                     type="button"
-                    onClick={nextQuestion}
+                    onClick={goNextQuestion}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
                   >
                     <span>Дальше</span>
@@ -885,33 +994,39 @@ export function PracticeView() {
                   </button>
                 </div>
 
-                {appealError && <p className="text-xs text-rose-400">{appealError}</p>}
-                {appealResult && (
+                {appealError && (
+                  <p className="text-xs text-rose-600 dark:text-rose-400">{appealError}</p>
+                )}
+                {effectiveAppealResult && (
                   <div
-                    className={`rounded-xl border p-3.5 text-xs space-y-1 ${
-                      appealResult.acceptable
-                        ? 'border-emerald-500/40 bg-emerald-950/30 text-emerald-200'
-                        : 'border-amber-500/40 bg-amber-950/25 text-amber-200'
+                    className={`space-y-1 rounded-xl border p-3.5 text-xs ${
+                      effectiveAppealResult.acceptable
+                        ? 'border-emerald-500/40 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200'
+                        : 'border-amber-500/40 bg-amber-50 text-amber-900 dark:bg-amber-950/25 dark:text-amber-200'
                     }`}
                   >
                     <p className="font-bold">
-                      {appealResult.acceptable
+                      {effectiveAppealResult.acceptable
                         ? '✓ Засчитано через ИИ! Очко возвращено в статистику.'
                         : 'ИИ подтвердил ошибку:'}
                     </p>
-                    <p>{appealResult.verdictRu}</p>
-                    {appealResult.nuanceRu && (
-                      <p className="text-slate-300">{appealResult.nuanceRu}</p>
+                    <p>{effectiveAppealResult.verdictRu}</p>
+                    {effectiveAppealResult.nuanceRu && (
+                      <p className="text-slate-600 dark:text-slate-300">
+                        {effectiveAppealResult.nuanceRu}
+                      </p>
                     )}
                   </div>
                 )}
 
                 {showOtherMc && (
                   <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60">
-                    {currentQuestion.options.map((opt, idx) => (
-                      <div key={idx} className="text-slate-700 dark:text-slate-300">
-                        <strong className="text-indigo-600 dark:text-indigo-300">{opt}:</strong>{' '}
-                        {currentQuestion.optionExplanations[String(idx) as '0' | '1' | '2' | '3']}
+                    {mcOptionOrder.map((origIdx) => (
+                      <div key={origIdx} className="text-slate-700 dark:text-slate-300">
+                        <strong className="text-indigo-600 dark:text-indigo-300">
+                          {currentQuestion.options[origIdx]}:
+                        </strong>{' '}
+                        {currentQuestion.optionExplanations[String(origIdx) as '0' | '1' | '2' | '3']}
                       </div>
                     ))}
                   </div>
@@ -932,13 +1047,13 @@ export function PracticeView() {
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <input
                     type="text"
-                    disabled={clozeResult !== null}
+                    disabled={effectiveClozeResult !== null}
                     value={clozeInputs[0] ?? ''}
                     onChange={(e) => setClozeInputs([e.target.value])}
                     placeholder="Впиши форму глагола..."
                     className="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
                   />
-                  {clozeResult === null && (
+                  {effectiveClozeResult === null && (
                     <button
                       type="submit"
                       disabled={!(clozeInputs[0] ?? '').trim()}
@@ -958,7 +1073,7 @@ export function PracticeView() {
                         </label>
                         <input
                           type="text"
-                          disabled={clozeResult !== null}
+                          disabled={effectiveClozeResult !== null}
                           value={clozeInputs[idx] ?? ''}
                           onChange={(e) =>
                             setClozeInputs((prev) => {
@@ -973,7 +1088,7 @@ export function PracticeView() {
                       </div>
                     ))}
                   </div>
-                  {clozeResult === null && (
+                  {effectiveClozeResult === null && (
                     <button
                       type="submit"
                       disabled={clozeInputs.slice(0, clozeBlankCount).some((v) => !v.trim())}
@@ -986,23 +1101,23 @@ export function PracticeView() {
               )}
             </form>
 
-            {clozeResult !== null && (
+            {effectiveClozeResult !== null && (
               <div className="space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
                 <div
                   className={`rounded-xl border p-3.5 ${
-                    clozeResult.correct
+                    effectiveClozeResult.correct
                       ? 'border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/25'
                       : 'border-rose-500/30 bg-rose-50 dark:bg-rose-950/25'
                   }`}
                 >
                   <p
                     className={`text-xs font-bold ${
-                      clozeResult.correct
+                      effectiveClozeResult.correct
                         ? 'text-emerald-700 dark:text-emerald-300'
                         : 'text-rose-700 dark:text-rose-300'
                     }`}
                   >
-                    {clozeResult.correct
+                    {effectiveClozeResult.correct
                       ? 'Верно!'
                       : `Не совсем. Эталон: ${currentQuestion.acceptedAnswers.join('  или  ')}`}
                   </p>
@@ -1014,19 +1129,13 @@ export function PracticeView() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <TTSButton
-                      text={(() => {
-                        const parts = currentQuestion.acceptedAnswers[0]
-                          .split('/')
-                          .map((s) => s.trim());
-                        let partIdx = 0;
-                        return currentQuestion.prompt.replace(
-                          /___\s*(\([^)]*\))?/g,
-                          () => parts[partIdx++] ?? parts[0] ?? ''
-                        );
-                      })()}
+                      text={fillPromptBlanks(
+                        currentQuestion.prompt,
+                        currentQuestion.acceptedAnswers[0]
+                      )}
                       label="Озвучить"
                     />
-                    {!clozeResult.correct && !appealResult?.acceptable && (
+                    {!effectiveClozeResult.correct && !effectiveAppealResult?.acceptable && (
                       <button
                         type="button"
                         disabled={appealLoading}
@@ -1040,7 +1149,7 @@ export function PracticeView() {
                             currentQuestion.explanation
                           );
                         }}
-                        className="inline-flex items-center gap-1 rounded-lg border border-purple-500/40 bg-purple-500/10 px-2.5 py-1 text-xs font-semibold text-purple-300 hover:bg-purple-500/20 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-purple-500/40 bg-purple-500/10 px-2.5 py-1 text-xs font-semibold text-purple-700 hover:bg-purple-500/20 disabled:opacity-50 dark:text-purple-300"
                       >
                         <Sparkles className="h-3 w-3" />
                         <span>{appealLoading ? 'Проверяю...' : '⚖️ Спорно? Проверить через Groq'}</span>
@@ -1049,7 +1158,7 @@ export function PracticeView() {
                   </div>
                   <button
                     type="button"
-                    onClick={nextQuestion}
+                    onClick={goNextQuestion}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
                   >
                     <span>Дальше</span>
@@ -1057,23 +1166,27 @@ export function PracticeView() {
                   </button>
                 </div>
 
-                {appealError && <p className="text-xs text-rose-400">{appealError}</p>}
-                {appealResult && (
+                {appealError && (
+                  <p className="text-xs text-rose-600 dark:text-rose-400">{appealError}</p>
+                )}
+                {effectiveAppealResult && (
                   <div
-                    className={`rounded-xl border p-3.5 text-xs space-y-1 ${
-                      appealResult.acceptable
-                        ? 'border-emerald-500/40 bg-emerald-950/30 text-emerald-200'
-                        : 'border-amber-500/40 bg-amber-950/25 text-amber-200'
+                    className={`space-y-1 rounded-xl border p-3.5 text-xs ${
+                      effectiveAppealResult.acceptable
+                        ? 'border-emerald-500/40 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200'
+                        : 'border-amber-500/40 bg-amber-50 text-amber-900 dark:bg-amber-950/25 dark:text-amber-200'
                     }`}
                   >
                     <p className="font-bold">
-                      {appealResult.acceptable
+                      {effectiveAppealResult.acceptable
                         ? '✓ Засчитано через ИИ! Очко возвращено в статистику.'
                         : 'ИИ подтвердил ошибку:'}
                     </p>
-                    <p>{appealResult.verdictRu}</p>
-                    {appealResult.nuanceRu && (
-                      <p className="text-slate-300">{appealResult.nuanceRu}</p>
+                    <p>{effectiveAppealResult.verdictRu}</p>
+                    {effectiveAppealResult.nuanceRu && (
+                      <p className="text-slate-600 dark:text-slate-300">
+                        {effectiveAppealResult.nuanceRu}
+                      </p>
                     )}
                   </div>
                 )}
@@ -1152,7 +1265,7 @@ export function PracticeView() {
 
                 <button
                   type="button"
-                  disabled={aiLoading || !textInput.trim()}
+                  disabled={aiLoading || !textInput.trim() || effectiveAiResult !== null}
                   onClick={handleCheckWithGroq}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
                 >
@@ -1162,7 +1275,10 @@ export function PracticeView() {
 
                 <button
                   type="button"
-                  onClick={() => setOfflineRevealed(true)}
+                  onClick={() => {
+                    setAnsweredKey(activeKey);
+                    setOfflineRevealed(true);
+                  }}
                   className="rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-medium text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
                   Показать эталон
@@ -1198,41 +1314,42 @@ export function PracticeView() {
             )}
 
             {/* Groq Evaluation Result */}
-            {aiResult && (
+            {effectiveAiResult && (
               <div className="space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
                 <div
                   className={`rounded-xl border p-4 ${
-                    aiResult.status === 'perfect' || aiResult.status === 'acceptable'
+                    effectiveAiResult.status === 'perfect' ||
+                    effectiveAiResult.status === 'acceptable'
                       ? 'border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/20'
                       : 'border-amber-500/30 bg-amber-50 dark:bg-amber-950/20'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">
-                      Разбор от Groq ({aiResult.status})
+                      Разбор от Groq ({AI_STATUS_LABELS[effectiveAiResult.status] ?? effectiveAiResult.status})
                     </span>
                     <span className="rounded-md bg-slate-900 px-2 py-0.5 text-xs font-bold text-white">
-                      {aiResult.score}/100
+                      {effectiveAiResult.score}/100
                     </span>
                   </div>
 
                   <div className="mt-2.5 space-y-2 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
                     <div>
                       <strong className="text-indigo-600 dark:text-indigo-300">Выбор времени:</strong>
-                      <MarkdownText text={aiResult.tenseFeedbackRu} className="mt-0.5" />
+                      <MarkdownText text={effectiveAiResult.tenseFeedbackRu} className="mt-0.5" />
                     </div>
                     <div>
                       <strong className="text-slate-900 dark:text-slate-300">
                         Грамматика и лексика:
                       </strong>
-                      <MarkdownText text={aiResult.grammarFeedbackRu} className="mt-0.5" />
+                      <MarkdownText text={effectiveAiResult.grammarFeedbackRu} className="mt-0.5" />
                     </div>
                     <div className="rounded-lg bg-white p-2.5 dark:bg-slate-950/70">
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                        Исправленный твой вариант:
+                        Твой исправленный вариант:
                       </p>
                       <p className="mt-0.5 font-medium text-emerald-700 dark:text-emerald-300">
-                        {aiResult.correctedUserVersion}
+                        {effectiveAiResult.correctedUserVersion}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white p-2.5 dark:bg-slate-950/70">
@@ -1241,24 +1358,24 @@ export function PracticeView() {
                           Как сказал бы носитель:
                         </p>
                         <p className="mt-0.5 font-medium text-indigo-700 dark:text-indigo-200">
-                          {aiResult.nativeVersion}
+                          {effectiveAiResult.nativeVersion}
                         </p>
                       </div>
-                      <TTSButton text={aiResult.nativeVersion} label="Shadowing" />
+                      <TTSButton text={effectiveAiResult.nativeVersion} label="Shadowing" />
                     </div>
                   </div>
 
                   <FollowUpChat
                     promptContext={getPromptContextAndRefs(currentQuestion)?.promptContext ?? ''}
                     userAnswer={textInput}
-                    previousFeedbackSummary={`${aiResult.tenseFeedbackRu} ${aiResult.grammarFeedbackRu}`}
+                    previousFeedbackSummary={`${effectiveAiResult.tenseFeedbackRu} ${effectiveAiResult.grammarFeedbackRu}`}
                   />
                 </div>
               </div>
             )}
 
             {/* Offline Reference Fallback */}
-            {offlineRevealed && (
+            {effectiveOfflineRevealed && (
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs dark:border-slate-700 dark:bg-slate-950/70">
                 <p className="font-bold text-slate-800 dark:text-slate-200">Эталон / ориентир:</p>
                 <ul className="mt-1.5 list-disc space-y-1 pl-4 text-emerald-700 dark:text-emerald-300">
@@ -1279,15 +1396,16 @@ export function PracticeView() {
                       ? currentQuestion.explanation
                       : currentQuestion.taskHintRu}
                 </p>
-                {!aiResult && (
+                {!effectiveAiResult && (
                   <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">
                       Самооценка (для статистики и SRS):
                     </span>
                     <button
                       type="button"
-                      disabled={offlineGraded !== null}
+                      disabled={effectiveOfflineGraded !== null}
                       onClick={async () => {
+                        setAnsweredKey(activeKey);
                         setOfflineGraded(true);
                         recordTopicAttempt(currentQuestion.topics, true, currentQuestion.type);
                         recordSessionAnswer(true);
@@ -1295,7 +1413,7 @@ export function PracticeView() {
                         await refreshCounts();
                       }}
                       className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
-                        offlineGraded === true
+                        effectiveOfflineGraded === true
                           ? 'border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
                           : 'border-emerald-500/40 text-emerald-700 hover:bg-emerald-500/10 disabled:opacity-40 dark:text-emerald-300'
                       }`}
@@ -1304,8 +1422,9 @@ export function PracticeView() {
                     </button>
                     <button
                       type="button"
-                      disabled={offlineGraded !== null}
+                      disabled={effectiveOfflineGraded !== null}
                       onClick={async () => {
+                        setAnsweredKey(activeKey);
                         setOfflineGraded(false);
                         recordTopicAttempt(currentQuestion.topics, false, currentQuestion.type);
                         recordSessionAnswer(false);
@@ -1313,7 +1432,7 @@ export function PracticeView() {
                         await refreshCounts();
                       }}
                       className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
-                        offlineGraded === false
+                        effectiveOfflineGraded === false
                           ? 'border-rose-500 bg-rose-500/20 text-rose-700 dark:text-rose-300'
                           : 'border-rose-500/40 text-rose-700 hover:bg-rose-500/10 disabled:opacity-40 dark:text-rose-300'
                       }`}
@@ -1325,12 +1444,20 @@ export function PracticeView() {
               </div>
             )}
 
-            {(aiResult !== null || offlineRevealed) && (
-              <div className="flex justify-end">
+            {(effectiveAiResult !== null || effectiveOfflineRevealed) && (
+              <div className="flex flex-col items-end gap-1.5">
+                {effectiveOfflineRevealed && !effectiveAiResult && effectiveOfflineGraded === null && (
+                  <p className="text-[11px] text-amber-600 dark:text-amber-400">
+                    Сначала выбери самооценку выше («Ответил верно» или «Ошибся»)
+                  </p>
+                )}
                 <button
                   type="button"
-                  onClick={nextQuestion}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+                  disabled={
+                    effectiveOfflineRevealed && !effectiveAiResult && effectiveOfflineGraded === null
+                  }
+                  onClick={goNextQuestion}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <span>Следующее задание</span>
                   <ArrowRight className="h-3.5 w-3.5" />

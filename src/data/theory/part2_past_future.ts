@@ -69,7 +69,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
     ],
     contrasts: [
       {
-        vsTitleRu: 'Past Perfect vs Past Simple',
+        vsTitleRu: 'Past Simple vs Past Perfect',
         explanationRu:
           'Past Simple описывает последовательную цепочку событий одно за другим (сначала А, потом Б). Past Perfect «прыгает» назад из точки в прошлом (когда наступило Б, А уже было позади).',
         pairA: {
@@ -183,7 +183,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
       },
     ],
     exceptionsAndNuancesRu: [
-      'Глаголы состояния (know, love, want, believe, own, be) не ставятся в Continuous: вместо *had been knowing* используйте обычный Past Perfect — «I had known him for years».',
+      'Глаголы состояния (know, love, want, believe, own, be) не ставятся в Continuous: вместо ❌ had been knowing используйте обычный Past Perfect — «I had known him for years».',
       'Если вы называете конкретное количество раз или завершённых объектов (three times, five emails, 100 pages), почти всегда нужен Past Perfect, а не Continuous.',
       'В отрицаниях фокус обычно сдвигается на факт отсутствия действия, поэтому вместо «hadn’t been doing» носители чаще выбирают Past Perfect: «I hadn’t slept for two days».',
     ],
@@ -278,14 +278,14 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
           ru: 'Я напишу тебе, как только рендер закончится (верно: Present Simple после as soon as).',
         },
         pairB: {
-          en: 'I’ll text you as soon as the render will finish.',
-          ru: 'Ошибка: после as soon as нельзя ставить will.',
+          en: 'I’ll text you as soon as the render has finished.',
+          ru: 'Я напишу тебе, как только рендер полностью завершится (Present Perfect в придаточном подчёркивает полную завершённость; `will` здесь не ставится).',
         },
       },
     ],
     exceptionsAndNuancesRu: [
       'В разговорной речи will почти всегда сокращается до ’ll (I’ll, she’ll, it’ll), а will not — до won’t. Полное «I will» звучит как особое ударение или твёрдая решимость.',
-      'Для предложений помощи в вопросах с I / we вместо will используют Shall: «Shall I share my screen?» (Мне расшарить экран?), а не *Will I share my screen?*.',
+      'Для предложений помощи в вопросах с I / we вместо will используют Shall: «Shall I share my screen?» (Мне расшарить экран?), а не ❌ Will I share my screen?.',
       'Won’t часто означает не будущее время, а «упрямый отказ» в настоящем — даже для техники: «The app won’t open» (Приложение ни в какую не открывается).',
       'После will никогда не добавляется -s (he will goes — ошибка) и не ставится частица to (will to go — ошибка).',
     ],
@@ -373,7 +373,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
     exceptionsAndNuancesRu: [
       'В неформальной речи и переписке going to звучит как gonna («I’m gonna stream tonight»), но в официальных письмах, эссе и на экзаменах нужно писать полностью — going to.',
       'С глаголами движения go и come носители обычно избегают громоздкого «going to go / going to come» и заменяют его на Present Continuous: «I’m going to the cinema tonight» вместо «I’m going to go…».',
-      'Не забывайте глагол be (am / is / are) перед going to: *I going to play* — частая ошибка.',
+      'Не забывайте глагол be (am / is / are) перед going to: ❌ I going to play — частая ошибка.',
       'Прошедшая форма «was / were going to» используется для несостоявшихся планов: «I was going to call you, but my Wi-Fi cut out» (Я собирался тебе позвонить, но вырубился Wi-Fi).',
     ],
   },
@@ -458,8 +458,8 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
       },
     ],
     exceptionsAndNuancesRu: [
-      'Глаголы состояния (know, want, believe, own, remember) в Future Continuous не используются: вместо *I’ll be knowing* говорите «I’ll know».',
-      'Как и с обычным will, в придаточных времени после when / while / as soon as Future Continuous не ставят: «While I’m streaming, don’t spam the chat» (а не *while I’ll be streaming*).',
+      'Глаголы состояния (know, want, believe, own, remember) в Future Continuous не используются: вместо ❌ I’ll be knowing говорите «I’ll know».',
+      'Как и с обычным will, в придаточных времени после when / while / as soon as Future Continuous не ставят: «While I’m streaming, don’t spam the chat» (❌ while I’ll be streaming).',
       'Не путайте с модальным предположением о настоящем: фраза «She’ll be sleeping right now» иногда значит «Она, наверное, сейчас спит» — это естественное употребление will be V-ing для догадки о текущем моменте.',
     ],
   },
@@ -534,7 +534,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
         explanationRu:
           'Future Perfect — «дело сделано к точке»; Future Continuous — «дело в самом разгаре в эту точку».',
         pairA: {
-          en: 'At 9 p.m., I’ll have watched the whole season.',
+          en: 'By 9 p.m., I’ll have watched the whole season.',
           ru: 'К девяти вечера я уже досмотрю весь сезон (буду свободен).',
         },
         pairB: {
@@ -544,7 +544,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
       },
     ],
     exceptionsAndNuancesRu: [
-      'После by the time, when, before, until ставится ТОЛЬКО Present Simple, а не will: «By the time the stream starts…» (а не *by the time the stream will start*).',
+      'После by the time, when, before, until вместо `will` используются времена группы Present (Present Simple, Present Perfect или Present Continuous): «By the time the stream starts…» / «By the time you’ve finished…» (❌ by the time the stream will start).',
       'Предлог by (к какому-то моменту) — главный спутник Future Perfect; если стоит until (до какого-то момента без акцента на завершённом итоге), чаще нужен Future Simple или Continuous.',
       'В речи конструкцию часто сжимают: I will have → I’ll have (звучит почти как «ай-лэв»).',
     ],
@@ -615,7 +615,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
       },
     ],
     exceptionsAndNuancesRu: [
-      'С глаголами состояния (know, be, have, love, own) вместо Future Perfect Continuous обязательно ставьте Future Perfect: «Next week, we’ll have known each other for ten years» (а не *will have been knowing*).',
+      'С глаголами состояния (know, be, have, love, own) вместо Future Perfect Continuous обязательно ставьте Future Perfect: «Next week, we’ll have known each other for ten years» (❌ will have been knowing).',
       'В придаточных с by the time / when / before используется Present Simple, а не will: «By the time the update drops, we’ll have been waiting for a year».',
       'Это время редко используют в коротких бытовых репликах без указания длительности (for…) — если длительность не важна, проще сказать Future Continuous.',
     ],

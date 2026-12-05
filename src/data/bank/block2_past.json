@@ -346,13 +346,13 @@
     "topics": ["past_continuous"],
     "level": "B2",
     "vibe": "tech",
-    "prompt": "The server ___ weird memory spikes all afternoon before the reboot.",
-    "options": ["was throwing", "threw", "throws", "has thrown"],
+    "prompt": "The server ___ every few minutes all afternoon before the reboot.",
+    "options": ["was crashing", "crashed", "crashes", "has crashed"],
     "correctIndex": 0,
-    "correctExplanation": "Повторяющийся/непрерывный процесс на протяжении периода в прошлом (all afternoon) — Past Continuous (was throwing).",
+    "correctExplanation": "Повторяющийся процесс на протяжении периода в прошлом (all afternoon) — Past Continuous (was crashing).",
     "optionExplanations": {
-      "0": "Верно: was throwing показывает продолжавшуюся проблему в течение всего дня.",
-      "1": "Past Simple звучит как один единичный скачок, а не серия проблем all afternoon.",
+      "0": "Верно: was crashing показывает продолжавшуюся проблему в течение всего дня.",
+      "1": "Past Simple звучит как один единичный сбой, а не серия падений every few minutes all afternoon.",
       "2": "Present Simple не согласуется с контекстом до перезагрузки (before the reboot).",
       "3": "Present Perfect не подходит, если период уже закончился до перезагрузки."
     }
@@ -636,13 +636,13 @@
     "topics": ["past_simple", "past_continuous"],
     "level": "C1",
     "vibe": "anime",
-    "prompt": "Just as the main character ___ the truth, the episode abruptly cut to the credits.",
-    "options": ["was about to reveal", "revealed", "reveals", "has revealed"],
+    "prompt": "The main character ___ the truth when the episode abruptly cut to the credits.",
+    "options": ["was revealing", "is revealing", "reveals", "has revealed"],
     "correctIndex": 0,
-    "correctExplanation": "Конструкция was about to + V1 передаёт действие в Past Continuous-перспективе («вот-вот собирался раскрыть»), которое было прервано титрами (cut).",
+    "correctExplanation": "Past Continuous (was revealing) описывает действие в процессе в прошлом, которое было внезапно прервано титрами (when ... cut).",
     "optionExplanations": {
-      "0": "Верно: действие не успело завершиться, так как титры прервали сцену.",
-      "1": "Если бы он уже раскрыл правду (revealed), не было бы эффекта оборванного клиффхэнгера.",
+      "0": "Верно: действие находилось в процессе, когда титры прервали сцену.",
+      "1": "Present Continuous не согласуется с прошедшим временем cut.",
       "2": "Present Simple не согласуется с cut (в значении прошедшего времени).",
       "3": "Present Perfect противоречит прошлому повествованию."
     }

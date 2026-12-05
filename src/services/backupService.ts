@@ -57,19 +57,26 @@ export async function importFullBackup(rawJson: string): Promise<{
     throw new Error('Неверный формат файла бэкапа (ожидался backupVersion: 1).');
   }
 
-  if (parsed.settings) {
-    saveSettings(parsed.settings);
+  if (
+    parsed.settings !== undefined &&
+    (typeof parsed.settings !== 'object' ||
+      parsed.settings === null ||
+      Array.isArray(parsed.settings))
+  ) {
+    throw new Error('Некорректный формат настроек в файле бэкапа.');
   }
-  if (Array.isArray(parsed.groqKeys) && parsed.groqKeys.length > 0) {
-    saveGroqKeys(parsed.groqKeys);
-  }
+
+  const existingQuestions = await getAllQuestions();
+  const validQuestionIds = new Set(existingQuestions.map((q) => q.id));
 
   let questionsAdded = 0;
   if (Array.isArray(parsed.questions)) {
-    const existing = await getAllQuestions();
-    const hashes = new Set(existing.map((q) => q.contentHash));
+    const hashes = new Set(existingQuestions.map((q) => q.contentHash));
     const toAdd = parsed.questions.filter((q) => q.contentHash && !hashes.has(q.contentHash));
     await saveQuestions(toAdd);
+    for (const q of toAdd) {
+      validQuestionIds.add(q.id);
+    }
     questionsAdded = toAdd.length;
   }
 
@@ -81,16 +88,25 @@ export async function importFullBackup(rawJson: string): Promise<{
     }
   }
 
-  if (Array.isArray(parsed.srs)) {
-    for (const s of parsed.srs) {
-      await saveSrsRecord(s);
-    }
-  }
-
   if (Array.isArray(parsed.errorLog)) {
     for (const e of parsed.errorLog) {
       await saveErrorLog(e);
     }
+  }
+
+  if (Array.isArray(parsed.srs)) {
+    for (const s of parsed.srs) {
+      if (s && typeof s.questionId === 'string' && validQuestionIds.has(s.questionId)) {
+        await saveSrsRecord(s);
+      }
+    }
+  }
+
+  if (parsed.settings) {
+    saveSettings(parsed.settings);
+  }
+  if (Array.isArray(parsed.groqKeys) && parsed.groqKeys.length > 0) {
+    saveGroqKeys(parsed.groqKeys);
   }
 
   return { questionsAdded, journalAdded };

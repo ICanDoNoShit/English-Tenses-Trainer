@@ -25,7 +25,7 @@ function renderInline(text: string): ReactNode[] {
     } else if (token.startsWith('**') && token.endsWith('**')) {
       parts.push(
         <strong key={key++} className="font-semibold text-slate-900 dark:text-white">
-          {token.slice(2, -2)}
+          {renderInline(token.slice(2, -2))}
         </strong>
       );
     } else if (token.startsWith('*') && token.endsWith('*')) {
@@ -45,6 +45,64 @@ function renderInline(text: string): ReactNode[] {
   return parts;
 }
 
+type MarkdownBlock =
+  | { kind: 'heading'; text: string }
+  | { kind: 'ul'; items: string[] }
+  | { kind: 'ol'; items: string[] }
+  | { kind: 'p'; lines: string[] };
+
+function parseMarkdownBlocks(text: string): MarkdownBlock[] {
+  const lines = text.trim().split('\n').map((l) => l.trimEnd());
+  const blocks: MarkdownBlock[] = [];
+
+  for (const rawLine of lines) {
+    if (!rawLine.trim()) {
+      // Blank line terminates any open paragraph or list
+      if (blocks.length > 0 && blocks[blocks.length - 1].kind !== 'heading') {
+        blocks.push({ kind: 'p', lines: [] });
+      }
+      continue;
+    }
+
+    const headingMatch = rawLine.match(/^\s*#{1,3}\s+(.+)$/);
+    if (headingMatch) {
+      blocks.push({ kind: 'heading', text: headingMatch[1] });
+      continue;
+    }
+
+    const bulletMatch = rawLine.match(/^\s*[-*•]\s+(.+)$/);
+    if (bulletMatch) {
+      const last = blocks[blocks.length - 1];
+      if (last && last.kind === 'ul') {
+        last.items.push(bulletMatch[1]);
+      } else {
+        blocks.push({ kind: 'ul', items: [bulletMatch[1]] });
+      }
+      continue;
+    }
+
+    const orderedMatch = rawLine.match(/^\s*\d+[.)]\s+(.+)$/);
+    if (orderedMatch) {
+      const last = blocks[blocks.length - 1];
+      if (last && last.kind === 'ol') {
+        last.items.push(orderedMatch[1]);
+      } else {
+        blocks.push({ kind: 'ol', items: [orderedMatch[1]] });
+      }
+      continue;
+    }
+
+    const last = blocks[blocks.length - 1];
+    if (last && last.kind === 'p') {
+      last.lines.push(rawLine);
+    } else {
+      blocks.push({ kind: 'p', lines: [rawLine] });
+    }
+  }
+
+  return blocks.filter((b) => !(b.kind === 'p' && b.lines.length === 0));
+}
+
 export function MarkdownText({
   text,
   className = '',
@@ -52,49 +110,45 @@ export function MarkdownText({
   text: string;
   className?: string;
 }) {
-  const blocks = text.trim().split(/\n\s*\n/);
+  const blocks = parseMarkdownBlocks(text);
 
   return (
     <div className={`space-y-2 leading-relaxed ${className}`}>
       {blocks.map((block, bIdx) => {
-        const lines = block.split('\n').map((l) => l.trimEnd());
-        const isBulletList = lines.every((l) => /^\s*[-*•]\s+/.test(l));
-        const isOrderedList = lines.every((l) => /^\s*\d+[.)]\s+/.test(l));
-
-        if (isBulletList) {
+        if (block.kind === 'ul') {
           return (
             <ul key={bIdx} className="list-disc space-y-1 pl-4">
-              {lines.map((line, lIdx) => (
-                <li key={lIdx}>{renderInline(line.replace(/^\s*[-*•]\s+/, ''))}</li>
+              {block.items.map((item, lIdx) => (
+                <li key={lIdx}>{renderInline(item)}</li>
               ))}
             </ul>
           );
         }
 
-        if (isOrderedList) {
+        if (block.kind === 'ol') {
           return (
             <ol key={bIdx} className="list-decimal space-y-1 pl-4">
-              {lines.map((line, lIdx) => (
-                <li key={lIdx}>{renderInline(line.replace(/^\s*\d+[.)]\s+/, ''))}</li>
+              {block.items.map((item, lIdx) => (
+                <li key={lIdx}>{renderInline(item)}</li>
               ))}
             </ol>
           );
         }
 
-        if (lines.length === 1 && /^#{1,3}\s+/.test(lines[0])) {
+        if (block.kind === 'heading') {
           return (
             <p key={bIdx} className="font-bold text-slate-900 dark:text-white">
-              {renderInline(lines[0].replace(/^#{1,3}\s+/, ''))}
+              {renderInline(block.text)}
             </p>
           );
         }
 
         return (
           <p key={bIdx}>
-            {lines.map((line, lIdx) => (
+            {block.lines.map((line, lIdx) => (
               <span key={lIdx}>
                 {renderInline(line)}
-                {lIdx < lines.length - 1 && <br />}
+                {lIdx < block.lines.length - 1 && <br />}
               </span>
             ))}
           </p>

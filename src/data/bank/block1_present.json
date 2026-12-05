@@ -472,9 +472,9 @@
     "topics": ["present_continuous"],
     "level": "C1",
     "vibe": "daily_life",
-    "ru": "Цены на аренду рядом с кампусом стремительно растут в последнее время.",
+    "ru": "Цены на аренду рядом с кампусом стремительно растут в этом месяце.",
     "referenceAnswers": [
-      "Rent prices near campus are rising rapidly lately.",
+      "Rent prices near campus are rising rapidly this month.",
       "Rental prices near the campus are going up fast these days."
     ],
     "tenseLogicHint": "Постепенно развивающееся изменение / тренд -> Present Continuous (are rising / are going up)."
@@ -577,20 +577,20 @@
     "topics": ["present_simple", "present_continuous"],
     "level": "B2",
     "vibe": "gaming",
-    "prompt": "This indie game ___ super promising, even though the devs ___ still ___ the combat.",
+    "prompt": "This indie game ___ super promising, even though the devs ___ the combat system right now.",
     "options": [
-      "is looking / polish",
-      "looks / are ... polishing",
-      "is looking / are ... polishing",
-      "looks / polish"
+      "is seeming / polish",
+      "seems / are still polishing",
+      "is seeming / are still polishing",
+      "seems / polish"
     ],
     "correctIndex": 1,
-    "correctExplanation": "«Look» в значении «казаться, выглядеть» (впечатление) — глагол состояния (looks). «Still» с процессом разработки прямо сейчас требует Present Continuous (are polishing).",
+    "correctExplanation": "«Seem» (казаться) — глагол состояния, который не употребляется в Continuous (seems). Текущий незавершённый процесс разработки прямо сейчас требует Present Continuous (are still polishing).",
     "optionExplanations": {
-      "0": "«Look» в значении «казаться» не ставится в Continuous, а текущий процесс разработки требует Continuous.",
+      "0": "«Seem» не ставится в Continuous, а текущий процесс разработки требует Continuous.",
       "1": "Верно: глагол состояния в Present Simple + незавершённый процесс в Present Continuous.",
-      "2": "Глагол состояния «look» («казаться») здесь неуместен в Continuous.",
-      "3": "Во второй части «still» указывает на текущий процесс разработки, поэтому нужен Continuous."
+      "2": "Глагол состояния «seem» не употребляется в Continuous.",
+      "3": "Во второй части «right now» указывает на текущий процесс разработки, поэтому нужен Continuous."
     }
   },
   {
@@ -847,7 +847,7 @@
     "vibe": "anime",
     "contextLabel": "Спор в чате про новый сезон аниме",
     "incomingMessage": "Honestly, I'm not loving the pacing of this arc. What do you think?",
-    "taskHintRu": "Вырази своё мнение (используя глагол состояния в Present Simple) и упомяни, что вы сейчас смотрите/ждёте (Present Continuous).",
+    "taskHintRu": "Вырази своё мнение (используя глагол состояния в Present Simple) и упомяни, что ты сейчас смотришь/ждёшь (Present Continuous).",
     "sampleAnswers": [
       "I agree, I think the pacing feels slow, though I'm still enjoying the animation.",
       "I actually like it so far, and I'm looking forward to next week's fight."

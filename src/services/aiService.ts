@@ -133,22 +133,22 @@ export async function reviewJournalEntriesViaGroq(
 }
 
 const RoleplayReviewSchema = z.object({
-  overallScore: z.number().min(0).max(100).default(75),
+  overallScore: z.coerce.number().min(0).max(100).catch(75),
   summaryRu: z.string().default(''),
   corrections: z
     .array(
       z.object({
-        original: z.string(),
-        improved: z.string(),
-        explanationRu: z.string(),
+        original: z.string().default(''),
+        improved: z.string().default(''),
+        explanationRu: z.string().default(''),
       })
     )
     .default([]),
   errorTags: z
     .array(
       z.object({
-        tag: z.string(),
-        labelRu: z.string(),
+        tag: z.string().default(''),
+        labelRu: z.string().default(''),
       })
     )
     .default([]),
@@ -238,7 +238,12 @@ Return ONLY valid JSON:
     onKeysUpdated
   );
 
-  const parsed = JSON.parse(extractJsonString(res.content));
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(extractJsonString(res.content));
+  } catch {
+    throw new Error('ИИ вернул некорректный JSON при разборе диалога. Попробуй ещё раз.');
+  }
   const validated = RoleplayReviewSchema.parse(parsed);
   if (validated.errorTags.length > 0) {
     await recordCanonicalErrorTags(validated.errorTags);

@@ -1,9 +1,13 @@
 import type { SrsRecord } from '../types/storage';
-import { deleteSrsRecord, getAllSrsRecords, saveSrsRecord } from './db';
+import { deleteSrsRecord, getAllQuestions, getAllSrsRecords, saveSrsRecord } from './db';
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
-export async function markSrsResult(questionId: string, isCorrect: boolean): Promise<void> {
+export async function markSrsResult(
+  questionId: string,
+  isCorrect: boolean,
+  options?: { forceRemove?: boolean }
+): Promise<void> {
   const all = await getAllSrsRecords();
   const existing = all.find((r) => r.questionId === questionId);
 
@@ -19,7 +23,19 @@ export async function markSrsResult(questionId: string, isCorrect: boolean): Pro
     return;
   }
 
+  if (options?.forceRemove) {
+    if (existing) {
+      await deleteSrsRecord(questionId);
+    }
+    return;
+  }
+
   if (!existing) return;
+
+  const now = Date.now();
+  if (existing.dueAt > now) {
+    return;
+  }
 
   const nextStage = existing.stage + 1;
   if (nextStage >= 3) {
@@ -32,15 +48,16 @@ export async function markSrsResult(questionId: string, isCorrect: boolean): Pro
   await saveSrsRecord({
     ...existing,
     stage: nextStage,
-    dueAt: Date.now() + delayDays * ONE_DAY_MS,
-    lastReviewedAt: Date.now(),
+    dueAt: now + delayDays * ONE_DAY_MS,
+    lastReviewedAt: now,
   });
 }
 
 export async function getDueSrsQuestionIds(now = Date.now()): Promise<string[]> {
-  const all = await getAllSrsRecords();
+  const [all, questions] = await Promise.all([getAllSrsRecords(), getAllQuestions()]);
+  const validIds = new Set(questions.map((q) => q.id));
   return all
-    .filter((r) => r.dueAt <= now)
+    .filter((r) => r.dueAt <= now && validIds.has(r.questionId))
     .sort((a, b) => a.dueAt - b.dueAt)
     .map((r) => r.questionId);
 }

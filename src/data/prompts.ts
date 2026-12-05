@@ -28,7 +28,7 @@ Evaluate tense/conditional accuracy, grammar, and naturalness.
 Scoring guide for "score" (integer 0-100):
 - "perfect": 90-100
 - "acceptable": 70-89
-- "grammar_error": 40-69
+- "grammar_error": 50-69
 - "tense_error": 0-49
 
 Return ONLY valid JSON:

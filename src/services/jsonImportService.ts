@@ -206,12 +206,12 @@ export function parseAndValidateQuestionPack(
     const candidate =
       rawItem && typeof rawItem === 'object'
         ? {
+            ...rawItem,
             id:
               typeof (rawItem as { id?: unknown }).id === 'string' &&
               (rawItem as { id: string }).id.trim().length > 0
                 ? (rawItem as { id: string }).id.trim()
                 : `imp_${Date.now()}_${index}`,
-            ...rawItem,
           }
         : rawItem;
 

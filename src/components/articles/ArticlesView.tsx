@@ -10,7 +10,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ARTICLE_CATEGORY_LABELS,
   ARTICLE_RULES,
@@ -64,6 +64,7 @@ function buildSpokenSentence(q: ArticleQuestion, choice: ArticleChoice): string 
 export function ArticlesView() {
   const addXp = useAppStore((s) => s.addXp);
   const setGroqKeys = useAppStore((s) => s.setGroqKeys);
+  const globalCheatSheetOpen = useAppStore((s) => s.cheatSheetOpen);
 
   const [category, setCategory] = useState<'all' | ArticleCategory>('all');
   const [cheatSheetOpen, setCheatSheetOpen] = useState(false);
@@ -97,6 +98,8 @@ export function ArticlesView() {
   } | null>(null);
 
   const currentQuestion = deck[deckIdx] ?? filteredPool[0];
+  const activeQuestionIdRef = useRef<string | undefined>(currentQuestion?.id);
+  activeQuestionIdRef.current = currentQuestion?.id;
   const isSentenceStart = currentQuestion.sentenceBefore.trim().length === 0;
 
   const isCorrectSelection = useCallback(
@@ -115,6 +118,7 @@ export function ArticlesView() {
     setDeck(shuffleAntiRepeat(nextPool, currentQuestion?.id));
     setDeckIdx(0);
     setSelected(null);
+    setAppealLoading(false);
     setAppealError(null);
     setAppealResult(null);
   };
@@ -127,6 +131,7 @@ export function ArticlesView() {
     setDeck(shuffleAntiRepeat(subset, currentQuestion?.id));
     setDeckIdx(0);
     setSelected(null);
+    setAppealLoading(false);
     setAppealError(null);
     setAppealResult(null);
   };
@@ -161,6 +166,7 @@ export function ArticlesView() {
   const handleNext = useCallback(() => {
     if (!currentQuestion) return;
     setSelected(null);
+    setAppealLoading(false);
     setAppealError(null);
     setAppealResult(null);
 
@@ -185,6 +191,7 @@ export function ArticlesView() {
 
   const handleAppeal = async () => {
     if (!currentQuestion || selected === null || appealLoading) return;
+    const reqQuestionId = currentQuestion.id;
     setAppealLoading(true);
     setAppealError(null);
     try {
@@ -206,6 +213,7 @@ export function ArticlesView() {
         },
         setGroqKeys
       );
+      if (activeQuestionIdRef.current !== reqQuestionId) return;
       setAppealResult(res);
       if (res.acceptable) {
         const nextStreak = streak + 1;
@@ -215,19 +223,24 @@ export function ArticlesView() {
         setStreak(nextStreak);
         setSessionXp((x) => x + gained);
         addXp(gained);
-        setMissedIds((prev) => prev.filter((id) => id !== currentQuestion.id));
+        setMissedIds((prev) => prev.filter((id) => id !== reqQuestionId));
       }
     } catch (err) {
+      if (activeQuestionIdRef.current !== reqQuestionId) return;
       setAppealError(err instanceof Error ? err.message : 'Ошибка проверки через Groq');
     } finally {
-      setAppealLoading(false);
+      if (activeQuestionIdRef.current === reqQuestionId) {
+        setAppealLoading(false);
+      }
     }
   };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (globalCheatSheetOpen || e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
       if (selected === null) {
         if (e.key === '1') {
@@ -244,13 +257,14 @@ export function ArticlesView() {
           handleAnswer('none');
         }
       } else if (e.key === 'Enter' || e.key === ' ') {
+        if (tag === 'BUTTON' || tag === 'A') return;
         e.preventDefault();
         handleNext();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selected, handleAnswer, handleNext]);
+  }, [globalCheatSheetOpen, selected, handleAnswer, handleNext]);
 
   const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 100;
   const answeredCorrectly =

@@ -53,6 +53,7 @@ export interface AppSettings {
   xp: number;
   lastKeyIndex: number;
   streakDays: number;
+  bestStreakDays?: number;
   lastPracticeDate?: string;
 }
 

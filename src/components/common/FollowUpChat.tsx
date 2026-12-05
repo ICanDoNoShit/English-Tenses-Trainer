@@ -58,7 +58,7 @@ export function FollowUpChat({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-300 transition hover:bg-indigo-500/20"
+        className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-700 transition hover:bg-indigo-500/20 dark:text-indigo-300"
       >
         <MessageCircleQuestion className="h-4 w-4" />
         <span>Уточнить у ИИ (почему так / я слышал иначе)</span>
@@ -67,8 +67,8 @@ export function FollowUpChat({
   }
 
   return (
-    <div className="mt-3 rounded-xl border border-indigo-500/30 bg-slate-900/70 p-3 dark:bg-slate-950/60">
-      <div className="mb-2 flex items-center justify-between text-xs font-medium text-indigo-300">
+    <div className="mt-3 rounded-xl border border-indigo-500/30 bg-white p-3 dark:bg-slate-900">
+      <div className="mb-2 flex items-center justify-between text-xs font-medium text-indigo-700 dark:text-indigo-300">
         <span className="flex items-center gap-1.5">
           <MessageCircleQuestion className="h-3.5 w-3.5" />
           Уточняющий вопрос по этому разбору
@@ -76,7 +76,7 @@ export function FollowUpChat({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="text-slate-400 hover:text-slate-200"
+          className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
         >
           Свернуть
         </button>
@@ -89,8 +89,8 @@ export function FollowUpChat({
               key={idx}
               className={`rounded-lg p-2.5 ${
                 msg.role === 'user'
-                  ? 'ml-6 bg-indigo-500/20 text-indigo-100'
-                  : 'mr-4 border border-slate-700 bg-slate-800/80 text-slate-200'
+                  ? 'ml-6 bg-indigo-50 text-indigo-900 dark:bg-indigo-500/20 dark:text-indigo-100'
+                  : 'mr-4 border border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200'
               }`}
             >
               {msg.role === 'assistant' ? (
@@ -103,7 +103,7 @@ export function FollowUpChat({
         </div>
       )}
 
-      {error && <p className="mb-2 text-xs text-rose-400">{error}</p>}
+      {error && <p className="mb-2 text-xs text-rose-600 dark:text-rose-400">{error}</p>}
 
       <form onSubmit={handleAsk} className="flex gap-2">
         <input
@@ -111,7 +111,7 @@ export function FollowUpChat({
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="Например: а почему нельзя Past Simple? Я слышал так на YouTube..."
-          className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+          className="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
         />
         <button
           type="submit"

@@ -8,15 +8,15 @@
     "prompt": "I can't join the raid right now — I ___ the new update yet.",
     "options": [
       "haven't downloaded",
-      "didn't download",
+      "hadn't downloaded",
       "am not downloading",
       "don't download"
     ],
     "correctIndex": 0,
-    "correctExplanation": "Маркер «yet» в отрицании указывает на действие, которое ещё не завершилось к настоящему моменту, поэтому используется Present Perfect (haven't downloaded).",
+    "correctExplanation": "Маркер «yet» в отрицании указывает на действие, которое ещё не завершилось к настоящему моменту («right now»), поэтому используется Present Perfect (haven't downloaded).",
     "optionExplanations": {
       "0": "Верно: haven't downloaded передаёт отсутствие результата к текущему моменту с маркером yet.",
-      "1": "Неверно: Past Simple требует законченного времени в прошлом (yesterday и т.п.) и не сочетается с результатом «ещё не» на данный момент в современном стандартном тесте.",
+      "1": "Неверно: Past Perfect (hadn't downloaded) относится к действию до другого момента в прошлом, а здесь речь о «right now».",
       "2": "Неверно: Present Continuous описывает процесс прямо сейчас, а с yet нужен Present Perfect.",
       "3": "Неверно: Present Simple описывает регулярные действия, а здесь речь о конкретном текущем статусе обновления."
     }
@@ -52,7 +52,7 @@
     "prompt": "___ you ever ___ an anime series in one weekend?",
     "options": [
       "Have / binged",
-      "Did / binge",
+      "Were / binging",
       "Are / binging",
       "Have / been binging"
     ],
@@ -60,7 +60,7 @@
     "correctExplanation": "Вопрос о жизненном опыте с маркером «ever» (когда-либо) строится в Present Perfect: Have you ever binged.",
     "optionExplanations": {
       "0": "Верно: Have / binged — стандартная форма вопроса о жизненном опыте с ever.",
-      "1": "Неверно: Past Simple спрашивает о конкретном прошлом периоде, а не обо всём опыте до настоящего момента.",
+      "1": "Неверно: Past Continuous не используется для вопроса обо всём жизненном опыте с ever.",
       "2": "Неверно: Present Continuous не используется с ever для вопроса о прошлом опыте.",
       "3": "Неверно: Present Perfect Continuous не сочетается с ever для обозначения завершённого опыта целиком («целый сериал за выходные»)."
     }
@@ -148,7 +148,7 @@
     "level": "B1",
     "vibe": "discord",
     "prompt": "Mia ___ (not / reply) to my DM yet, so maybe she's asleep.",
-    "acceptedAnswers": ["hasn't replied", "has not replied"],
+    "acceptedAnswers": ["hasn't replied", "has not replied", "'s not replied"],
     "explanation": "С наречием «yet» в отрицательном предложении используется Present Perfect: hasn't replied / has not replied."
   },
   {
@@ -334,19 +334,19 @@
     "topics": ["present_perfect_continuous"],
     "level": "B1",
     "vibe": "youtube",
-    "prompt": "How long ___ your friend ___ content for YouTube?",
+    "prompt": "Her channel is growing so fast — how long ___ your friend ___ content for YouTube?",
     "options": [
       "has / been making",
       "is / making",
-      "did / make",
+      "was / making",
       "does / make"
     ],
     "correctIndex": 0,
-    "correctExplanation": "Вопрос «How long» о действии, которое началось в прошлом и продолжается сейчас, требует Present Perfect Continuous: has ... been making.",
+    "correctExplanation": "Вопрос «How long» о действии, которое началось в прошлом и продолжается сейчас (channel is growing), требует Present Perfect Continuous: has ... been making.",
     "optionExplanations": {
       "0": "Верно: has / been making — точная форма для длительности процесса до настоящего момента.",
       "1": "Неверно: Present Continuous не передаёт длительность от прошлого до текущего момента с «How long».",
-      "2": "Неверно: Past Simple с «How long» означает уже завершённый период в прошлом.",
+      "2": "Неверно: Past Continuous описывает процесс в прошлом, а не длительность до настоящего момента.",
       "3": "Неверно: Present Simple не используется для вопроса о том, как долго длится занятие."
     }
   },
@@ -400,18 +400,18 @@
     "topics": ["present_perfect_continuous"],
     "level": "B2",
     "vibe": "daily_life",
-    "prompt": "Why are your hands covered in paint? ___ you ___ your desk setup?",
+    "prompt": "You've already put the brushes away, so why are your hands covered in paint? ___ you ___ your desk setup?",
     "options": [
       "Have / been repainting",
-      "Are / repainting",
+      "Will / repaint",
       "Did / repaint",
       "Do / repaint"
     ],
     "correctIndex": 0,
-    "correctExplanation": "Видимые следы недавнего процесса («hands covered in paint») — классический случай Present Perfect Continuous: Have you been repainting?",
+    "correctExplanation": "Видимые следы недавнего процесса («hands covered in paint», кисти уже убраны) — классический случай Present Perfect Continuous: Have you been repainting?",
     "optionExplanations": {
-      "0": "Верно: Have / been repainting спрашивает о процессе, следы которого видны сейчас.",
-      "1": "Неверно: если он уже стоит перед вами с испачканными руками, вопрос скорее о недавнем процессе, а не о действии в эту секунду.",
+      "0": "Верно: Have / been repainting спрашивает о недавнем процессе, следы которого видны сейчас.",
+      "1": "Неверно: Future Simple относится к будущему, а следы краски уже на руках.",
       "2": "Неверно: Past Simple менее естественен при акценте на очевидных следах процесса в настоящем.",
       "3": "Неверно: Present Simple спрашивает о привычке, что не подходит к ситуации."
     }
@@ -622,7 +622,7 @@
       "have edited",
       "have been editing",
       "am editing",
-      "edited"
+      "had edited"
     ],
     "correctIndex": 0,
     "correctExplanation": "Указано точное количество завершённых единиц результата («three videos») за незавершённый период («today»), поэтому нужен Present Perfect Simple: have edited.",
@@ -630,7 +630,7 @@
       "0": "Верно: have edited фиксирует конкретный количественный результат — 3 готовых видео.",
       "1": "Неверно: Present Perfect Continuous не используется с точным количеством завершённых объектов (three videos).",
       "2": "Неверно: Present Continuous означает процесс прямо сейчас, а говорящий уже делает перерыв.",
-      "3": "Неверно: с незавершённым периодом «today» и итогом на момент речи нужен Present Perfect."
+      "3": "Неверно: Past Perfect (had edited) требует привязки к моменту в прошлом, а не к незавершённому «today» и «I'm taking a break»."
     }
   },
   {
@@ -687,7 +687,7 @@
     "options": [
       "Have / been eating",
       "Have / eaten",
-      "Did / eat",
+      "Had / been eating",
       "Do / eat"
     ],
     "correctIndex": 0,
@@ -695,7 +695,7 @@
     "optionExplanations": {
       "0": "Верно: Have / been eating фокусируется на процессе, объясняющем текущую картину (пролитый бульон).",
       "1": "Неверно: Have / eaten спрашивало бы о факте «поел ли ты вообще», а не о самом процессе поедания в темноте.",
-      "2": "Неверно: при опоре на свежие следы прямо перед глазами в настоящем естественен Present Perfect Continuous.",
+      "2": "Неверно: Past Perfect Continuous относится к прошлому до другого прошлого события, а здесь свежие следы прямо сейчас.",
       "3": "Неверно: Present Simple спрашивает о регулярной привычке, а здесь речь о конкретном беспорядке сейчас."
     }
   },
@@ -710,7 +710,7 @@
       "have analyzed",
       "have been analyzing",
       "are analyzing",
-      "analyzed"
+      "had analyzed"
     ],
     "correctIndex": 0,
     "correctExplanation": "Фраза «so we're ready to write the conclusion» показывает, что анализ полностью завершён и результат готов — это Present Perfect Simple: have analyzed.",
@@ -718,7 +718,7 @@
       "0": "Верно: have analyzed подчёркивает завершённость задачи и готовность переходить к следующему этапу.",
       "1": "Неверно: have been analyzing означало бы, что анализ ещё идёт или акцент на процессе, а не на полной готовности к выводам.",
       "2": "Неверно: если анализ ещё в процессе, команда не может уже писать финальный вывод на его основе.",
-      "3": "Неверно: при прямом следствии в настоящем («so we're ready») нужен Present Perfect."
+      "3": "Неверно: Past Perfect (had analyzed) относится к прошлому, а не к текущему итогу («so we're ready»)."
     }
   },
   {
@@ -1009,7 +1009,7 @@
     "topics": ["past_simple", "present_perfect"],
     "level": "B2",
     "vibe": "travel",
-    "prompt": "___ you ___ to Kyoto yet, or is this your first trip to Japan?",
+    "prompt": "___ you ___ to Kyoto before, or is this your first trip to Japan?",
     "options": [
       "Have / been",
       "Did / go",
@@ -1017,11 +1017,11 @@
       "Have / gone"
     ],
     "correctIndex": 0,
-    "correctExplanation": "Вопрос о жизненном опыте с «yet» («вы уже бывали...?») требует Present Perfect: Have you been to Kyoto yet?",
+    "correctExplanation": "Вопрос о жизненном опыте с «before» («вы уже бывали раньше...?») в сочетании с настоящим временем («is this your first trip») требует Present Perfect: Have you been to Kyoto before?",
     "optionExplanations": {
       "0": "Верно: Have / been — стандартная форма вопроса о посещённых местах к настоящему моменту.",
-      "1": "Неверно: Past Simple с «yet» не используется в стандартном вопросе о жизненном опыте.",
-      "2": "Неверно: Past Continuous не сочетается с «yet» и вопросом об опыте.",
+      "1": "Неверно: Past Simple с вопросом о жизненном опыте до настоящего момента («is this your first trip») не используется — нужен Present Perfect.",
+      "2": "Неверно: Past Continuous не сочетается с «before» и вопросом об опыте.",
       "3": "Неверно: «Have you gone to...» означает, что человек сейчас уехал туда и не вернулся, а не спрашивает о его прошлом опыте."
     }
   },
@@ -1106,7 +1106,7 @@
     "level": "B2",
     "vibe": "daily_life",
     "prompt": "I ___ (not / drink) any energy drinks this week — trying to fix my sleep schedule.",
-    "acceptedAnswers": ["haven't drunk", "have not drunk"],
+    "acceptedAnswers": ["haven't drunk", "have not drunk", "'ve not drunk"],
     "explanation": "Незавершённый период «this week» с текущим результатом требует Present Perfect: haven't drunk / have not drunk."
   },
   {

@@ -39,12 +39,12 @@
     "topics": ["past_perfect"],
     "level": "B2",
     "vibe": "anime",
-    "prompt": "I couldn't avoid spoilers on Twitter because half of my feed ___ the season finale before I woke up.",
+    "prompt": "I couldn't avoid spoilers on Twitter because half of my feed ___ the season finale by the time I woke up.",
     "options": ["watched", "had watched", "were watching", "have watched"],
     "correctIndex": 1,
-    "correctExplanation": "Лента посмотрела финал ещё до того, как ты проснулся (before I woke up), поэтому используется Past Perfect: had watched.",
+    "correctExplanation": "Лента посмотрела финал ещё до того, как ты проснулся (by the time I woke up), поэтому используется Past Perfect: had watched.",
     "optionExplanations": {
-      "0": "Past Simple не передаёт чёткого предшествования действию woke up.",
+      "0": "С маркером by the time + Past Simple для действия, завершившегося к тому моменту, требуется Past Perfect, а не Past Simple.",
       "1": "Верно! Past Perfect фиксирует действие, завершившееся до другого события в прошлом.",
       "2": "Past Continuous описывает процесс в момент пробуждения, а спойлеры уже были в ленте после просмотра.",
       "3": "Present Perfect не сочетается с привязкой к прошлому моменту woke up."
@@ -121,8 +121,8 @@
     "level": "B2",
     "vibe": "tech",
     "prompt": "After we ___ (deploy) the hotfix, the server load finally dropped back to normal.",
-    "acceptedAnswers": ["had deployed", "'d deployed"],
-    "explanation": "Сначала выкатили хотфикс, потом упала нагрузка. Для подчёркнутого предшествования используется Past Perfect: had deployed / 'd deployed."
+    "acceptedAnswers": ["had deployed", "'d deployed", "deployed"],
+    "explanation": "Сначала выкатили хотфикс, потом упала нагрузка. Для подчёркнутого предшествования используется Past Perfect (had deployed / 'd deployed), но с союзом after допустим и Past Simple (deployed)."
   },
   {
     "id": "b5_pp_10",
@@ -145,7 +145,7 @@
       "By the time we got to the cinema, the trailers had already ended.",
       "By the time we arrived at the cinema, the trailers had already finished."
     ],
-    "tenseLogicHint": "Опора на past_perfect: окончание трейлеров произошло раньше твоего прихода (By the time + Past Simple, ... had already V3)."
+    "tenseLogicHint": "Опора на Past Perfect: окончание трейлеров произошло раньше твоего прихода (By the time + Past Simple, ... had already V3)."
   },
   {
     "id": "b5_pp_12",
@@ -158,7 +158,7 @@
       "He realized he had forgotten to mute his mic only after he finished the match.",
       "He only realized he'd forgotten to turn off his mic after he had finished the game."
     ],
-    "tenseLogicHint": "Опора на past_perfect: забыть выключить микрофон (had forgotten) случилось раньше момента осознания (realized)."
+    "tenseLogicHint": "Опора на Past Perfect: забыть выключить микрофон (had forgotten) случилось раньше момента осознания (realized)."
   },
   {
     "id": "b5_pp_13",
@@ -171,7 +171,7 @@
       "I had never seen such a clear sky before I went to Iceland.",
       "I'd never seen such a clear sky until I traveled to Iceland."
     ],
-    "tenseLogicHint": "Опора на past_perfect: опыт до конкретной поездки в прошлом передаётся через had never + V3."
+    "tenseLogicHint": "Опора на Past Perfect: опыт до конкретной поездки в прошлом передаётся через had never + V3."
   },
   {
     "id": "b5_pp_14",
@@ -184,7 +184,7 @@
       "Hardly had they restarted the database when the website crashed again.",
       "No sooner had they rebooted the database than the site went down again."
     ],
-    "tenseLogicHint": "Опора на past_perfect: используй инверсию Hardly had + S + V3 ... when или No sooner had + S + V3 ... than."
+    "tenseLogicHint": "Опора на Past Perfect: используй инверсию Hardly had + S + V3 ... when или No sooner had + S + V3 ... than."
   },
   {
     "id": "b5_pp_15",
@@ -378,7 +378,7 @@
       "I had been studying for the physics exam all night, so I almost fell asleep in class.",
       "I'd been prepping for the physics exam all night, so I nearly fell asleep during the lecture."
     ],
-    "tenseLogicHint": "Опора на past_perfect_continuous: длительная подготовка всю ночь (had been studying) объясняет усталость в прошлом."
+    "tenseLogicHint": "Опора на Past Perfect Continuous: длительная подготовка всю ночь (had been studying) объясняет усталость в прошлом."
   },
   {
     "id": "b5_ppc_11",
@@ -391,7 +391,7 @@
       "How long had your laptop been making noise before the fan finally stopped?",
       "How long had your laptop been buzzing before the fan finally stopped?"
     ],
-    "tenseLogicHint": "Опора на past_perfect_continuous: вопрос о длительности процесса до момента в прошлом строится через How long had ... been V-ing?"
+    "tenseLogicHint": "Опора на Past Perfect Continuous: вопрос о длительности процесса до момента в прошлом строится через How long had ... been V-ing?"
   },
   {
     "id": "b5_ppc_12",
@@ -404,7 +404,7 @@
       "She was in great shape because she had been running every morning for six months.",
       "She was in great shape because she'd been jogging in the mornings for half a year."
     ],
-    "tenseLogicHint": "Опора на past_perfect_continuous: регулярный процесс в течение полугода до момента в прошлом передаётся через had been V-ing."
+    "tenseLogicHint": "Опора на Past Perfect Continuous: регулярный процесс в течение полугода до момента в прошлом передаётся через had been V-ing."
   },
   {
     "id": "b5_ppc_13",
@@ -655,7 +655,7 @@
       "When I opened the fridge, I saw that someone had eaten my slice of pizza.",
       "When I opened the fridge, I noticed someone had eaten my piece of pizza."
     ],
-    "tenseLogicHint": "Опора на past_simple и past_perfect: открыл и увидел — последовательно в Past Simple, а пиццу съели раньше — Past Perfect."
+    "tenseLogicHint": "Опора на Past Simple и Past Perfect: открыл и увидел — последовательно в Past Simple, а пиццу съели раньше — Past Perfect."
   },
   {
     "id": "b5_ps_pp_13",
@@ -663,12 +663,12 @@
     "topics": ["past_simple", "past_perfect"],
     "level": "B2",
     "vibe": "university",
-    "ru": "Он не сдал зачёт, потому что пропустил слишком много семинаров.",
+    "ru": "Он не сдал экзамен, потому что пропустил слишком много семинаров.",
     "referenceAnswers": [
-      "He failed the test because he had skipped too many seminars.",
-      "He didn't pass the credit because he had missed too many classes."
+      "He failed the exam because he had skipped too many seminars.",
+      "He didn't pass the test because he had missed too many classes."
     ],
-    "tenseLogicHint": "Опора на past_simple и past_perfect: провал зачёта — Past Simple, а пропуск семинаров до этого — Past Perfect."
+    "tenseLogicHint": "Опора на Past Simple и Past Perfect: провал экзамена — Past Simple, а пропуск семинаров до этого — Past Perfect."
   },
   {
     "id": "b5_ps_pp_14",
@@ -681,7 +681,7 @@
       "We only ordered a taxi when we made sure we had already packed everything.",
       "We called a cab only after we checked that we had packed all our things."
     ],
-    "tenseLogicHint": "Опора на past_simple и past_perfect: заказали и убедились — Past Simple, а сборы вещей завершились до этого — Past Perfect."
+    "tenseLogicHint": "Опора на Past Simple и Past Perfect: заказали и убедились — Past Simple, а сборы вещей завершились до этого — Past Perfect."
   },
   {
     "id": "b5_ps_pp_15",
@@ -694,7 +694,7 @@
       "As soon as they had shut down the old server, the traffic immediately switched to the cloud.",
       "Once they turned off the old server, traffic instantly switched to the cloud."
     ],
-    "tenseLogicHint": "Опора на past_simple и past_perfect: отключение сервера (Past Perfect) предшествовало мгновенному переключению трафика (Past Simple)."
+    "tenseLogicHint": "Опора на Past Simple и Past Perfect: отключение сервера (Past Perfect) предшествовало мгновенному переключению трафика (Past Simple)."
   },
   {
     "id": "b5_ps_pp_16",
@@ -903,7 +903,7 @@
     "level": "B2",
     "vibe": "gaming",
     "prompt": "By the time you finish downloading the 100 GB update, I ___ (already / reach) level 20.",
-    "acceptedAnswers": ["will have already reached", "'ll have already reached"],
+    "acceptedAnswers": ["will have already reached", "'ll have already reached", "will already have reached", "'ll already have reached"],
     "explanation": "К моменту завершения загрузки результат (достичь 20-го уровня) уже будет выполнен — используем Future Perfect."
   },
   {
@@ -957,7 +957,7 @@
       "By five o'clock, I will have finished all the cleaning and ordered pizza.",
       "By 5 p.m., I'll have already done all the cleaning and ordered a pizza."
     ],
-    "tenseLogicHint": "Опора на future_perfect: завершённый результат к будущему времени (By 5 p.m. -> will have + V3)."
+    "tenseLogicHint": "Опора на Future Perfect: завершённый результат к будущему времени (By 5 p.m. -> will have + V3)."
   },
   {
     "id": "b5_fp_fpc_13",
@@ -970,7 +970,7 @@
       "Next year, we will have been playing on the same team for three years.",
       "By next year, we'll have been playing together in the same squad for three years."
     ],
-    "tenseLogicHint": "Опора на future_perfect_continuous: продолжительность совместной игры к дате в будущем (will have been playing ... for three years)."
+    "tenseLogicHint": "Опора на Future Perfect Continuous: продолжительность совместной игры к дате в будущем (will have been playing ... for three years)."
   },
   {
     "id": "b5_fp_fpc_14",
@@ -983,7 +983,7 @@
       "By the end of the sprint, the team will have fixed all the critical bugs.",
       "The team will have resolved all critical bugs by the end of the sprint."
     ],
-    "tenseLogicHint": "Опора на future_perfect: результат работы к дедлайну (By the end of the sprint) — will have + V3."
+    "tenseLogicHint": "Опора на Future Perfect: результат работы к дедлайну (By the end of the sprint) — will have + V3."
   },
   {
     "id": "b5_fp_fpc_15",

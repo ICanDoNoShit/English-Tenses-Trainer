@@ -12,6 +12,8 @@ export const CANONICAL_ERROR_TAGS: CanonicalErrorTag[] = [
   { tag: 'will_vs_going_to', labelRu: 'Спонтанное will vs запланированное going to' },
   { tag: 'future_in_time_clause', labelRu: 'will после when/if/until/as soon as в придаточном времени' },
   { tag: 'future_continuous_vs_simple', labelRu: 'Future Continuous vs Future Simple' },
+  { tag: 'future_perfect_error', labelRu: 'Ошибка в Future Perfect / Future Perfect Continuous' },
+  { tag: 'connectors_error', labelRu: 'Ошибка в союзах и связках (despite / although / unless)' },
   { tag: 'would_after_if', labelRu: 'would в условии после if (в 1st/2nd/3rd Conditional)' },
   { tag: 'wrong_conditional_type', labelRu: 'Неверный тип Conditional (реальность vs гипотеза)' },
   { tag: 'mixed_conditional_error', labelRu: 'Ошибка в Mixed Conditional (связь прошлого и настоящего)' },

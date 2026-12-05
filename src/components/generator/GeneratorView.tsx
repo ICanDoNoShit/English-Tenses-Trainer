@@ -98,14 +98,14 @@ export function GeneratorView() {
   return (
     <div className="space-y-6">
       {/* 1. Curated Bank Summary */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
+      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-              <BookOpen className="h-5 w-5 text-indigo-400" />
+            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
+              <BookOpen className="h-5 w-5 text-indigo-500 dark:text-indigo-400" />
               <span>Курируемая база заданий ({questions.length})</span>
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
               Проверенный вручную банк вопросов по всем темам программы — используется в Лесенке и в Бесконечном режиме.
             </p>
           </div>
@@ -115,26 +115,26 @@ export function GeneratorView() {
           {ALL_TYPES.map((t) => (
             <div
               key={t.id}
-              className="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2.5"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-950/70"
             >
-              <p className="text-[11px] text-slate-400">{t.label}</p>
-              <p className="mt-0.5 text-lg font-bold text-white">{statsByType[t.id] ?? 0}</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">{t.label}</p>
+              <p className="mt-0.5 text-lg font-bold text-slate-900 dark:text-white">{statsByType[t.id] ?? 0}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* 2. Question Bank Browser */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 space-y-4">
+      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-base font-bold text-white">
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">
             Просмотр базы ({filteredQuestions.length} из {questions.length})
           </h3>
           {questions.some((q) => q.source !== 'builtin') && (
             <button
               type="button"
               onClick={handleClearCustom}
-              className="text-xs text-rose-400 hover:text-rose-300"
+              className="text-xs text-rose-600 hover:text-rose-500 dark:text-rose-400 dark:hover:text-rose-300"
             >
               Удалить импортированные вручную
             </button>
@@ -143,20 +143,20 @@ export function GeneratorView() {
 
         <div className="grid gap-2.5 sm:grid-cols-3">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Поиск по тексту или ID..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 pl-8 pr-3 text-xs text-slate-200 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:placeholder:text-slate-500"
             />
           </div>
 
           <select
             value={filterTopic}
             onChange={(e) => setFilterTopic(e.target.value)}
-            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
+            className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
           >
             <option value="all">Все темы</option>
             {ALL_TOPIC_IDS.map((id) => (
@@ -169,7 +169,7 @@ export function GeneratorView() {
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
-            className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
+            className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
           >
             <option value="all">Все форматы</option>
             {ALL_TYPES.map((t) => (
@@ -193,29 +193,29 @@ export function GeneratorView() {
             return (
               <div
                 key={q.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs"
+                className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-slate-950/60"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded bg-indigo-500/15 px-1.5 py-0.5 font-mono text-[10px] text-indigo-300">
+                    <span className="rounded bg-indigo-500/15 px-1.5 py-0.5 font-mono text-[10px] text-indigo-700 dark:text-indigo-300">
                       {q.type}
                     </span>
-                    <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">
+                    <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                       {q.level}
                     </span>
                     <span className="text-[10px] text-slate-500">{q.source}</span>
                     {q.topics.map((t) => (
-                      <span key={t} className="text-[10px] text-slate-400">
+                      <span key={t} className="text-[10px] text-slate-500 dark:text-slate-400">
                         #{TOPIC_CATALOG[t]?.shortTitle ?? t}
                       </span>
                     ))}
                   </div>
-                  <p className="mt-1 truncate text-slate-200">{preview}</p>
+                  <p className="mt-1 truncate text-slate-800 dark:text-slate-200">{preview}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleDeleteOne(q.id)}
-                  className="text-slate-500 hover:text-rose-400"
+                  className="text-slate-400 hover:text-rose-500 dark:text-slate-500 dark:hover:text-rose-400"
                   title="Удалить"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -227,24 +227,27 @@ export function GeneratorView() {
       </div>
 
       {/* 3. Manual JSON Import */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
-        <h3 className="flex items-center gap-2 text-base font-bold text-white">
-          <FileJson className="h-4 w-4 text-emerald-400" />
+      <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
+        <h3 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+          <FileJson className="h-4 w-4 text-emerald-500 dark:text-emerald-400" />
           <span>Ручной импорт своих заданий (JSON)</span>
         </h3>
         <textarea
           rows={4}
           value={manualJson}
-          onChange={(e) => setManualJson(e.target.value)}
+          onChange={(e) => {
+            setManualJson(e.target.value);
+            setPreviewReport(null);
+          }}
           placeholder='При желании вставь JSON-массив или объект {"items": [...]} со своими вопросами...'
-          className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-slate-200 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:placeholder:text-slate-500"
         />
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             disabled={!manualJson.trim()}
             onClick={handlePreviewJson}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-semibold text-white hover:border-indigo-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-4 py-2 text-xs font-semibold text-slate-800 hover:border-indigo-500 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           >
             <Upload className="h-3.5 w-3.5" />
             <span>Проверить (Zod) и показать превью</span>
@@ -261,20 +264,20 @@ export function GeneratorView() {
         </div>
 
         {statusMsg && (
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/40 px-3.5 py-2 text-xs text-emerald-200">
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-50 px-3.5 py-2 text-xs text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
             {statusMsg}
           </div>
         )}
 
         {previewReport && (
-          <div className="rounded-xl border border-slate-700 bg-slate-950/70 p-3.5 text-xs space-y-1.5">
-            <p className="text-slate-200">
-              Валидных: <strong className="text-emerald-400">{previewReport.validItems.length}</strong> ·
-              Дублей: <strong className="text-amber-300">{previewReport.duplicateCount}</strong> ·
-              Отклонено: <strong className="text-rose-400">{previewReport.skippedCount}</strong>
+          <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs dark:border-slate-700 dark:bg-slate-950/70">
+            <p className="text-slate-800 dark:text-slate-200">
+              Валидных: <strong className="text-emerald-600 dark:text-emerald-400">{previewReport.validItems.length}</strong> ·
+              Дублей: <strong className="text-amber-600 dark:text-amber-300">{previewReport.duplicateCount}</strong> ·
+              Отклонено: <strong className="text-rose-600 dark:text-rose-400">{previewReport.skippedCount}</strong>
             </p>
             {previewReport.errors.length > 0 && (
-              <ul className="list-disc pl-4 text-rose-300">
+              <ul className="list-disc pl-4 text-rose-600 dark:text-rose-300">
                 {previewReport.errors.slice(0, 5).map((e, i) => (
                   <li key={i}>{e}</li>
                 ))}

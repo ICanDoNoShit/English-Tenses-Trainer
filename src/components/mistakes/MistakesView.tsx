@@ -212,12 +212,10 @@ export function MistakesView() {
             <TrendingDown className="h-4 w-4 text-rose-500" />
           </div>
           <p className="mt-2 text-2xl font-bold text-rose-600 dark:text-rose-400">
-            {analytics.totalPatternHits > 0
-              ? analytics.totalPatternHits
-              : analytics.totalTopicErrors}
+            {analytics.totalPatternHits}
           </p>
           <p className="mt-0.5 text-[11px] text-slate-500">
-            В очереди SRS на повтор: {dueQuestions.length}
+            Ошибок по темам: {analytics.totalTopicErrors} · В очереди SRS: {dueQuestions.length}
           </p>
         </div>
 

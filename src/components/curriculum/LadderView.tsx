@@ -36,17 +36,51 @@ const ACTIVE_TYPES_DEFAULT: QuestionType[] = [
   'mc',
 ];
 
+const QUESTION_TYPE_LABELS: Record<QuestionType, string> = {
+  mc: 'Тест MC',
+  cloze: 'Пропуски',
+  rewriting: 'Перефразирование',
+  translation: 'Перевод',
+  micro_dialogue: 'Микро-диалог',
+};
+
+function pluralTopics(n: number): string {
+  const mod100 = n % 100;
+  const mod10 = n % 10;
+  if (mod100 >= 11 && mod100 <= 14) return `${n} тем`;
+  if (mod10 === 1) return `${n} тема`;
+  if (mod10 >= 2 && mod10 <= 4) return `${n} темы`;
+  return `${n} тем`;
+}
+
 function prioritizeActiveMix(questions: StoredQuestion[], limit = 10): StoredQuestion[] {
-  const weights: Record<QuestionType, number> = {
-    translation: 1,
-    micro_dialogue: 2,
-    rewriting: 3,
-    cloze: 4,
-    mc: 5,
-  };
-  return [...questions]
-    .sort((a, b) => weights[a.type] - weights[b.type] || Math.random() - 0.5)
-    .slice(0, limit);
+  const buckets = new Map<QuestionType, StoredQuestion[]>();
+  for (const t of ACTIVE_TYPES_DEFAULT) {
+    buckets.set(t, []);
+  }
+  const shuffled = [...questions].sort(() => Math.random() - 0.5);
+  for (const q of shuffled) {
+    const bucket = buckets.get(q.type);
+    if (bucket) {
+      bucket.push(q);
+    }
+  }
+
+  const result: StoredQuestion[] = [];
+  const types = ACTIVE_TYPES_DEFAULT;
+  while (result.length < limit) {
+    let addedInRound = false;
+    for (const t of types) {
+      if (result.length >= limit) break;
+      const bucket = buckets.get(t);
+      if (bucket && bucket.length > 0) {
+        result.push(bucket.shift()!);
+        addedInRound = true;
+      }
+    }
+    if (!addedInRound) break;
+  }
+  return result;
 }
 
 export function LadderView() {
@@ -109,7 +143,10 @@ export function LadderView() {
     );
   };
 
-  const handleStartStep = async (step: CurriculumStep) => {
+  const handleStartStep = async (
+    step: CurriculumStep,
+    initialPhase: 'theory' | 'practice' = 'theory'
+  ) => {
     setStatusMsg('');
     if (examMcOnly) {
       const mcMatching = getMatchingForStep(step, ['mc']);
@@ -130,7 +167,7 @@ export function LadderView() {
           blindMode: step.stepType !== 'study',
           stepId: step.id,
           isGuidedLesson: true,
-          lessonPhase: 'theory',
+          lessonPhase: initialPhase,
         });
         return;
       }
@@ -147,7 +184,7 @@ export function LadderView() {
         blindMode: step.stepType !== 'study',
         stepId: step.id,
         isGuidedLesson: true,
-        lessonPhase: 'theory',
+        lessonPhase: initialPhase,
       });
       return;
     }
@@ -226,7 +263,11 @@ export function LadderView() {
   const handleDailySession = async () => {
     setStatusMsg('');
     const dueIds = await getDueSrsQuestionIds();
-    const dueItems = questions.filter((q) => dueIds.includes(q.id)).slice(0, 3);
+    const typeFilter = (q: StoredQuestion) => (!examMcOnly ? true : q.type === 'mc');
+
+    const dueItems = questions
+      .filter((q) => dueIds.includes(q.id) && typeFilter(q))
+      .slice(0, 3);
 
     const nextStep =
       CURRICULUM_STEPS.find((s) => !settings.completedStepIds.includes(s.id)) ??
@@ -236,9 +277,13 @@ export function LadderView() {
       (q) =>
         q.topics.length > 0 &&
         q.topics.every((t) => nextStep.topics.includes(t)) &&
-        !dueIds.includes(q.id)
+        !dueIds.includes(q.id) &&
+        typeFilter(q)
     );
-    const activePool = stepPool.length > 0 ? stepPool : questions.filter((q) => !dueIds.includes(q.id));
+    const usedFallbackPool = stepPool.length === 0;
+    const activePool = !usedFallbackPool
+      ? stepPool
+      : questions.filter((q) => !dueIds.includes(q.id) && typeFilter(q));
     const picked = prioritizeActiveMix(activePool, 7);
 
     const combined = [...dueItems, ...picked];
@@ -247,12 +292,18 @@ export function LadderView() {
       return;
     }
 
+    const canAttributeStep =
+      !usedFallbackPool &&
+      dueItems.every(
+        (q) => q.topics.length > 0 && q.topics.every((t) => nextStep.topics.includes(t))
+      );
+
     startSession({
-      title: `Сессия дня (${nextStep.stepNumber} ${nextStep.title})`,
+      title: `Сессия дня (${nextStep.stepNumber} ${nextStep.title})${examMcOnly ? ' (Тесты MC)' : ''}`,
       topics: nextStep.topics,
       questions: combined,
       blindMode: true,
-      stepId: nextStep.id,
+      ...(canAttributeStep ? { stepId: nextStep.id } : {}),
     });
   };
 
@@ -263,7 +314,7 @@ export function LadderView() {
       return;
     }
     startSession({
-      title: `Свободный микс (${customTopics.length} тем)`,
+      title: `Свободный микс (${pluralTopics(customTopics.length)})`,
       topics: customTopics,
       questions: prioritizeActiveMix(matching, 12),
       blindMode,
@@ -556,7 +607,7 @@ export function LadderView() {
                           )
                         }
                       />
-                      <span>{type}</span>
+                      <span>{QUESTION_TYPE_LABELS[type]}</span>
                     </label>
                   );
                 })}
@@ -823,7 +874,7 @@ export function LadderView() {
                 onClick={() => {
                   const step = theoryStep;
                   setTheoryStep(null);
-                  void handleStartStep(step);
+                  void handleStartStep(step, 'practice');
                 }}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
               >

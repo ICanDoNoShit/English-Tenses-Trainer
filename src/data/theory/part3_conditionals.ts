@@ -42,7 +42,7 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
           'Описывает повторяющиеся ситуации из вашей повседневной жизни: что вы обычно делаете при определённом триггере.',
         examples: [
           {
-            en: 'If I watch anime late at night, I always oversleep my morning lecture.',
+            en: 'If I watch anime late at night, I always sleep through my morning lecture.',
             ru: 'Если я смотрю аниме поздно ночью, я всегда просыпаю утреннюю лекцию.',
           },
           {
@@ -220,8 +220,8 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
             ru: 'Если бы у меня была видеокарта получше, я бы стримил Elden Ring в 1440p без лагов.',
           },
           {
-            en: 'If our university cancelled 8 a.m. classes, students would actually show up.',
-            ru: 'Если бы наш универ отменил пары в 8 утра, студенты бы реально на них ходили.',
+            en: 'If our university moved 8 a.m. classes to 10 a.m., students would actually show up.',
+            ru: 'Если бы наш универ перенёс пары с 8 на 10 утра, студенты бы реально на них ходили.',
           },
         ],
       },
@@ -265,7 +265,7 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
             ru: 'Если бы мне довелось переделывать приложение, я бы упростил экран знакомства.',
           },
           {
-            en: 'Were it not for your carry in the final round, we would be stuck in Silver.',
+            en: 'Had it not been for your carry in the final round, we would be stuck in Silver.',
             ru: 'Если бы не твой керри в финальном раунде, мы бы так и сидели в Серебре.',
           },
         ],
@@ -286,7 +286,7 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
         },
       },
       {
-        vsTitleRu: 'If I was vs If I were',
+        vsTitleRu: 'If I were vs If I was',
         explanationRu:
           'Грамматически традиционный вариант для сослагательного наклонения — were для всех лиц. В разговорном языке was с I/he/she встречается постоянно, но на экзаменах и в «If I were you» безопаснее писать were.',
         pairA: {
@@ -303,7 +303,7 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
       'Никогда не ставьте would внутрь стандартной if-части: «If I would have time» — частая ошибка; правильно «If I had time».',
       'В устойчивой фразе для совета всегда сохраняйте were: «If I were you» (вариант «If I was you» считается разговорным и стилистически слабым).',
       'Конструкция «If + were to + V1» подчёркивает, что событие в будущем звучит совсем гипотетически или деликатно: «If they were to nerf this hero, the meta would shift».',
-      'Для усиления гипотетического оттенка в главной части можно использовать Past Continuous с would: «If I weren’t cramming for finals, I would be playing Valorant right now».',
+      'Для усиления гипотетического оттенка в главной части можно использовать Conditional Continuous (`would be + V-ing`): «If I weren’t cramming for finals, I would be playing Valorant right now».',
     ],
   },
 
@@ -379,11 +379,11 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
         explanationRu:
           'В чистом Third Conditional и причина, и результат остались в прошлом. В Mixed (3+2) причина в прошлом, но её последствие ощущается прямо сейчас.',
         pairA: {
-          en: 'If I had slept earlier, I would have woken up on time. (и то, и то было утром)',
+          en: 'If I had gone to sleep earlier, I would have woken up on time. (и то, и то было утром)',
           ru: 'Если бы я лёг раньше, я бы проснулся вовремя.',
         },
         pairB: {
-          en: "If I had slept earlier, I wouldn't be exhausted right now. (последствие сейчас)",
+          en: "If I had gone to sleep earlier, I wouldn't be exhausted right now. (последствие сейчас)",
           ru: 'Если бы я лёг раньше, я бы сейчас не был таким выжатым.',
         },
       },

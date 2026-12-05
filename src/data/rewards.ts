@@ -79,12 +79,17 @@ export function computeBadges(settings: AppSettings): AchievementBadge[] {
   const mastery = settings.stepMastery ?? {};
   const masteryValues = Object.values(mastery);
   const perfectStepsCount = masteryValues.filter((m) => m.bestAccuracy === 100).length;
-  const totalAttempts = Object.values(settings.topicStats ?? {}).reduce(
-    (sum, t) => sum + t.attempts,
+  const modeSum = Object.values(settings.modeStats ?? {}).reduce(
+    (s, m) => s + m.attempts,
     0
   );
+  const sessionTotal = (settings.sessionHistory ?? []).reduce(
+    (s, h) => s + h.total,
+    0
+  );
+  const totalAttempts = Math.max(modeSum, sessionTotal);
   const xp = settings.xp ?? 0;
-  const streak = settings.streakDays ?? 0;
+  const streak = Math.max(settings.bestStreakDays ?? 0, settings.streakDays ?? 0);
 
   const isBlockPerfect = (blockId: string): boolean => {
     const steps = CURRICULUM_STEPS.filter((s) => s.blockId === blockId);
@@ -124,7 +129,7 @@ export function computeBadges(settings: AppSettings): AchievementBadge[] {
       id: 'all_perfect',
       icon: '🌟',
       title: 'Абсолютный 100%',
-      description: 'Закрыть на 100% все 31 шаг лесенки',
+      description: 'Закрыть на 100% весь 31 шаг лесенки',
       unlocked: perfectStepsCount >= CURRICULUM_STEPS.length,
     },
     {

@@ -1,5 +1,5 @@
-import { CheckCircle2, Download, KeyRound, Moon, Plus, RefreshCw, ShieldCheck, Sun, Trash2, Upload } from 'lucide-react';
-import { useState } from 'react';
+import { AlertCircle, CheckCircle2, Download, KeyRound, Moon, Plus, RefreshCw, ShieldCheck, Sun, Trash2, Upload } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { exportFullBackup, importFullBackup } from '../../services/backupService';
 import { fetchAvailableGroqModels, testGroqKeyRecord } from '../../services/groqClient';
 import {
@@ -24,7 +24,16 @@ export function SettingsView() {
   const [loadingModels, setLoadingModels] = useState(false);
   const [modelsMsg, setModelsMsg] = useState('');
   const [includeKeysInBackup, setIncludeKeysInBackup] = useState(false);
-  const [backupMsg, setBackupMsg] = useState('');
+  const [backupMessage, setBackupMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+
+  const hasActiveCooldown = groqKeys.some((k) => k.status === 'cooldown' && k.cooldownUntil > now);
+
+  useEffect(() => {
+    if (!hasActiveCooldown) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [hasActiveCooldown]);
 
   const handleAddBulkKeys = () => {
     const parsed = parseBulkGroqKeys(bulkInput);
@@ -73,29 +82,38 @@ export function SettingsView() {
   };
 
   const handleImportBackup = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const input = e.target;
+    const file = input.files?.[0];
     if (!file) return;
     try {
       const text = await file.text();
       const res = await importFullBackup(text);
       await initApp();
-      setBackupMsg(`Бэкап импортирован: +${res.questionsAdded} заданий, +${res.journalAdded} записей дневника.`);
+      setBackupMessage({
+        type: 'success',
+        text: `Бэкап импортирован: +${res.questionsAdded} заданий, +${res.journalAdded} записей дневника.`,
+      });
     } catch (err) {
-      setBackupMsg(err instanceof Error ? err.message : 'Ошибка чтения файла бэкапа');
+      setBackupMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Ошибка чтения файла бэкапа',
+      });
+    } finally {
+      input.value = '';
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Groq Keys Manager */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
+      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-              <KeyRound className="h-5 w-5 text-indigo-400" />
+            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
+              <KeyRound className="h-5 w-5 text-indigo-500 dark:text-indigo-400" />
               <span>Ключи Groq API и ротация</span>
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
               Ключи хранятся локально в <code>localStorage</code> браузера и отправляются только на{' '}
               <code>api.groq.com</code>. Ротация идёт по кругу с фиксированным cooldown 60с при 429.
             </p>
@@ -115,24 +133,24 @@ export function SettingsView() {
         {/* List of keys */}
         <div className="space-y-2">
           {groqKeys.map((k) => {
-            const onCooldown = k.status === 'cooldown' && k.cooldownUntil > Date.now();
+            const onCooldown = k.status === 'cooldown' && k.cooldownUntil > now;
             const statusText =
               k.status === 'invalid'
                 ? 'Невалиден'
                 : onCooldown
-                  ? `Cooldown ${Math.ceil((k.cooldownUntil - Date.now()) / 1000)}с`
+                  ? `Cooldown ${Math.max(1, Math.ceil((k.cooldownUntil - now) / 1000))}с`
                   : 'Готов';
             const statusStyle =
               k.status === 'invalid'
-                ? 'bg-rose-500/15 text-rose-300'
+                ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
                 : onCooldown
-                  ? 'bg-amber-500/15 text-amber-300'
-                  : 'bg-emerald-500/15 text-emerald-300';
+                  ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                  : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
 
             return (
               <div
                 key={k.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2.5 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-950/60"
               >
                 <div className="flex items-center gap-3">
                   <input
@@ -147,9 +165,9 @@ export function SettingsView() {
                     }
                   />
                   <div>
-                    <span className="font-semibold text-slate-200">{k.label}</span>
-                    <code className="ml-2 text-slate-400">{maskGroqKey(k.key)}</code>
-                    {k.lastError && <p className="text-[11px] text-rose-400">{k.lastError}</p>}
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">{k.label}</span>
+                    <code className="ml-2 text-slate-500 dark:text-slate-400">{maskGroqKey(k.key)}</code>
+                    {k.lastError && <p className="text-[11px] text-rose-600 dark:text-rose-400">{k.lastError}</p>}
                   </div>
                 </div>
 
@@ -161,7 +179,7 @@ export function SettingsView() {
                   <button
                     type="button"
                     onClick={() => setGroqKeys(groqKeys.filter((item) => item.id !== k.id))}
-                    className="text-slate-500 hover:text-rose-400"
+                    className="text-slate-400 hover:text-rose-500 dark:text-slate-500 dark:hover:text-rose-400"
                     title="Удалить ключ"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -173,19 +191,19 @@ export function SettingsView() {
         </div>
 
         {/* Bulk paste */}
-        <div className="space-y-2 border-t border-slate-800 pt-3">
+        <div className="space-y-2 border-t border-slate-200 pt-3 dark:border-slate-800">
           <textarea
             rows={2}
             value={bulkInput}
             onChange={(e) => setBulkInput(e.target.value)}
             placeholder="Вставь один или несколько ключей (поддерживаются строки вида groq: gsk_... и // комментарии)..."
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 font-mono text-xs text-slate-200 placeholder:text-slate-500"
+            className="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 font-mono text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:placeholder:text-slate-500"
           />
           <button
             type="button"
             disabled={!bulkInput.trim()}
             onClick={handleAddBulkKeys}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-medium text-white hover:border-indigo-500 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2 text-xs font-medium text-slate-800 hover:border-indigo-500 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Добавить ключи</span>
@@ -195,9 +213,9 @@ export function SettingsView() {
 
       {/* Model & Theme */}
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 space-y-3">
+        <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-base font-bold text-white">Модель Groq</h3>
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">Модель Groq</h3>
             <button
               type="button"
               disabled={loadingModels}
@@ -214,19 +232,19 @@ export function SettingsView() {
                   setLoadingModels(false);
                 }
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] text-slate-200 hover:border-indigo-500 disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] text-slate-700 hover:border-indigo-500 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               <RefreshCw className={`h-3 w-3 ${loadingModels ? 'animate-spin' : ''}`} />
               <span>Обновить список с Groq</span>
             </button>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400">
             По умолчанию используется <code>openai/gpt-oss-120b</code>.
           </p>
           <select
             value={settings.groqModel}
             onChange={(e) => updateSettings({ groqModel: e.target.value })}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white"
+            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
           >
             {AVAILABLE_GROQ_MODELS.map((m) => (
               <option key={m.id} value={m.id}>
@@ -241,44 +259,44 @@ export function SettingsView() {
                 </option>
               ))}
           </select>
-          {modelsMsg && <p className="text-[11px] text-indigo-300">{modelsMsg}</p>}
+          {modelsMsg && <p className="text-[11px] text-indigo-600 dark:text-indigo-300">{modelsMsg}</p>}
           <input
             type="text"
             value={settings.customGroqModel}
             onChange={(e) => updateSettings({ customGroqModel: e.target.value })}
             placeholder="Или впиши свой ID модели Groq..."
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder:text-slate-500"
+            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder:text-slate-500"
           />
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 space-y-4">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/70">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-base font-bold text-white">Оформление</h3>
-              <p className="text-xs text-slate-400">Тёмная тема включена по умолчанию</p>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">Оформление</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400">Тёмная тема включена по умолчанию</p>
             </div>
             <button
               type="button"
               onClick={toggleTheme}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-white hover:border-indigo-500"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             >
               {settings.theme === 'dark' ? (
                 <>
-                  <Sun className="h-4 w-4 text-amber-300" />
+                  <Sun className="h-4 w-4 text-amber-400" />
                   <span>Светлая</span>
                 </>
               ) : (
                 <>
-                  <Moon className="h-4 w-4 text-indigo-300" />
+                  <Moon className="h-4 w-4 text-indigo-500" />
                   <span>Тёмная</span>
                 </>
               )}
             </button>
           </div>
 
-          <div className="border-t border-slate-800 pt-3 space-y-2.5">
-            <h4 className="text-sm font-semibold text-white">Полный бэкап (IndexedDB + настройки)</h4>
-            <label className="flex items-center gap-2 text-xs text-slate-400">
+          <div className="space-y-2.5 border-t border-slate-200 pt-3 dark:border-slate-800">
+            <h4 className="text-sm font-semibold text-slate-900 dark:text-white">Полный бэкап (IndexedDB + настройки)</h4>
+            <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
               <input
                 type="checkbox"
                 checked={includeKeysInBackup}
@@ -290,12 +308,12 @@ export function SettingsView() {
               <button
                 type="button"
                 onClick={handleExportBackup}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-white hover:border-indigo-500"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-medium text-slate-800 hover:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Экспорт JSON</span>
               </button>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-white hover:border-emerald-500">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-xs font-medium text-slate-800 hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
                 <Upload className="h-3.5 w-3.5" />
                 <span>Импорт JSON</span>
                 <input
@@ -306,10 +324,20 @@ export function SettingsView() {
                 />
               </label>
             </div>
-            {backupMsg && (
-              <p className="flex items-center gap-1.5 text-xs text-emerald-400">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                <span>{backupMsg}</span>
+            {backupMessage && (
+              <p
+                className={`flex items-center gap-1.5 text-xs ${
+                  backupMessage.type === 'error'
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : 'text-emerald-600 dark:text-emerald-400'
+                }`}
+              >
+                {backupMessage.type === 'error' ? (
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                ) : (
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                )}
+                <span>{backupMessage.text}</span>
               </p>
             )}
           </div>

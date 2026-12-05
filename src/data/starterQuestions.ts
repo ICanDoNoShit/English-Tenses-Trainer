@@ -157,7 +157,7 @@ const STARTER_RAW: AnyQuestionRaw[] = [
     vibe: 'daily',
     ru: 'Мой брат почти никогда не читает субтитры — он просто всё понимает на слух.',
     referenceAnswers: [
-      'My brother almost never reads subtitles — he just understands everything by ear.',
+      'My brother almost never reads subtitles — he understands everything just by listening.',
       'My brother hardly ever reads subtitles; he just understands everything when listening.',
     ],
     tenseLogicHint:
@@ -185,14 +185,14 @@ const STARTER_RAW: AnyQuestionRaw[] = [
     level: 'B2',
     vibe: 'daily',
     prompt: 'Why ___ so defensive all of a sudden? I was only joking!',
-    options: ['are you being', 'do you be', 'are you', 'have you been'],
+    options: ['are you being', 'do you be', 'you are being', 'have you been'],
     correctIndex: 0,
     correctExplanation:
       'are you being описывает временное поведение именно сейчас («ты вдруг начал защищаться»), в отличие от постоянного характера.',
     optionExplanations: {
       '0': 'Верно: «be + being + прилагательное» = временное поведение прямо сейчас.',
       '1': 'Глагол be никогда не образует вопросы с помощью do.',
-      '2': 'are you звучит как вопрос о постоянном состоянии, а контекст «all of a sudden» подчёркивает внезапное поведение сейчас.',
+      '2': 'В вопросе вспомогательный глагол are должен стоять перед подлежащим you (are you being), а не после него.',
       '3': 'Present Perfect задаёт период из прошлого до сейчас, что плохо вяжется с внезапным «прямо сейчас».',
     },
   },
@@ -203,7 +203,7 @@ const STARTER_RAW: AnyQuestionRaw[] = [
     level: 'B2',
     vibe: 'work_study',
     prompt: 'The cost of living in big cities ___ faster than salaries this year.',
-    options: ['rises', 'is rising', 'rose', 'has risen'],
+    options: ['rises', 'is rising', 'rose', 'had risen'],
     correctIndex: 1,
     correctExplanation:
       'Для меняющихся трендов и процессов в развитии («растёт в этом году быстрее») идеально подходит Present Continuous (is rising).',
@@ -211,7 +211,7 @@ const STARTER_RAW: AnyQuestionRaw[] = [
       '0': 'rises описывало бы постоянный закон природы, а здесь акцент на текущем тренде this year.',
       '1': 'Верно: изменяющийся процесс в текущем периоде.',
       '2': 'rose — закрытое прошлое, но речь о тенденции this year.',
-      '3': 'has risen фиксирует уже свершившийся итог, а не продолжающийся рост.',
+      '3': 'had risen (Past Perfect) относится к действию, завершившемуся до другого момента в прошлом, а здесь речь о текущем тренде this year.',
     },
   },
   {
@@ -278,7 +278,7 @@ const STARTER_RAW: AnyQuestionRaw[] = [
     topics: ['present_simple', 'present_continuous'],
     level: 'B2',
     vibe: 'work_study',
-    prompt: 'I ___ about switching to a different IDE because this one ___ super slow lately.',
+    prompt: 'I ___ about switching to a different IDE because this one ___ super slow these days.',
     options: [
       'think / feels',
       'am thinking / is feeling',

@@ -6,7 +6,7 @@ import {
   Send,
   Zap,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DETAILED_TOPIC_THEORY } from '../../data/detailedTheoryGuides';
 import type { TopicTheory } from '../../data/theoryGuides';
 import { callGroqWithRotation } from '../../services/groqClient';
@@ -21,6 +21,15 @@ export function TopicTheoryCard({ theory }: { theory: TopicTheory }) {
   const [answer, setAnswer] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const activeTopicIdRef = useRef(theory.id);
+
+  useEffect(() => {
+    activeTopicIdRef.current = theory.id;
+    setQuestion('');
+    setAnswer('');
+    setError('');
+    setLoading(false);
+  }, [theory.id]);
 
   const detailed = DETAILED_TOPIC_THEORY[theory.id];
   const activeTab = tab === 'detailed' && detailed ? 'detailed' : 'short';
@@ -29,6 +38,7 @@ export function TopicTheoryCard({ theory }: { theory: TopicTheory }) {
     e.preventDefault();
     const q = question.trim();
     if (!q || loading) return;
+    const requestedTopicId = theory.id;
     setLoading(true);
     setError('');
     try {
@@ -51,12 +61,16 @@ export function TopicTheoryCard({ theory }: { theory: TopicTheory }) {
         },
         setGroqKeys
       );
+      if (activeTopicIdRef.current !== requestedTopicId) return;
       setAnswer(res.content);
       setQuestion('');
     } catch (err) {
+      if (activeTopicIdRef.current !== requestedTopicId) return;
       setError(err instanceof Error ? err.message : 'Не удалось получить ответ от Groq');
     } finally {
-      setLoading(false);
+      if (activeTopicIdRef.current === requestedTopicId) {
+        setLoading(false);
+      }
     }
   };
 
@@ -313,7 +327,9 @@ export function TopicTheoryCard({ theory }: { theory: TopicTheory }) {
                 </h4>
                 <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                   {detailed.exceptionsAndNuancesRu.map((note, idx) => (
-                    <li key={idx}>{note}</li>
+                    <li key={idx}>
+                      <MarkdownText text={note} />
+                    </li>
                   ))}
                 </ul>
               </div>

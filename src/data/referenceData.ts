@@ -200,7 +200,7 @@ export const CONFUSION_PAIRS: ConfusionPair[] = [
     id: 'pres_s_vs_c',
     title: 'Present Simple vs Present Continuous',
     leftLabel: 'Present Simple',
-    leftExample: 'He’s quiet today, normally he talks a lot.',
+    leftExample: 'He’s quiet today; normally he talks a lot.',
     leftMeaningRu: 'Постоянная черта, привычка или расписание.',
     rightLabel: 'Present Continuous',
     rightExample: 'You’re being super stubborn right now.',
@@ -351,7 +351,7 @@ export const STATIVE_TRAPS: StativeVerbTrap[] = [
     actionExample: 'He’s being weirdly quiet today.',
   },
   {
-    verb: 'look / feel / taste',
+    verb: 'look / feel / taste / smell',
     stativeMeaning: 'впечатление/свойство («выглядит, на вкус»)',
     stativeExample: 'That ramen smells amazing.',
     actionMeaning: 'целенаправленное действие («нюхаю, пробую, смотрю»)',

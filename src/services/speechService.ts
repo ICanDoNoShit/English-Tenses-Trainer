@@ -21,13 +21,33 @@ export function isSpeechSynthesisSupported(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
+export function stopEnglishSpeech(): void {
+  if (!isSpeechSynthesisSupported()) return;
+  window.speechSynthesis.cancel();
+}
+
 export function speakEnglish(text: string): void {
   if (!isSpeechSynthesisSupported() || !text.trim()) return;
-  window.speechSynthesis.cancel();
+  const synth = window.speechSynthesis;
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'en-US';
   utterance.rate = 0.96;
-  window.speechSynthesis.speak(utterance);
+
+  const voices = synth.getVoices();
+  const enVoice =
+    voices.find((v) => v.lang.toLowerCase() === 'en-us') ??
+    voices.find((v) => v.lang.toLowerCase().startsWith('en-')) ??
+    voices.find((v) => v.lang.toLowerCase().startsWith('en'));
+  if (enVoice) {
+    utterance.voice = enVoice;
+  }
+
+  if (synth.speaking || synth.pending) {
+    synth.cancel();
+    setTimeout(() => synth.speak(utterance), 40);
+  } else {
+    synth.speak(utterance);
+  }
 }
 
 export function startEnglishDictation(callbacks: {
@@ -70,7 +90,15 @@ export function startEnglishDictation(callbacks: {
     callbacks.onEnd();
   };
 
-  recognition.start();
+  try {
+    recognition.start();
+  } catch (err) {
+    callbacks.onError(
+      err instanceof Error ? `Не удалось запустить диктовку: ${err.message}` : 'Не удалось запустить диктовку.'
+    );
+    callbacks.onEnd();
+    return () => {};
+  }
   return () => {
     try {
       recognition.stop();

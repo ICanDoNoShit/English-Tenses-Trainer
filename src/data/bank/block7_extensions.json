@@ -394,7 +394,8 @@
     "vibe": "gaming",
     "prompt": "That overpowered weapon ___ (patch) in yesterday's update, so nobody uses it anymore.",
     "acceptedAnswers": [
-      "was patched"
+      "was patched",
+      "got patched"
     ],
     "explanation": "Конкретное время в прошлом (yesterday's update) + пассивный субъект weapon → Past Simple Passive: was patched."
   },
@@ -738,7 +739,9 @@
     "acceptedAnswers": [
       "Although",
       "Even though",
-      "Though"
+      "Though",
+      "While",
+      "Despite the fact that"
     ],
     "explanation": "Перед полным придаточным предложением (подлежащее + сказуемое) для значения «хотя / даже несмотря на то что» используются Although, Even though или Though."
   },
@@ -754,6 +757,7 @@
       "provided that",
       "provided",
       "providing that",
+      "providing",
       "so long as"
     ],
     "explanation": "Условие «при условии, что / пока» передаётся союзами as long as, so long as, provided (that) или providing (that)."
