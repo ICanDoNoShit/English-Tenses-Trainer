@@ -1,0 +1,81 @@
+interface SpeechRecognitionLike {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+export function isSpeechRecognitionSupported(): boolean {
+  const w = window as unknown as {
+    SpeechRecognition?: unknown;
+    webkitSpeechRecognition?: unknown;
+  };
+  return Boolean(w.SpeechRecognition || w.webkitSpeechRecognition);
+}
+
+export function isSpeechSynthesisSupported(): boolean {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+}
+
+export function speakEnglish(text: string): void {
+  if (!isSpeechSynthesisSupported() || !text.trim()) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.96;
+  window.speechSynthesis.speak(utterance);
+}
+
+export function startEnglishDictation(callbacks: {
+  onTranscript: (text: string) => void;
+  onError: (msg: string) => void;
+  onEnd: () => void;
+}): () => void {
+  const w = window as unknown as {
+    SpeechRecognition?: new () => SpeechRecognitionLike;
+    webkitSpeechRecognition?: new () => SpeechRecognitionLike;
+  };
+  const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+  if (!Ctor) {
+    callbacks.onError('Голосовой ввод поддерживается в Chrome / Edge.');
+    callbacks.onEnd();
+    return () => {};
+  }
+
+  const recognition = new Ctor();
+  recognition.lang = 'en-US';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onresult = (event) => {
+    const transcript = event.results?.[0]?.[0]?.transcript ?? '';
+    if (transcript.trim()) {
+      callbacks.onTranscript(transcript.trim());
+    }
+  };
+
+  recognition.onerror = (event) => {
+    const msg =
+      event.error === 'not-allowed'
+        ? 'Доступ к микрофону запрещён в браузере.'
+        : `Ошибка диктовки: ${event.error}`;
+    callbacks.onError(msg);
+  };
+
+  recognition.onend = () => {
+    callbacks.onEnd();
+  };
+
+  recognition.start();
+  return () => {
+    try {
+      recognition.stop();
+    } catch {
+      // ignore if already stopped
+    }
+  };
+}

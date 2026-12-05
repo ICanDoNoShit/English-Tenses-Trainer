@@ -1,0 +1,822 @@
+[
+  {
+    "id": "b2_ps_01",
+    "type": "mc",
+    "topics": ["past_simple"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "We ___ the final boss on our third try last night.",
+    "options": ["defeated", "were defeating", "defeat", "have defeated"],
+    "correctIndex": 0,
+    "correctExplanation": "Завершённое действие в прошлом с точным временем (last night) — используем Past Simple (defeated).",
+    "optionExplanations": {
+      "0": "Верно: завершённый факт в прошлом с маркером last night.",
+      "1": "Past Continuous описывает процесс в моменте, а не итоговый результат.",
+      "2": "Present Simple не подходит для события, которое произошло прошлой ночью.",
+      "3": "Present Perfect нельзя использовать с закрытым временем прошлого вроде last night."
+    }
+  },
+  {
+    "id": "b2_ps_02",
+    "type": "mc",
+    "topics": ["past_simple"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "___ you watch the new tech breakdown that dropped yesterday?",
+    "options": ["Did", "Were", "Have", "Do"],
+    "correctIndex": 0,
+    "correctExplanation": "Вопрос о завершённом действии в прошлом (yesterday) строится с вспомогательным глаголом Did.",
+    "optionExplanations": {
+      "0": "Верно: Did + подлежащее + V1 (watch) для вопроса в Past Simple.",
+      "1": "Were требует причастия с -ing (watching), а здесь инфинитив watch.",
+      "2": "Have не сочетается с вчерашним днём (yesterday) и формой watch.",
+      "3": "Do относится к настоящему времени, а речь о вчерашнем ролике."
+    }
+  },
+  {
+    "id": "b2_ps_03",
+    "type": "mc",
+    "topics": ["past_simple"],
+    "level": "B1",
+    "vibe": "tech",
+    "prompt": "My laptop ___ to boot right after the BIOS update last night, so I missed the raid.",
+    "options": ["refused", "was refusing", "refuses", "has refused"],
+    "correctIndex": 0,
+    "correctExplanation": "Разовый факт сбоя после конкретного события в прошлом — Past Simple (refused).",
+    "optionExplanations": {
+      "0": "Верно: констатация случившегося факта в прошлом.",
+      "1": "Глагол refuse в значении отказа техники обычно не ставится в Continuous для единичного результата.",
+      "2": "Present Simple описывает регулярное поведение, а не разовый сбой после обновления.",
+      "3": "Контекст привязан к конкретному прошлому эпизоду (the failed BIOS update)."
+    }
+  },
+  {
+    "id": "b2_ps_04",
+    "type": "mc",
+    "topics": ["past_simple"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "The professor ___ the deadline by two days because half the class had the flu.",
+    "options": ["extended", "was extending", "extends", "had been extending"],
+    "correctIndex": 0,
+    "correctExplanation": "Однократное завершённое решение в прошлом — Past Simple (extended).",
+    "optionExplanations": {
+      "0": "Верно: факт переноса дедлайна в прошлом.",
+      "1": "Past Continuous здесь неуместен — действие не показано как незавершённый процесс.",
+      "2": "Present Simple не согласуется с глаголом had в придаточном причины.",
+      "3": "Past Perfect Continuous подчёркивает длительность до другой точки, здесь же просто факт."
+    }
+  },
+  {
+    "id": "b2_ps_05",
+    "type": "mc",
+    "topics": ["past_simple"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "Yesterday we ___ the last Shinkansen to Kyoto by literally thirty seconds.",
+    "options": ["missed", "were missing", "miss", "have missed"],
+    "correctIndex": 0,
+    "correctExplanation": "Точечное событие в прошлом (опоздали на поезд) — Past Simple (missed).",
+    "optionExplanations": {
+      "0": "Верно: короткое завершённое событие в прошлом.",
+      "1": "Опоздание на поезд — мгновенный факт, он не длится как процесс.",
+      "2": "Present Simple не передаёт разовую историю из поездки.",
+      "3": "В рассказе о конкретном эпизоде поездки используется Past Simple."
+    }
+  },
+  {
+    "id": "b2_ps_06",
+    "type": "mc",
+    "topics": ["past_simple"],
+    "level": "C1",
+    "vibe": "anime",
+    "prompt": "Back in high school, I ___ every single episode of that mecha series on a tiny tablet.",
+    "options": ["binged", "was binging", "binge", "have binged"],
+    "correctIndex": 0,
+    "correctExplanation": "Прошлая привычка или завершённый период в прошлом (Back in high school) — Past Simple (binged).",
+    "optionExplanations": {
+      "0": "Верно: Past Simple отлично передаёт регулярное или завершённое действие в далёком прошлом.",
+      "1": "Past Continuous не используется для описания прошлых привычек периода школы.",
+      "2": "Present Simple противоречит маркеру Back in high school.",
+      "3": "Present Perfect не сочетается с закрытым прошлым периодом (старшая школа)."
+    }
+  },
+  {
+    "id": "b2_ps_07",
+    "type": "cloze",
+    "topics": ["past_simple"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "I ___ (not / save) my progress last night, so I lost two hours of grinding.",
+    "acceptedAnswers": ["didn't save", "did not save"],
+    "explanation": "Отрицание в Past Simple: did not (didn't) + начальная форма глагола save."
+  },
+  {
+    "id": "b2_ps_08",
+    "type": "cloze",
+    "topics": ["past_simple"],
+    "level": "B1",
+    "vibe": "discord",
+    "prompt": "Why ___ (you / leave) the voice channel so suddenly last night without saying bye?",
+    "acceptedAnswers": ["did you leave"],
+    "explanation": "Специальный вопрос в Past Simple: вопросительное слово + did + подлежащее + V1 (leave)."
+  },
+  {
+    "id": "b2_ps_09",
+    "type": "cloze",
+    "topics": ["past_simple"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "She ___ (write) a quick Python script yesterday to rename all four hundred screenshots.",
+    "acceptedAnswers": ["wrote"],
+    "explanation": "Неправильный глагол write в Past Simple имеет форму wrote; маркер yesterday указывает на завершённое прошлое."
+  },
+  {
+    "id": "b2_ps_10",
+    "type": "cloze",
+    "topics": ["past_simple"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "The lecture ___ (not / start) on time because the projector refused to connect.",
+    "acceptedAnswers": ["didn't start", "did not start"],
+    "explanation": "Отрицание в Past Simple образуется с помощью didn't / did not + инфинитив start."
+  },
+  {
+    "id": "b2_ps_11",
+    "type": "cloze",
+    "topics": ["past_simple"],
+    "level": "C1",
+    "vibe": "daily_life",
+    "prompt": "He ___ (spend) all of last weekend debugging a single CSS alignment issue.",
+    "acceptedAnswers": ["spent"],
+    "explanation": "Неправильный глагол spend в Past Simple меняется на spent; речь о завершённых выходных."
+  },
+  {
+    "id": "b2_ps_12",
+    "type": "translation",
+    "topics": ["past_simple"],
+    "level": "B1",
+    "vibe": "youtube",
+    "ru": "Я посмотрел этот обзор вчера вечером и сразу заказал наушники.",
+    "referenceAnswers": [
+      "I watched that review last night and ordered the headphones right away.",
+      "I watched this review yesterday evening and immediately ordered the headphones."
+    ],
+    "tenseLogicHint": "Последовательность завершённых действий в прошлом с точным временем (вчера вечером) -> оба глагола в Past Simple."
+  },
+  {
+    "id": "b2_ps_13",
+    "type": "translation",
+    "topics": ["past_simple"],
+    "level": "B1",
+    "vibe": "gaming",
+    "ru": "Ты не сказал мне, что патч вышел сегодня утром!",
+    "referenceAnswers": [
+      "You didn't tell me that the patch came out this morning!",
+      "You did not tell me the patch dropped this morning!"
+    ],
+    "tenseLogicHint": "Отрицание факта в прошлом + завершившееся событие (выход патча утром) -> Past Simple."
+  },
+  {
+    "id": "b2_ps_14",
+    "type": "translation",
+    "topics": ["past_simple"],
+    "level": "B2",
+    "vibe": "travel",
+    "ru": "Мы арендовали скутер на Бали и объехали весь остров за три дня.",
+    "referenceAnswers": [
+      "We rented a scooter in Bali and rode around the whole island in three days.",
+      "We hired a scooter in Bali and went around the entire island in three days."
+    ],
+    "tenseLogicHint": "Законченная поездка из прошлого, цепочка фактов -> Past Simple."
+  },
+  {
+    "id": "b2_ps_15",
+    "type": "translation",
+    "topics": ["past_simple"],
+    "level": "C1",
+    "vibe": "anime",
+    "ru": "Студия отложила премьеру второго сезона, потому что аниматоры не успели доделать финал.",
+    "referenceAnswers": [
+      "The studio delayed the season two premiere because the animators didn't manage to finish the finale.",
+      "The studio postponed the premiere of the second season because the animators failed to finish the finale in time."
+    ],
+    "tenseLogicHint": "Причина и следствие в завершённом прошлом -> Past Simple в обеих частях."
+  },
+  {
+    "id": "b2_ps_16",
+    "type": "rewriting",
+    "topics": ["past_simple"],
+    "level": "B1",
+    "vibe": "discord",
+    "sourceSentence": "He muted his mic during the call.",
+    "instruction": "Сделай это предложение отрицательным в Past Simple.",
+    "referenceAnswers": [
+      "He didn't mute his mic during the call.",
+      "He did not mute his mic during the call."
+    ],
+    "explanation": "В отрицании Past Simple используем didn't / did not, а основной глагол возвращаем в начальную форму mute."
+  },
+  {
+    "id": "b2_ps_17",
+    "type": "rewriting",
+    "topics": ["past_simple"],
+    "level": "B2",
+    "vibe": "university",
+    "sourceSentence": "They submitted the group project on Friday.",
+    "instruction": "Преобразуй утверждение в общий вопрос в Past Simple.",
+    "referenceAnswers": [
+      "Did they submit the group project on Friday?"
+    ],
+    "explanation": "Для общего вопроса в Past Simple выносим Did перед подлежащим и убираем окончание -ed у глагола submit."
+  },
+  {
+    "id": "b2_ps_18",
+    "type": "micro_dialogue",
+    "topics": ["past_simple"],
+    "level": "B1",
+    "vibe": "gaming",
+    "contextLabel": "Друг в Discord после катки",
+    "incomingMessage": "Wait, how did you clutch that 1v4 at the end?!",
+    "taskHintRu": "Кратко ответь в Past Simple: скажи, что просто услышал их шаги и вовремя сменил позицию.",
+    "sampleAnswers": [
+      "I just heard their footsteps and repositioned in time.",
+      "Honestly, I heard them coming and switched angles fast."
+    ]
+  },
+  {
+    "id": "b2_ps_19",
+    "type": "micro_dialogue",
+    "topics": ["past_simple"],
+    "level": "B2",
+    "vibe": "tech",
+    "contextLabel": "Коллега в чате про баг",
+    "incomingMessage": "Did you manage to fix the login bug before the demo?",
+    "taskHintRu": "Ответь в Past Simple: подтверди, что нашёл опечатку в конфиге и перезапустил сервер.",
+    "sampleAnswers": [
+      "Yeah, I found a typo in the config and restarted the server.",
+      "Yes, I spotted a config typo and rebooted the server."
+    ]
+  },
+  {
+    "id": "b2_ps_20",
+    "type": "micro_dialogue",
+    "topics": ["past_simple"],
+    "level": "B2",
+    "vibe": "anime",
+    "contextLabel": "Переписка после выхода новой серии",
+    "incomingMessage": "No way you actually stayed up until 3 AM for the finale!",
+    "taskHintRu": "Ответь в Past Simple: признайся, что не смог уснуть, пока не досмотрел серию до конца.",
+    "sampleAnswers": [
+      "I couldn't fall asleep until I finished the episode.",
+      "Guilty! I watched the whole thing and went to bed at 3:30."
+    ]
+  },
+  {
+    "id": "b2_pc_01",
+    "type": "mc",
+    "topics": ["past_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "At midnight, we ___ ranked matches and drinking way too much energy drink.",
+    "options": ["were grinding", "ground", "are grinding", "grind"],
+    "correctIndex": 0,
+    "correctExplanation": "Действие в процессе в конкретный момент прошлого (At midnight) — Past Continuous (were grinding).",
+    "optionExplanations": {
+      "0": "Верно: were + V-ing для описания процесса в определённый час прошлого.",
+      "1": "Past Simple обозначает факт целиком, а не картинку процесса в полночь.",
+      "2": "Present Continuous описывает текущий момент, а здесь речь о прошедшей ночи.",
+      "3": "Present Simple не подходит для разового процесса в полночь."
+    }
+  },
+  {
+    "id": "b2_pc_02",
+    "type": "mc",
+    "topics": ["past_continuous"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "Sorry I missed your call — I ___ a video essay and had noise-canceling headphones on.",
+    "options": ["was editing", "edited", "am editing", "edit"],
+    "correctIndex": 0,
+    "correctExplanation": "Фоновое действие, объясняющее, чем человек был занят в момент звонка — Past Continuous (was editing).",
+    "optionExplanations": {
+      "0": "Верно: действие было в разгаре, когда поступил звонок.",
+      "1": "Past Simple означает завершённый монтаж, а здесь важен именно процесс в момент звонка.",
+      "2": "Present Continuous противоречит прошедшему времени (missed, had).",
+      "3": "Present Simple обозначает регулярность, а не конкретный пропущенный звонок."
+    }
+  },
+  {
+    "id": "b2_pc_03",
+    "type": "mc",
+    "topics": ["past_continuous"],
+    "level": "B2",
+    "vibe": "discord",
+    "prompt": "What ___ you ___ about in the general chat when I joined at 2 AM?",
+    "options": ["were / arguing", "did / argue", "are / arguing", "have / argued"],
+    "correctIndex": 0,
+    "correctExplanation": "Вопрос о процессе в конкретный момент прошлого (at 2 AM) — Past Continuous: were you arguing.",
+    "optionExplanations": {
+      "0": "Верно: were + подлежащее + V-ing.",
+      "1": "Past Simple спрашивает о факте, а с точным временем at 2 AM естественнее процесс спора.",
+      "2": "Present Continuous не подходит к прошлому времени (at 2 AM).",
+      "3": "Present Perfect не сочетается с точкой в прошлом at 2 AM."
+    }
+  },
+  {
+    "id": "b2_pc_04",
+    "type": "mc",
+    "topics": ["past_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "During the whole seminar, half the students ___ slides on their laptops instead of listening.",
+    "options": ["were making", "made", "make", "have made"],
+    "correctIndex": 0,
+    "correctExplanation": "Длительный фоновый процесс на протяжении всего семинара (During the whole seminar) — Past Continuous (were making).",
+    "optionExplanations": {
+      "0": "Верно: подчёркивает длительность процесса в прошлом.",
+      "1": "Past Simple констатирует итог, а здесь важно, что они делали на протяжении всего занятия.",
+      "2": "Present Simple описывает общую привычку, а не конкретный семинар.",
+      "3": "Present Perfect не передаёт процесс, происходивший во время прошедшего семинара."
+    }
+  },
+  {
+    "id": "b2_pc_05",
+    "type": "mc",
+    "topics": ["past_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "The server ___ weird memory spikes all afternoon before the reboot.",
+    "options": ["was throwing", "threw", "throws", "has thrown"],
+    "correctIndex": 0,
+    "correctExplanation": "Повторяющийся/непрерывный процесс на протяжении периода в прошлом (all afternoon) — Past Continuous (was throwing).",
+    "optionExplanations": {
+      "0": "Верно: was throwing показывает продолжавшуюся проблему в течение всего дня.",
+      "1": "Past Simple звучит как один единичный скачок, а не серия проблем all afternoon.",
+      "2": "Present Simple не согласуется с контекстом до перезагрузки (before the reboot).",
+      "3": "Present Perfect не подходит, если период уже закончился до перезагрузки."
+    }
+  },
+  {
+    "id": "b2_pc_06",
+    "type": "mc",
+    "topics": ["past_continuous"],
+    "level": "C1",
+    "vibe": "daily_life",
+    "prompt": "My roommate ___ constantly ___ my charger without asking, which drove me crazy.",
+    "options": ["was / borrowing", "did / borrow", "is / borrowing", "has / borrowed"],
+    "correctIndex": 0,
+    "correctExplanation": "Past Continuous с наречием constantly выражает раздражающую привычку в прошлом.",
+    "optionExplanations": {
+      "0": "Верно: was constantly borrowing — классическая конструкция для раздражения в прошлом.",
+      "1": "did borrow — это усиление или вопрос, здесь нужен утвердительный процесс.",
+      "2": "is borrowing относится к настоящему, а drove указывает на прошлое.",
+      "3": "has borrowed не передаёт повторяющуюся раздражающую привычку в прошлом."
+    }
+  },
+  {
+    "id": "b2_pc_07",
+    "type": "cloze",
+    "topics": ["past_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "I ___ (not / pay) attention to the minimap, so I walked straight into an ambush.",
+    "acceptedAnswers": ["wasn't paying", "was not paying"],
+    "explanation": "Фоновое состояние в момент ошибки в прошлом: wasn't / was not + paying."
+  },
+  {
+    "id": "b2_pc_08",
+    "type": "cloze",
+    "topics": ["past_continuous"],
+    "level": "B1",
+    "vibe": "anime",
+    "prompt": "We ___ (watch) the OVA in Japanese with subtitles at 9 PM yesterday.",
+    "acceptedAnswers": ["were watching"],
+    "explanation": "Длительный процесс в конкретный момент прошлого (at 9 PM yesterday) — were watching."
+  },
+  {
+    "id": "b2_pc_09",
+    "type": "cloze",
+    "topics": ["past_continuous"],
+    "level": "B2",
+    "vibe": "discord",
+    "prompt": "They ___ (not / listen) to the raid leader because everyone was talking over each other.",
+    "acceptedAnswers": ["weren't listening", "were not listening"],
+    "explanation": "Отрицание в Past Continuous для множественного числа: weren't / were not + listening."
+  },
+  {
+    "id": "b2_pc_10",
+    "type": "cloze",
+    "topics": ["past_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "At this time last week, I ___ (sit) in a tiny ramen shop in Osaka.",
+    "acceptedAnswers": ["was sitting"],
+    "explanation": "Маркер At this time last week задаёт точную точку в прошлом, в которой шёл процесс — was sitting."
+  },
+  {
+    "id": "b2_pc_11",
+    "type": "cloze",
+    "topics": ["past_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "Why ___ (the app / lag) so badly while we were sharing the screen?",
+    "acceptedAnswers": ["was the app lagging"],
+    "explanation": "Вопрос о процессе, происходившем на фоне другого действия в прошлом (while we were sharing): was + the app + lagging."
+  },
+  {
+    "id": "b2_pc_12",
+    "type": "translation",
+    "topics": ["past_continuous"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "ru": "Вчера в восемь вечера я готовил ужин и слушал подкаст.",
+    "referenceAnswers": [
+      "At 8 PM yesterday, I was cooking dinner and listening to a podcast.",
+      "Yesterday at eight in the evening, I was making dinner and listening to a podcast."
+    ],
+    "tenseLogicHint": "Точное время в прошлом (в восемь вечера) + два параллельных процесса -> Past Continuous."
+  },
+  {
+    "id": "b2_pc_13",
+    "type": "translation",
+    "topics": ["past_continuous"],
+    "level": "B1",
+    "vibe": "youtube",
+    "ru": "Он не стримил вчера в это время, он просто тестировал новый микрофон.",
+    "referenceAnswers": [
+      "He wasn't streaming at this time yesterday; he was just testing a new mic.",
+      "He was not streaming at this time yesterday, he was just testing his new microphone."
+    ],
+    "tenseLogicHint": "Указание на конкретный момент (вчера в это время) -> Past Continuous в отрицании и утверждении."
+  },
+  {
+    "id": "b2_pc_14",
+    "type": "translation",
+    "topics": ["past_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "ru": "Всю прошлую неделю мы готовились к защите диплома.",
+    "referenceAnswers": [
+      "All last week, we were preparing for our thesis defense.",
+      "We were getting ready for our graduation project defense all last week."
+    ],
+    "tenseLogicHint": "Фокус на длительности процесса на протяжении всего периода (всю прошлую неделю) -> Past Continuous."
+  },
+  {
+    "id": "b2_pc_15",
+    "type": "translation",
+    "topics": ["past_continuous"],
+    "level": "C1",
+    "vibe": "gaming",
+    "ru": "Он постоянно пинговал на карте без причины, и это выводило всю команду из себя.",
+    "referenceAnswers": [
+      "He was constantly pinging on the map for no reason, and it was driving the whole team crazy.",
+      "He was always pinging the map for no reason, which annoyed the entire team."
+    ],
+    "tenseLogicHint": "Раздражающая привычка в прошлом с constantly / always -> Past Continuous."
+  },
+  {
+    "id": "b2_pc_16",
+    "type": "rewriting",
+    "topics": ["past_continuous"],
+    "level": "B1",
+    "vibe": "tech",
+    "sourceSentence": "The script was running in the background.",
+    "instruction": "Сделай предложение отрицательным в Past Continuous.",
+    "referenceAnswers": [
+      "The script wasn't running in the background.",
+      "The script was not running in the background."
+    ],
+    "explanation": "Для отрицания в Past Continuous добавляем not после was (wasn't / was not), сохраняя форму running."
+  },
+  {
+    "id": "b2_pc_17",
+    "type": "rewriting",
+    "topics": ["past_continuous"],
+    "level": "B2",
+    "vibe": "discord",
+    "sourceSentence": "You were recording the screen during the bug.",
+    "instruction": "Переделай предложение в общий вопрос в Past Continuous.",
+    "referenceAnswers": [
+      "Were you recording the screen during the bug?"
+    ],
+    "explanation": "Выносим вспомогательный глагол Were на первое место перед подлежащим you."
+  },
+  {
+    "id": "b2_pc_18",
+    "type": "micro_dialogue",
+    "topics": ["past_continuous"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "contextLabel": "Сообщение от друга в Telegram",
+    "incomingMessage": "Hey, why didn't you answer the door around 6 PM?",
+    "taskHintRu": "Объясни в Past Continuous: ты принимал душ или был в наушниках и ничего не слышал.",
+    "sampleAnswers": [
+      "Sorry, I was taking a shower and didn't hear the bell.",
+      "My bad, I was wearing headphones and blasting music."
+    ]
+  },
+  {
+    "id": "b2_pc_19",
+    "type": "micro_dialogue",
+    "topics": ["past_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "contextLabel": "Тиммейт спрашивает про вчерашний вечер",
+    "incomingMessage": "Saw you online at 1 AM—what were you even doing?",
+    "taskHintRu": "Ответь в Past Continuous: скажи, что настраивал моды или искал редкий лут.",
+    "sampleAnswers": [
+      "I was tweaking my mod list for two hours straight.",
+      "I was farming rare drops with a random squad."
+    ]
+  },
+  {
+    "id": "b2_pc_20",
+    "type": "micro_dialogue",
+    "topics": ["past_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "contextLabel": "Одногруппник перед парой",
+    "incomingMessage": "You looked super stressed in the library yesterday. Everything okay?",
+    "taskHintRu": "Ответь в Past Continuous: скажи, что пытался дописать эссе за час до дедлайна.",
+    "sampleAnswers": [
+      "Yeah, I was just frantically finishing my essay before the deadline.",
+      "I was trying to fix my citations an hour before submission."
+    ]
+  },
+  {
+    "id": "b2_mix_01",
+    "type": "mc",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "I was streaming a speedrun when my cat ___ right onto the power strip.",
+    "options": ["jumped", "was jumping", "jumps", "had jumped"],
+    "correctIndex": 0,
+    "correctExplanation": "Фоновое действие (was streaming) прерывается коротким событием (jumped) — для прерывающего действия нужен Past Simple.",
+    "optionExplanations": {
+      "0": "Верно: короткое действие, прервавшее стрим, стоит в Past Simple.",
+      "1": "Прыжок кота — мгновенное событие, а не параллельный длительный процесс.",
+      "2": "Present Simple не сочетается с прошедшим временем (was streaming).",
+      "3": "Past Perfect означал бы, что кот прыгнул ещё до начала стрима."
+    }
+  },
+  {
+    "id": "b2_mix_02",
+    "type": "mc",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "While the video ___ in 4K, I grabbed a coffee from the kitchen.",
+    "options": ["was rendering", "rendered", "renders", "has rendered"],
+    "correctIndex": 0,
+    "correctExplanation": "После while для длительного фонового процесса в прошлом используем Past Continuous (was rendering), на фоне которого произошло короткое действие (grabbed).",
+    "optionExplanations": {
+      "0": "Верно: длительный фоновый процесс рендера во время короткого перерыва на кофе.",
+      "1": "Past Simple с while для длительного процесса звучит менее естественно и теряет идею фонового процесса.",
+      "2": "Present Simple противоречит прошедшему времени grabbed.",
+      "3": "Present Perfect не используется с while для фонового действия в прошлом."
+    }
+  },
+  {
+    "id": "b2_mix_03",
+    "type": "mc",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B2",
+    "vibe": "discord",
+    "prompt": "I opened Discord, ___ the ping, and immediately joined the call.",
+    "options": ["saw", "was seeing", "see", "have seen"],
+    "correctIndex": 0,
+    "correctExplanation": "Последовательность коротких завершённых действий (opened -> saw -> joined) — все глаголы в Past Simple.",
+    "optionExplanations": {
+      "0": "Верно: цепочка последовательных действий в Past Simple.",
+      "1": "Глагол see (увидеть) не употребляется в Continuous для мгновенного восприятия.",
+      "2": "Present Simple нарушает согласование с opened и joined.",
+      "3": "Present Perfect выбивается из цепочки прошлых событий."
+    }
+  },
+  {
+    "id": "b2_mix_04",
+    "type": "mc",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "While we ___ through the night market, my friend spotted a vintage camera stall.",
+    "options": ["were wandering", "wandered", "wander", "are wandering"],
+    "correctIndex": 0,
+    "correctExplanation": "Прогулка по рынку — длительный фон (were wandering), прерванный находкой друга (spotted).",
+    "optionExplanations": {
+      "0": "Верно: фоновый процесс в Past Continuous с союзом while.",
+      "1": "Past Simple делает акцент на факте прогулки целиком, а не на фоне для spotted.",
+      "2": "Present Simple не подходит к прошедшему времени spotted.",
+      "3": "Present Continuous относится к настоящему моменту."
+    }
+  },
+  {
+    "id": "b2_mix_05",
+    "type": "mc",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "While the QA team ___ the new build, the devs were already refactoring the next module.",
+    "options": ["was testing", "tested", "tests", "has tested"],
+    "correctIndex": 0,
+    "correctExplanation": "Два параллельных длительных процесса в прошлом (while... was testing, ... were refactoring) — оба в Past Continuous.",
+    "optionExplanations": {
+      "0": "Верно: параллельные процессы в прошлом идут в Past Continuous.",
+      "1": "Past Simple потеряет параллельность с were refactoring.",
+      "2": "Present Simple не согласуется с were refactoring.",
+      "3": "Present Perfect не используется для параллельных действий в прошлом."
+    }
+  },
+  {
+    "id": "b2_mix_06",
+    "type": "mc",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "C1",
+    "vibe": "anime",
+    "prompt": "Just as the main character ___ the truth, the episode abruptly cut to the credits.",
+    "options": ["was about to reveal", "revealed", "reveals", "has revealed"],
+    "correctIndex": 0,
+    "correctExplanation": "Конструкция was about to + V1 передаёт действие в Past Continuous-перспективе («вот-вот собирался раскрыть»), которое было прервано титрами (cut).",
+    "optionExplanations": {
+      "0": "Верно: действие не успело завершиться, так как титры прервали сцену.",
+      "1": "Если бы он уже раскрыл правду (revealed), не было бы эффекта оборванного клиффхэнгера.",
+      "2": "Present Simple не согласуется с cut (в значении прошедшего времени).",
+      "3": "Present Perfect противоречит прошлому повествованию."
+    }
+  },
+  {
+    "id": "b2_mix_07",
+    "type": "cloze",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "My controller ___ (die) right when I was fighting the final phase of the boss.",
+    "acceptedAnswers": ["died"],
+    "explanation": "Короткое событие (died), прервавшее длительный бой (was fighting), ставится в Past Simple."
+  },
+  {
+    "id": "b2_mix_08",
+    "type": "cloze",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "While I ___ (wait) for the bus in the rain, I realized I had left my umbrella at home.",
+    "acceptedAnswers": ["was waiting"],
+    "explanation": "Ожидание автобуса — фоновый процесс (Past Continuous), на фоне которого произошло осознание (realized)."
+  },
+  {
+    "id": "b2_mix_09",
+    "type": "cloze",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "The Wi-Fi ___ (drop) while we were deploying the update to production.",
+    "acceptedAnswers": ["dropped"],
+    "explanation": "Разрыв соединения — мгновенное событие в Past Simple (dropped), прерывающее процесс деплоя (were deploying)."
+  },
+  {
+    "id": "b2_mix_10",
+    "type": "cloze",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "She ___ (take) notes on her iPad while the lecturer was explaining the theorem.",
+    "acceptedAnswers": ["was taking"],
+    "explanation": "Два параллельных длительных действия в прошлом (while... was explaining) -> Past Continuous (was taking)."
+  },
+  {
+    "id": "b2_mix_11",
+    "type": "cloze",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "C1",
+    "vibe": "discord",
+    "prompt": "I ___ (not / look) at the chat when you sent the invite, so it expired.",
+    "acceptedAnswers": ["wasn't looking", "was not looking"],
+    "explanation": "Фоновое состояние в момент отправки инвайта (when you sent) — отрицание в Past Continuous: wasn't / was not looking."
+  },
+  {
+    "id": "b2_mix_12",
+    "type": "translation",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "ru": "Когда я устанавливал игру, компьютер внезапно перезагрузился.",
+    "referenceAnswers": [
+      "While I was installing the game, my computer suddenly rebooted.",
+      "When I was installing the game, the PC suddenly restarted."
+    ],
+    "tenseLogicHint": "Длительный фон (установка) -> Past Continuous; внезапное прерывание (перезагрузился) -> Past Simple."
+  },
+  {
+    "id": "b2_mix_13",
+    "type": "translation",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B1",
+    "vibe": "travel",
+    "ru": "Мы шли к метро, когда начался сильный ливень.",
+    "referenceAnswers": [
+      "We were walking to the subway when it started pouring.",
+      "We were walking to the metro station when heavy rain started."
+    ],
+    "tenseLogicHint": "Прогулка как фон -> Past Continuous; начало ливня -> Past Simple."
+  },
+  {
+    "id": "b2_mix_14",
+    "type": "translation",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B2",
+    "vibe": "youtube",
+    "ru": "Пока я монтировал ролик, мой друг подбирал музыку на фоне.",
+    "referenceAnswers": [
+      "While I was editing the video, my friend was picking background music.",
+      "While I was editing the clip, my friend was choosing music in the background."
+    ],
+    "tenseLogicHint": "Два параллельных процесса, идущих одновременно в прошлом -> оба в Past Continuous."
+  },
+  {
+    "id": "b2_mix_15",
+    "type": "translation",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "ru": "Он закрыл ноутбук, убрал его в рюкзак и вышел из кофейни.",
+    "referenceAnswers": [
+      "He closed his laptop, put it in his backpack, and left the coffee shop.",
+      "He shut his laptop, packed it into his backpack, and walked out of the café."
+    ],
+    "tenseLogicHint": "Последовательная цепочка завершённых действий (одно за другим, не в процессе) -> все в Past Simple."
+  },
+  {
+    "id": "b2_mix_16",
+    "type": "rewriting",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "sourceSentence": "I made tea. I heard the doorbell.",
+    "instruction": "Объедини в одно предложение с when/while, используя Past Continuous для фонового действия и Past Simple для прерывающего: «I made tea» + «I heard the doorbell».",
+    "referenceAnswers": [
+      "I was making tea when I heard the doorbell.",
+      "While I was making tea, I heard the doorbell."
+    ],
+    "explanation": "Приготовление чая — фоновый процесс (Past Continuous), а звонок в дверь — короткое событие, прервавшее его (Past Simple)."
+  },
+  {
+    "id": "b2_mix_17",
+    "type": "rewriting",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "sourceSentence": "She read the article. Her roommate cooked pasta at the same time.",
+    "instruction": "Объедини два одновременных длительных действия через while в Past Continuous.",
+    "referenceAnswers": [
+      "While she was reading the article, her roommate was cooking pasta.",
+      "She was reading the article while her roommate was cooking pasta."
+    ],
+    "explanation": "Когда два длительных действия происходят параллельно, оба ставятся в Past Continuous с союзом while."
+  },
+  {
+    "id": "b2_mix_18",
+    "type": "micro_dialogue",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B1",
+    "vibe": "discord",
+    "contextLabel": "Друг в голосовом чате",
+    "incomingMessage": "Dude, you froze mid-sentence and then disconnected!",
+    "taskHintRu": "Ответь, сочетая Past Continuous и Past Simple: «Я пытался открыть карту, и тут роутер перезагрузился».",
+    "sampleAnswers": [
+      "Yeah, I was trying to open the map when my router randomly rebooted.",
+      "I was sharing my screen and my internet suddenly cut out."
+    ]
+  },
+  {
+    "id": "b2_mix_19",
+    "type": "micro_dialogue",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "contextLabel": "Чат с попутчиком",
+    "incomingMessage": "How did you end up losing your boarding pass at the airport?",
+    "taskHintRu": "Объясни через фон + событие: «Я бежал к гейту (Past Continuous), и он выпал из кармана (Past Simple)».",
+    "sampleAnswers": [
+      "I was running to the gate when it slipped out of my jacket pocket.",
+      "While I was rushing through security, it fell out of my bag."
+    ]
+  },
+  {
+    "id": "b2_mix_20",
+    "type": "micro_dialogue",
+    "topics": ["past_simple", "past_continuous"],
+    "level": "C1",
+    "vibe": "anime",
+    "contextLabel": "Обсуждение серии с другом",
+    "incomingMessage": "Wait, did you actually get spoiled before watching it?",
+    "taskHintRu": "Ответь через фон + событие: «Да, я листал ленту (Past Continuous) и случайно наткнулся на спойлер (Past Simple)».",
+    "sampleAnswers": [
+      "Yeah, I was scrolling through my feed when I stumbled upon a huge spoiler.",
+      "Unfortunately yes—while I was checking comments, someone posted the ending."
+    ]
+  }
+]

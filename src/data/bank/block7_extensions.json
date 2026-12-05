@@ -1,0 +1,814 @@
+[
+  {
+    "id": "b7_mp_01",
+    "type": "mc",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "My teammate rushed in without healing and died instantly — he ___ for the rest of the squad.",
+    "options": [
+      "should have waited",
+      "must have waited",
+      "needn't have waited",
+      "can't have waited"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«should have + V3» выражает упрёк или сожаление о том, что в прошлом нужно было поступить иначе (ему следовало подождать команду).",
+    "optionExplanations": {
+      "0": "Верно: should have waited — «ему следовало подождать» (критика прошлого действия).",
+      "1": "must have waited означает уверенное предположение («наверняка подождал»), что противоречит фразе rushed in.",
+      "2": "needn't have waited означает «незачем было ждать, а он ждал», что не подходит по смыслу.",
+      "3": "can't have waited означает «не мог подождать / вряд ли ждал», но контекст выражает упрёк «нужно было подождать», а не догадку."
+    }
+  },
+  {
+    "id": "b7_mp_02",
+    "type": "mc",
+    "topics": ["modals_past"],
+    "level": "B1",
+    "vibe": "discord",
+    "prompt": "Alex isn't replying on Discord and his mic is muted. He ___ asleep at his desk.",
+    "options": [
+      "should have fallen",
+      "must have fallen",
+      "needn't have fallen",
+      "couldn't have fallen"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "«must have + V3» используется для логического вывода с высокой степенью уверенности («наверняка уснул»).",
+    "optionExplanations": {
+      "0": "should have fallen означает «ему следовало уснуть», что бессмысленно в этом контексте.",
+      "1": "Верно: must have fallen — логический вывод на основе фактов (молчит и микрофон выключен).",
+      "2": "needn't have fallen означает «зря уснул / не нужно было засыпать».",
+      "3": "couldn't have fallen означает «точно не мог уснуть», что противоречит ситуации."
+    }
+  },
+  {
+    "id": "b7_mp_03",
+    "type": "mc",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "You ___ the whole 80 GB game again — the launcher just needed a quick file verification.",
+    "options": [
+      "must have downloaded",
+      "might have downloaded",
+      "needn't have downloaded",
+      "should have downloaded"
+    ],
+    "correctIndex": 2,
+    "correctExplanation": "«needn't have + V3» означает, что действие было совершено зря, в нём не было необходимости.",
+    "optionExplanations": {
+      "0": "must have downloaded — уверенная догадка («ты, должно быть, скачал»), не передаёт идею напрасной траты времени.",
+      "1": "might have downloaded — неуверенное предположение («возможно, скачал»).",
+      "2": "Верно: needn't have downloaded — «тебе незачем было скачивать заново (а ты скачал)».",
+      "3": "should have downloaded — «тебе следовало скачать», прямо противоположный смысл."
+    }
+  },
+  {
+    "id": "b7_mp_04",
+    "type": "mc",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "anime",
+    "prompt": "She ___ the finale yet — the new episode only dropped ten minutes ago and it's 45 minutes long.",
+    "options": [
+      "must have watched",
+      "can't have watched",
+      "should have watched",
+      "needn't have watched"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "«can't have + V3» выражает уверенность в том, что действие в прошлом не могло произойти («не могла ещё посмотреть»).",
+    "optionExplanations": {
+      "0": "must have watched означает «наверняка уже посмотрела», что невозможно за 10 минут.",
+      "1": "Верно: can't have watched — физически не могла успеть посмотреть 45-минутную серию за 10 минут.",
+      "2": "should have watched означает «ей следовало посмотреть».",
+      "3": "needn't have watched означает «ей незачем было смотреть»."
+    }
+  },
+  {
+    "id": "b7_mp_05",
+    "type": "mc",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "I'm not sure why the stream suddenly ended. The creator's internet ___ out.",
+    "options": [
+      "might have gone",
+      "should have gone",
+      "needn't have gone",
+      "can't have gone"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«might have + V3» передаёт неуверенное предположение о причине события в прошлом («возможно, пропал интернет»).",
+    "optionExplanations": {
+      "0": "Верно: might have gone — неуверенная догадка (согласуется с I'm not sure).",
+      "1": "should have gone — «следовало отключиться», нелогично для причины сбоя.",
+      "2": "needn't have gone — «незачем было отключаться».",
+      "3": "can't have gone — «точно не мог отключиться», противоречит догадке о причине обрыва."
+    }
+  },
+  {
+    "id": "b7_mp_06",
+    "type": "mc",
+    "topics": ["modals_past"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "Why did you pull an all-nighter? You ___ the essay earlier in the week instead of leaving it until Sunday.",
+    "options": [
+      "could have written",
+      "must have written",
+      "can't have written",
+      "needn't have written"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«could have + V3» здесь выражает упущенную возможность или мягкий упрёк («мог бы написать раньше»).",
+    "optionExplanations": {
+      "0": "Верно: could have written — «у тебя была возможность написать раньше (но ты не воспользовался ею)».",
+      "1": "must have written — предположение о прошлом («наверняка написал»).",
+      "2": "can't have written — «не мог написать», не подходит к вопросу про бессонную ночь.",
+      "3": "needn't have written — «незачем было писать», но эссе нужно было сдать."
+    }
+  },
+  {
+    "id": "b7_mp_07",
+    "type": "cloze",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "We lost the match by one point! I ___ (should / not / miss) that easy shot at the end.",
+    "acceptedAnswers": [
+      "shouldn't have missed",
+      "should not have missed"
+    ],
+    "explanation": "Сожаление о собственной ошибке в прошлом: shouldn't have + V3 (missed). Обе формы — сокращённая и полная — верны."
+  },
+  {
+    "id": "b7_mp_08",
+    "type": "cloze",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "His boarding pass isn't in his backpack. He ___ (must / leave) it at the security checkpoint.",
+    "acceptedAnswers": [
+      "must have left"
+    ],
+    "explanation": "Уверенное логическое заключение о прошлом: must have + V3 (left)."
+  },
+  {
+    "id": "b7_mp_09",
+    "type": "cloze",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "She ___ (can't / forget) about our call — I literally texted her a reminder five minutes ago.",
+    "acceptedAnswers": [
+      "can't have forgotten",
+      "cannot have forgotten",
+      "couldn't have forgotten",
+      "could not have forgotten"
+    ],
+    "explanation": "Невероятность события в прошлом: can't / couldn't have + V3 (forgotten)."
+  },
+  {
+    "id": "b7_mp_10",
+    "type": "cloze",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "You ___ (needn't / buy) a new USB-C cable; I had three spare ones in my drawer.",
+    "acceptedAnswers": [
+      "needn't have bought",
+      "need not have bought"
+    ],
+    "explanation": "Действие было выполнено, но оказалось ненужным: needn't have + V3 (bought)."
+  },
+  {
+    "id": "b7_mp_11",
+    "type": "cloze",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "The thumbnail looks slightly different today — the creator ___ (might / change) it after uploading.",
+    "acceptedAnswers": [
+      "might have changed",
+      "may have changed",
+      "could have changed"
+    ],
+    "explanation": "Допущение возможной причины в прошлом: might/may/could have + V3 (changed)."
+  },
+  {
+    "id": "b7_mp_12",
+    "type": "translation",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "gaming",
+    "ru": "Нам следовало сохранить игру перед боссом — теперь придётся проходить весь уровень заново.",
+    "referenceAnswers": [
+      "We should have saved the game before the boss — now we'll have to replay the whole level.",
+      "We should have saved before the boss fight — now we have to go through the whole level again."
+    ],
+    "tenseLogicHint": "Сожаление о том, что не сделали в прошлом: should have + V3 (saved)."
+  },
+  {
+    "id": "b7_mp_13",
+    "type": "translation",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "discord",
+    "ru": "Он не мог удалить это сообщение — у него даже нет прав администратора на сервере.",
+    "referenceAnswers": [
+      "He can't have deleted that message — he doesn't even have admin permissions on the server.",
+      "He couldn't have deleted that message — he doesn't even have admin rights on the server."
+    ],
+    "tenseLogicHint": "Уверенность, что действие в прошлом было невозможным: can't/couldn't have + V3."
+  },
+  {
+    "id": "b7_mp_14",
+    "type": "translation",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "university",
+    "ru": "Тебе незачем было распечатывать все 40 страниц — преподаватель принимает файл в PDF.",
+    "referenceAnswers": [
+      "You needn't have printed all 40 pages — the professor accepts PDF files.",
+      "You didn't need to print all 40 pages — the teacher accepts PDFs.",
+      "You needn't have printed out all 40 pages — the lecturer accepts PDF files."
+    ],
+    "tenseLogicHint": "Действие совершено напрасно: needn't have + V3 (printed)."
+  },
+  {
+    "id": "b7_mp_15",
+    "type": "translation",
+    "topics": ["modals_past"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "ru": "Смотри, вся дорога мокрая — должно быть, ночью шёл сильный дождь.",
+    "referenceAnswers": [
+      "Look, the whole road is wet — it must have rained heavily last night.",
+      "Look, the whole street is wet — it must have rained hard overnight."
+    ],
+    "tenseLogicHint": "Логический вывод по результату в настоящем: must have + V3 (rained)."
+  },
+  {
+    "id": "b7_mp_16",
+    "type": "rewriting",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "tech",
+    "sourceSentence": "I'm sure someone hacked my old account because the password stopped working.",
+    "instruction": "Перепишите предложение, используя модальный глагол предположения в прошлом (must have + V3).",
+    "referenceAnswers": [
+      "Someone must have hacked my old account because the password stopped working."
+    ],
+    "explanation": "Конструкция I'm sure + Past Simple заменяется на must have + V3 для выражения высокой уверенности о прошлом."
+  },
+  {
+    "id": "b7_mp_17",
+    "type": "rewriting",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "travel",
+    "sourceSentence": "It was a mistake to book a non-refundable ticket for a trip we weren't sure about.",
+    "instruction": "Перепишите предложение с помощью модального глагола критики/сожаления в прошлом (shouldn't have + V3).",
+    "referenceAnswers": [
+      "We shouldn't have booked a non-refundable ticket for a trip we weren't sure about.",
+      "You shouldn't have booked a non-refundable ticket for a trip we weren't sure about."
+    ],
+    "explanation": "Фраза It was a mistake to do... естественным образом передаётся через shouldn't have + V3."
+  },
+  {
+    "id": "b7_mp_18",
+    "type": "micro_dialogue",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "discord",
+    "contextLabel": "Discord-чат перед рейдом",
+    "incomingMessage": "Wait, why is the server down? Did the devs push a hotfix?",
+    "taskHintRu": "Ответьте неуверенным предположением о прошлом (might/could have + V3), например, что они выкатили патч или перезагрузили сервер.",
+    "sampleAnswers": [
+      "Yeah, they might have pushed an emergency patch without announcing it.",
+      "They could have restarted the servers to fix the matchmaking bug."
+    ]
+  },
+  {
+    "id": "b7_mp_19",
+    "type": "micro_dialogue",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "anime",
+    "contextLabel": "Переписка с другом после новой серии",
+    "incomingMessage": "I stayed up until 3 AM to watch the premiere, and then they delayed it by a week.",
+    "taskHintRu": "Выразите сочувствие или скажите, что ему незачем было не спать (needn't have + V3) / следовало проверить расписание (should have + V3).",
+    "sampleAnswers": [
+      "Oof, you needn't have stayed up so late! You should have checked their Twitter first.",
+      "No way! You should have gone to sleep instead of waiting for it."
+    ]
+  },
+  {
+    "id": "b7_mp_20",
+    "type": "micro_dialogue",
+    "topics": ["modals_past"],
+    "level": "B2",
+    "vibe": "university",
+    "contextLabel": "Групповой чат однокурсников",
+    "incomingMessage": "Prof. Miller gave everyone an A on the lab! Wait... did he even read my messy report?",
+    "taskHintRu": "Ответьте, используя логический вывод о прошлом (must have + V3 или can't have + V3).",
+    "sampleAnswers": [
+      "Haha, he can't have read it carefully — he must have just checked that you submitted it!",
+      "He must have been in a really good mood when grading them."
+    ]
+  },
+  {
+    "id": "b7_pv_01",
+    "type": "mc",
+    "topics": ["passive_voice"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "Hold on, we can't queue for ranked right now — the matchmaking bug ___ by the devs as we speak.",
+    "options": [
+      "is being fixed",
+      "has been fixed",
+      "was fixed",
+      "will fix"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«as we speak» (прямо сейчас) требует Present Continuous Passive: is being + V3.",
+    "optionExplanations": {
+      "0": "Верно: is being fixed — процесс исправления идёт прямо сейчас.",
+      "1": "has been fixed означает «уже исправлен», что противоречит we can't queue right now.",
+      "2": "was fixed относится к завершённому действию в прошлом.",
+      "3": "will fix — активный залог, а баг не может чинить сам себя."
+    }
+  },
+  {
+    "id": "b7_pv_02",
+    "type": "mc",
+    "topics": ["passive_voice"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "Unfortunately, the firmware update ___ twice this month due to battery drain issues.",
+    "options": [
+      "has been delayed",
+      "is delaying",
+      "was being delayed",
+      "had delayed"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«this month» и результат к настоящему моменту (дважды откладывали) требуют Present Perfect Passive: has been + V3.",
+    "optionExplanations": {
+      "0": "Верно: has been delayed — обновление уже дважды откладывали в этом месяце.",
+      "1": "is delaying — активный залог («обновление задерживает кого-то»).",
+      "2": "was being delayed — длительный процесс в прошлом, не сочетается с twice this month.",
+      "3": "had delayed — активный залог в Past Perfect."
+    }
+  },
+  {
+    "id": "b7_pv_03",
+    "type": "mc",
+    "topics": ["passive_voice"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "The secret ending ___ only after you collect all twelve memory fragments.",
+    "options": [
+      "can be unlocked",
+      "can unlock",
+      "is unlocking",
+      "was unlocked"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Модальный пассив «can be + V3» описывает условие, при котором концовка может быть разблокирована.",
+    "optionExplanations": {
+      "0": "Верно: can be unlocked — концовку можно разблокировать (пассив после модального глагола can).",
+      "1": "can unlock — активный залог, но концовка сама ничего не разблокирует.",
+      "2": "is unlocking — активный залог в Present Continuous.",
+      "3": "was unlocked — прошедшее время, не подходит для общего правила игры."
+    }
+  },
+  {
+    "id": "b7_pv_04",
+    "type": "cloze",
+    "topics": ["passive_voice"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "That overpowered weapon ___ (patch) in yesterday's update, so nobody uses it anymore.",
+    "acceptedAnswers": [
+      "was patched"
+    ],
+    "explanation": "Конкретное время в прошлом (yesterday's update) + пассивный субъект weapon → Past Simple Passive: was patched."
+  },
+  {
+    "id": "b7_pv_05",
+    "type": "cloze",
+    "topics": ["passive_voice"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "The final cut of the documentary ___ (upload) tomorrow morning as soon as the rendering finishes.",
+    "acceptedAnswers": [
+      "will be uploaded",
+      "is going to be uploaded"
+    ],
+    "explanation": "Будущее действие в пассиве (завтра утром): Future Simple Passive (will be uploaded) или be going to be uploaded."
+  },
+  {
+    "id": "b7_pv_06",
+    "type": "cloze",
+    "topics": ["passive_voice"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "All exam results ___ (publish) on the student portal by Friday afternoon.",
+    "acceptedAnswers": [
+      "will be published",
+      "will have been published"
+    ],
+    "explanation": "Для будущего события в пассиве используется will be published (или will have been published к определённому сроку)."
+  },
+  {
+    "id": "b7_pv_07",
+    "type": "translation",
+    "topics": ["passive_voice"],
+    "level": "B2",
+    "vibe": "anime",
+    "ru": "Этот аниме-сериал сейчас переводят на десять языков, так что скоро выйдут официальные субтитры.",
+    "referenceAnswers": [
+      "This anime series is being translated into ten languages right now, so official subtitles will be released soon.",
+      "This anime is currently being translated into ten languages, so official subtitles will come out soon."
+    ],
+    "tenseLogicHint": "Действие в процессе прямо сейчас в пассиве: Present Continuous Passive (is being translated)."
+  },
+  {
+    "id": "b7_pv_08",
+    "type": "translation",
+    "topics": ["passive_voice"],
+    "level": "B2",
+    "vibe": "tech",
+    "ru": "Наш рабочий чат был взломан вчера вечером, и все старые пароли пришлось сбросить.",
+    "referenceAnswers": [
+      "Our work chat was hacked last night, and all old passwords had to be reset.",
+      "Our team chat was hacked yesterday evening, and all the old passwords had to be reset."
+    ],
+    "tenseLogicHint": "Завершённый факт в прошлом в пассиве: Past Simple Passive (was hacked) и модальный пассив (had to be reset)."
+  },
+  {
+    "id": "b7_pv_09",
+    "type": "rewriting",
+    "topics": ["passive_voice"],
+    "level": "B2",
+    "vibe": "youtube",
+    "sourceSentence": "The moderators have already removed three spam comments from the livestream chat.",
+    "instruction": "Переведите предложение в пассивный залог (Passive Voice), сделав three spam comments подлежащим.",
+    "referenceAnswers": [
+      "Three spam comments have already been removed from the livestream chat by the moderators.",
+      "Three spam comments have already been removed from the livestream chat."
+    ],
+    "explanation": "Present Perfect Active (have removed) переходит в Present Perfect Passive (have been removed)."
+  },
+  {
+    "id": "b7_pv_10",
+    "type": "rewriting",
+    "topics": ["passive_voice"],
+    "level": "B2",
+    "vibe": "tech",
+    "sourceSentence": "You can customize the keyboard shortcuts in the app settings.",
+    "instruction": "Перепишите предложение в пассивном залоге (Passive Voice), начав с The keyboard shortcuts.",
+    "referenceAnswers": [
+      "The keyboard shortcuts can be customized in the app settings."
+    ],
+    "explanation": "Модальный актив (can customize) переходит в модальный пассив (can be customized)."
+  },
+  {
+    "id": "b7_gi_01",
+    "type": "mc",
+    "topics": ["gerund_infinitive"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "If you want to grow your channel, you should avoid ___ clickbait titles that disappoint viewers.",
+    "options": [
+      "using",
+      "to use",
+      "use",
+      "used"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "После глагола avoid всегда используется герундий (V-ing).",
+    "optionExplanations": {
+      "0": "Верно: avoid + V-ing (avoid using).",
+      "1": "avoid не сочетается с инфинитивом (to use).",
+      "2": "Голый инфинитив без to после avoid не употребляется.",
+      "3": "Причастие прошедшего времени (used) здесь грамматически неверно."
+    }
+  },
+  {
+    "id": "b7_gi_02",
+    "type": "mc",
+    "topics": ["gerund_infinitive"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "After three hours of wiping on the final boss, our team finally managed ___ it on the last try.",
+    "options": [
+      "beating",
+      "to beat",
+      "beat",
+      "to beating"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "После глагола manage («удаться, справиться») используется инфинитив с частицей to (manage to V).",
+    "optionExplanations": {
+      "0": "manage не употребляется с герундием.",
+      "1": "Верно: manage + to V (managed to beat).",
+      "2": "После manage нужна частица to.",
+      "3": "to beating здесь неверно, так как to — часть инфинитива, а не предлог."
+    }
+  },
+  {
+    "id": "b7_gi_03",
+    "type": "mc",
+    "topics": ["gerund_infinitive"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "The app kept crashing, so I tried ___ my phone to see if that would clear the cache.",
+    "options": [
+      "restarting",
+      "to restart",
+      "restart",
+      "restarted"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«try + V-ing» означает «попробовать сделать что-то в качестве эксперимента/способа решить проблему».",
+    "optionExplanations": {
+      "0": "Верно: tried restarting — попробовал перезагрузить как способ починить приложение.",
+      "1": "try + to V означает «прилагать усилия, пытаться что-то преодолеть» (например, tried to lift the heavy box).",
+      "2": "После try не используется голый инфинитив.",
+      "3": "Форма прошедшего времени restarted здесь не подходит."
+    }
+  },
+  {
+    "id": "b7_gi_04",
+    "type": "mc",
+    "topics": ["gerund_infinitive"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "I'll never forget ___ Tokyo at night for the first time — all the neon signs looked like a movie set.",
+    "options": [
+      "seeing",
+      "to see",
+      "see",
+      "seen"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«forget + V-ing» относится к воспоминанию о событии, которое уже произошло в прошлом («не забуду, как увидел»).",
+    "optionExplanations": {
+      "0": "Верно: forget seeing — воспоминание о пережитом опыте.",
+      "1": "forget + to V означает «забыть что-то сделать» (не выполнить задачу), что не подходит к воспоминанию.",
+      "2": "Голый инфинитив после forget не используется.",
+      "3": "V3 без вспомогательного глагола здесь невозможен."
+    }
+  },
+  {
+    "id": "b7_gi_05",
+    "type": "cloze",
+    "topics": ["gerund_infinitive"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "Would you mind ___ (turn) down your music a bit? I'm on a Zoom call.",
+    "acceptedAnswers": [
+      "turning"
+    ],
+    "explanation": "После конструкции Would you mind...? всегда идёт герундий (V-ing): turning."
+  },
+  {
+    "id": "b7_gi_06",
+    "type": "cloze",
+    "topics": ["gerund_infinitive"],
+    "level": "B1",
+    "vibe": "tech",
+    "prompt": "I can't afford ___ (upgrade) my graphics card right now, so I'll stick with medium settings.",
+    "acceptedAnswers": [
+      "to upgrade"
+    ],
+    "explanation": "После глагола afford («позволить себе») используется инфинитив с to: to upgrade."
+  },
+  {
+    "id": "b7_gi_07",
+    "type": "cloze",
+    "topics": ["gerund_infinitive"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "I was halfway to campus when I remembered ___ (lock) the front door, so I didn't have to go back.",
+    "acceptedAnswers": [
+      "locking"
+    ],
+    "explanation": "remember + V-ing означает «помнить, что уже сделал что-то раньше» (я вспомнил, что запер дверь)."
+  },
+  {
+    "id": "b7_gi_08",
+    "type": "translation",
+    "topics": ["gerund_infinitive"],
+    "level": "B2",
+    "vibe": "discord",
+    "ru": "Он предложил созвониться в Discord вечером, но я пообещал помочь сестре с домашним заданием.",
+    "referenceAnswers": [
+      "He suggested calling on Discord in the evening, but I promised to help my sister with her homework.",
+      "He suggested hopping on a Discord call tonight, but I promised to help my sister with her homework."
+    ],
+    "tenseLogicHint": "suggest + V-ing (предложить сделать), promise + to V (пообещать сделать)."
+  },
+  {
+    "id": "b7_gi_09",
+    "type": "translation",
+    "topics": ["gerund_infinitive"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "ru": "Мы остановились по дороге, чтобы купить кофе, а потом продолжили ехать до самого утра.",
+    "referenceAnswers": [
+      "We stopped on the way to buy coffee, and then kept driving until morning.",
+      "We stopped on the way to get some coffee, and then kept driving until the morning."
+    ],
+    "tenseLogicHint": "stop + to V (остановиться, чтобы сделать что-то), keep + V-ing (продолжать делать)."
+  },
+  {
+    "id": "b7_gi_10",
+    "type": "rewriting",
+    "topics": ["gerund_infinitive"],
+    "level": "B2",
+    "vibe": "gaming",
+    "sourceSentence": "He doesn't play competitive shooters anymore because they stressed him out.",
+    "instruction": "Перепишите предложение, используя глагол stop с правильной формой (герундий или инфинитив).",
+    "referenceAnswers": [
+      "He stopped playing competitive shooters because they stressed him out."
+    ],
+    "explanation": "Прекращение привычки или занятия в прошлом передаётся через stop + V-ing (stopped playing)."
+  },
+  {
+    "id": "b7_cn_01",
+    "type": "mc",
+    "topics": ["connectors"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "___ the terrible server lag during the first round, our team still pulled off an insane comeback.",
+    "options": [
+      "Despite",
+      "Although",
+      "However",
+      "Unless"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "После предлога Despite («несмотря на») ставится существительное или именная группа (the terrible server lag).",
+    "optionExplanations": {
+      "0": "Верно: Despite + именная группа (the terrible server lag).",
+      "1": "Хотя Although тоже переводится «несмотря на / хотя», после него нужно полное предложение с подлежащим и сказуемым.",
+      "2": "However («однако») соединяет отдельные предложения или части через точку/точку с запятой.",
+      "3": "Unless («если не») вводит условие, а не уступку."
+    }
+  },
+  {
+    "id": "b7_cn_02",
+    "type": "mc",
+    "topics": ["connectors"],
+    "level": "B1",
+    "vibe": "travel",
+    "prompt": "Bring a portable power bank ___ your phone battery dies while we're navigating the subway.",
+    "options": [
+      "in case",
+      "unless",
+      "whereas",
+      "despite"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«in case» («на случай, если») используется для мер предосторожности заранее.",
+    "optionExplanations": {
+      "0": "Верно: in case — «на случай, если телефон сядет».",
+      "1": "unless означает «если не», что ломает логику совета.",
+      "2": "whereas («тогда как») используется для противопоставления фактов.",
+      "3": "despite («несмотря на») требует существительного и выражает уступку."
+    }
+  },
+  {
+    "id": "b7_cn_03",
+    "type": "mc",
+    "topics": ["connectors"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "You won't be able to submit the final project ___ you pass all five weekly quizzes first.",
+    "options": [
+      "unless",
+      "even though",
+      "therefore",
+      "in spite of"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«unless» означает «если не» (вы не сможете сдать проект, если сначала не пройдёте тесты).",
+    "optionExplanations": {
+      "0": "Верно: unless — условие с отрицанием («если не»).",
+      "1": "even though («даже несмотря на то что») выражает уступку, а не условие.",
+      "2": "therefore («поэтому») выражает следствие.",
+      "3": "in spite of («несмотря на») требует именной группы, а не придаточного предложения."
+    }
+  },
+  {
+    "id": "b7_cn_04",
+    "type": "mc",
+    "topics": ["connectors"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "My old laptop takes two minutes to boot up, ___ my new one is ready in under five seconds.",
+    "options": [
+      "whereas",
+      "therefore",
+      "provided that",
+      "in case"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«whereas» («в то время как / тогда как») противопоставляет два контрастных факта в одном предложении.",
+    "optionExplanations": {
+      "0": "Верно: whereas — прямое противопоставление старого и нового ноутбуков.",
+      "1": "therefore («поэтому») показывает причинно-следственную связь, которой здесь нет.",
+      "2": "provided that («при условии, что») вводит условие.",
+      "3": "in case («на случай, если») вводит предосторожность."
+    }
+  },
+  {
+    "id": "b7_cn_05",
+    "type": "cloze",
+    "topics": ["connectors"],
+    "level": "B2",
+    "vibe": "anime",
+    "prompt": "___ (уступка: хотя / даже несмотря на то что) the animation budget looked tight, the story kept everyone hooked.",
+    "acceptedAnswers": [
+      "Although",
+      "Even though",
+      "Though"
+    ],
+    "explanation": "Перед полным придаточным предложением (подлежащее + сказуемое) для значения «хотя / даже несмотря на то что» используются Although, Even though или Though."
+  },
+  {
+    "id": "b7_cn_06",
+    "type": "cloze",
+    "topics": ["connectors"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "You can borrow my camera for the weekend, ___ (условие: при условии, что / пока) you take good care of the lens.",
+    "acceptedAnswers": [
+      "as long as",
+      "provided that",
+      "provided",
+      "providing that",
+      "so long as"
+    ],
+    "explanation": "Условие «при условии, что / пока» передаётся союзами as long as, so long as, provided (that) или providing (that)."
+  },
+  {
+    "id": "b7_cn_07",
+    "type": "translation",
+    "topics": ["connectors"],
+    "level": "B2",
+    "vibe": "youtube",
+    "ru": "Несмотря на плотный график в университете, она всё равно выкладывает по два видео в неделю.",
+    "referenceAnswers": [
+      "Despite her busy university schedule, she still uploads two videos a week.",
+      "In spite of her tight schedule at university, she still posts two videos a week."
+    ],
+    "tenseLogicHint": "Перед именной группой («плотный график») используйте Despite или In spite of."
+  },
+  {
+    "id": "b7_cn_08",
+    "type": "translation",
+    "topics": ["connectors"],
+    "level": "B2",
+    "vibe": "tech",
+    "ru": "Сервер упал прямо перед релизом; следовательно, команде пришлось перенести запуск на понедельник.",
+    "referenceAnswers": [
+      "The server crashed right before the release; therefore, the team had to postpone the launch until Monday.",
+      "The server went down right before the release; therefore, the team had to move the launch to Monday."
+    ],
+    "tenseLogicHint": "Для логического следствия («следовательно / поэтому») используйте therefore после точки с запятой и с запятой после него."
+  },
+  {
+    "id": "b7_cn_09",
+    "type": "rewriting",
+    "topics": ["connectors"],
+    "level": "B2",
+    "vibe": "travel",
+    "sourceSentence": "Although the flight was delayed by four hours, we didn't miss our connecting train.",
+    "instruction": "Перепишите предложение, заменив Although на предлог уступки Despite.",
+    "referenceAnswers": [
+      "Despite the four-hour flight delay, we didn't miss our connecting train.",
+      "Despite the flight being delayed by four hours, we didn't miss our connecting train."
+    ],
+    "explanation": "После Despite нельзя ставить обычное придаточное с глаголом в личной форме — его нужно свернуть в существительное (the four-hour flight delay) или герундиальный оборот (the flight being delayed)."
+  },
+  {
+    "id": "b7_cn_10",
+    "type": "rewriting",
+    "topics": ["connectors"],
+    "level": "B2",
+    "vibe": "gaming",
+    "sourceSentence": "If you don't update your graphics drivers, the game will keep stuttering.",
+    "instruction": "Перепишите предложение, заменив If ... don't на союз unless.",
+    "referenceAnswers": [
+      "Unless you update your graphics drivers, the game will keep stuttering."
+    ],
+    "explanation": "unless уже содержит отрицание («если не»), поэтому глагол после него ставится в утвердительной форме."
+  }
+]

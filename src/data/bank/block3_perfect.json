@@ -1,0 +1,1281 @@
+[
+  {
+    "id": "b3_pp_01",
+    "type": "mc",
+    "topics": ["present_perfect"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "I can't join the raid right now — I ___ the new update yet.",
+    "options": [
+      "haven't downloaded",
+      "didn't download",
+      "am not downloading",
+      "don't download"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Маркер «yet» в отрицании указывает на действие, которое ещё не завершилось к настоящему моменту, поэтому используется Present Perfect (haven't downloaded).",
+    "optionExplanations": {
+      "0": "Верно: haven't downloaded передаёт отсутствие результата к текущему моменту с маркером yet.",
+      "1": "Неверно: Past Simple требует законченного времени в прошлом (yesterday и т.п.) и не сочетается с результатом «ещё не» на данный момент в современном стандартном тесте.",
+      "2": "Неверно: Present Continuous описывает процесс прямо сейчас, а с yet нужен Present Perfect.",
+      "3": "Неверно: Present Simple описывает регулярные действия, а здесь речь о конкретном текущем статусе обновления."
+    }
+  },
+  {
+    "id": "b3_pp_02",
+    "type": "mc",
+    "topics": ["present_perfect"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "Check the channel! They ___ a 40-minute breakdown of the trailer.",
+    "options": [
+      "have just uploaded",
+      "just upload",
+      "were just uploading",
+      "have been just uploading"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Наречие «just» (только что) с видимым результатом сейчас («Check the channel!») требует Present Perfect: have just uploaded.",
+    "optionExplanations": {
+      "0": "Верно: have just uploaded — классический Present Perfect для только что завершившегося события.",
+      "1": "Неверно: Present Simple не передаёт разовое событие, которое только что произошло.",
+      "2": "Неверно: Past Continuous описывает процесс в прошлом, а не свежее событие с результатом в настоящем.",
+      "3": "Неверно: «just» не используется с длительной формой Present Perfect Continuous для факта публикации видео."
+    }
+  },
+  {
+    "id": "b3_pp_03",
+    "type": "mc",
+    "topics": ["present_perfect"],
+    "level": "B1",
+    "vibe": "anime",
+    "prompt": "___ you ever ___ an anime series in one weekend?",
+    "options": [
+      "Have / binged",
+      "Did / binge",
+      "Are / binging",
+      "Have / been binging"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Вопрос о жизненном опыте с маркером «ever» (когда-либо) строится в Present Perfect: Have you ever binged.",
+    "optionExplanations": {
+      "0": "Верно: Have / binged — стандартная форма вопроса о жизненном опыте с ever.",
+      "1": "Неверно: Past Simple спрашивает о конкретном прошлом периоде, а не обо всём опыте до настоящего момента.",
+      "2": "Неверно: Present Continuous не используется с ever для вопроса о прошлом опыте.",
+      "3": "Неверно: Present Perfect Continuous не сочетается с ever для обозначения завершённого опыта целиком («целый сериал за выходные»)."
+    }
+  },
+  {
+    "id": "b3_pp_04",
+    "type": "mc",
+    "topics": ["present_perfect"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "We don't need to buy a new router; Dad ___ already ___ the firmware.",
+    "options": [
+      "has / updated",
+      "is / updating",
+      "was / updating",
+      "had / updated"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "«Already» и наличие результата в настоящем («We don't need to buy...») требуют Present Perfect: has updated.",
+    "optionExplanations": {
+      "0": "Верно: has / updated показывает, что действие уже выполнено и проблема решена сейчас.",
+      "1": "Неверно: если он только обновляет сейчас, слово already с результатом «покупать уже не нужно» звучит нелогично.",
+      "2": "Неверно: Past Continuous описывает незавершённый процесс в прошлом.",
+      "3": "Неверно: Past Perfect нужен, когда действие предшествует другому событию в прошлом, а здесь точка отсчёта — настоящее (don't need)."
+    }
+  },
+  {
+    "id": "b3_pp_05",
+    "type": "mc",
+    "topics": ["present_perfect"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "That's the third time the campus Wi-Fi ___ during my online seminar this week.",
+    "options": [
+      "has dropped",
+      "dropped",
+      "drops",
+      "is dropping"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Конструкция «That's the first/second/third time...» и незавершённый период «this week» всегда требуют Present Perfect: has dropped.",
+    "optionExplanations": {
+      "0": "Верно: после «That's the third time» используется Present Perfect.",
+      "1": "Неверно: Past Simple здесь грамматически не соответствует устойчивой конструкции с текущим итогом на момент речи.",
+      "2": "Неверно: Present Simple не употребляется в конструкции «It/That is the N-th time...».",
+      "3": "Неверно: Present Continuous описывает процесс в момент речи, а не подсчёт повторений к настоящему моменту."
+    }
+  },
+  {
+    "id": "b3_pp_06",
+    "type": "mc",
+    "topics": ["present_perfect"],
+    "level": "C1",
+    "vibe": "discord",
+    "prompt": "None of the moderators ___ able to reproduce the voice-chat bug so far.",
+    "options": [
+      "have been",
+      "were",
+      "are being",
+      "had been"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Маркер «so far» (до сих пор, на данный момент) указывает на период вплоть до настоящего времени, что требует Present Perfect: have been.",
+    "optionExplanations": {
+      "0": "Верно: have been идеально сочетается с «so far» для описания результата на текущий момент.",
+      "1": "Неверно: Past Simple не передаёт связь с настоящим моментом, которую задаёт «so far».",
+      "2": "Неверно: стативный глагол be в значении способности здесь не ставится в Continuous.",
+      "3": "Неверно: Past Perfect отсылает к моменту в прошлом, а не к настоящему."
+    }
+  },
+  {
+    "id": "b3_pp_07",
+    "type": "cloze",
+    "topics": ["present_perfect"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "I ___ (never / beat) this boss without healing potions.",
+    "acceptedAnswers": ["'ve never beaten", "have never beaten"],
+    "explanation": "Опыт за всю жизнь с наречием «never» выражается через Present Perfect: have/'ve never beaten (третья форма глагола beat — beaten)."
+  },
+  {
+    "id": "b3_pp_08",
+    "type": "cloze",
+    "topics": ["present_perfect"],
+    "level": "B1",
+    "vibe": "discord",
+    "prompt": "Mia ___ (not / reply) to my DM yet, so maybe she's asleep.",
+    "acceptedAnswers": ["hasn't replied", "has not replied"],
+    "explanation": "С наречием «yet» в отрицательном предложении используется Present Perfect: hasn't replied / has not replied."
+  },
+  {
+    "id": "b3_pp_09",
+    "type": "cloze",
+    "topics": ["present_perfect"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "The creator ___ (already / delete) the controversial clip from the channel.",
+    "acceptedAnswers": ["'s already deleted", "has already deleted"],
+    "explanation": "Действие уже совершено и имеет результат сейчас (клипа на канале больше нет), поэтому нужен Present Perfect: has/'s already deleted."
+  },
+  {
+    "id": "b3_pp_10",
+    "type": "cloze",
+    "topics": ["present_perfect"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "We ___ (just / book) a hostel near Shibuya Station for next month.",
+    "acceptedAnswers": ["'ve just booked", "have just booked"],
+    "explanation": "Только что совершённое действие с «just» передаётся через Present Perfect: have/'ve just booked."
+  },
+  {
+    "id": "b3_pp_11",
+    "type": "cloze",
+    "topics": ["present_perfect"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "This startup ___ (become) one of the fastest-growing AI tools in Europe this year.",
+    "acceptedAnswers": ["has become", "'s become"],
+    "explanation": "Незавершённый период «this year» и достигнутый к настоящему моменту результат требуют Present Perfect: has/'s become."
+  },
+  {
+    "id": "b3_pp_12",
+    "type": "translation",
+    "topics": ["present_perfect"],
+    "level": "B1",
+    "vibe": "gaming",
+    "ru": "Ты уже прошёл новую сюжетную кампанию?",
+    "referenceAnswers": [
+      "Have you already finished the new story campaign?",
+      "Have you finished the new story campaign yet?",
+      "Have you beaten the new story campaign yet?",
+      "Have you already beaten the new story campaign?"
+    ],
+    "tenseLogicHint": "Вопрос о результате к настоящему моменту (уже прошёл?) строится в Present Perfect: Have you ...?"
+  },
+  {
+    "id": "b3_pp_13",
+    "type": "translation",
+    "topics": ["present_perfect"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "ru": "Я ещё не заказал кофе, так что можем взять что-нибудь ещё.",
+    "referenceAnswers": [
+      "I haven't ordered coffee yet, so we can get something else.",
+      "I have not ordered coffee yet, so we can get something else."
+    ],
+    "tenseLogicHint": "«Ещё не» с открытой возможностью в настоящем — отрицание в Present Perfect + yet в конце части предложения."
+  },
+  {
+    "id": "b3_pp_14",
+    "type": "translation",
+    "topics": ["present_perfect"],
+    "level": "B2",
+    "vibe": "anime",
+    "ru": "Я никогда не смотрел этот тайтл в дубляже, только с субтитрами.",
+    "referenceAnswers": [
+      "I've never watched this anime dubbed, only with subtitles.",
+      "I have never watched this anime dubbed, only with subtitles.",
+      "I've never watched this series dubbed, only with subtitles."
+    ],
+    "tenseLogicHint": "Личный опыт («никогда не...») за всю жизнь до настоящего момента выражается через Present Perfect + never."
+  },
+  {
+    "id": "b3_pp_15",
+    "type": "translation",
+    "topics": ["present_perfect"],
+    "level": "C1",
+    "vibe": "university",
+    "ru": "Наш научный руководитель только что одобрил финальную тему диплома.",
+    "referenceAnswers": [
+      "Our supervisor has just approved the final thesis topic.",
+      "Our advisor has just approved the final thesis topic."
+    ],
+    "tenseLogicHint": "Событие, которое произошло «только что» и влияет на текущую ситуацию, передаётся через Present Perfect с just."
+  },
+  {
+    "id": "b3_pp_16",
+    "type": "rewriting",
+    "topics": ["present_perfect"],
+    "level": "B1",
+    "vibe": "tech",
+    "sourceSentence": "I started using this password manager two years ago, and I still use it today.",
+    "instruction": "Перепишите предложение в Present Perfect, используя «for».",
+    "referenceAnswers": [
+      "I've used this password manager for two years.",
+      "I have used this password manager for two years."
+    ],
+    "explanation": "Состояние или привычка, начавшиеся в прошлом и продолжающиеся до сих пор, передаются через Present Perfect."
+  },
+  {
+    "id": "b3_pp_17",
+    "type": "rewriting",
+    "topics": ["present_perfect"],
+    "level": "B2",
+    "vibe": "youtube",
+    "sourceSentence": "Is this your first time editing a vertical Short?",
+    "instruction": "Перепишите вопрос в Present Perfect, используя «ever».",
+    "referenceAnswers": [
+      "Have you ever edited a vertical Short before?",
+      "Have you ever edited a vertical Short?"
+    ],
+    "explanation": "Вопрос «это твой первый раз?» по смыслу эквивалентен вопросу о жизненном опыте «ты когда-нибудь делал это?» в Present Perfect с «ever»."
+  },
+  {
+    "id": "b3_pp_18",
+    "type": "micro_dialogue",
+    "topics": ["present_perfect"],
+    "level": "B1",
+    "vibe": "discord",
+    "contextLabel": "Чат в Discord с тиммейтом перед матчем",
+    "incomingMessage": "Yo, did you grab the free skin from the event shop?",
+    "taskHintRu": "Ответьте, что ещё не забрали его, но уже зашли в игру.",
+    "sampleAnswers": [
+      "Not yet! I haven't grabbed it yet, but I've just logged into the game.",
+      "I haven't claimed it yet, though I've already launched the game."
+    ]
+  },
+  {
+    "id": "b3_pp_19",
+    "type": "micro_dialogue",
+    "topics": ["present_perfect"],
+    "level": "B2",
+    "vibe": "travel",
+    "contextLabel": "Переписка с другом перед поездкой в Сеул",
+    "incomingMessage": "Are you nervous about the flight? Have you flown long-haul before?",
+    "taskHintRu": "Ответьте, что никогда раньше не летали так далеко, но уже скачали кучу сериалов на планшет.",
+    "sampleAnswers": [
+      "A bit! I've never flown long-haul before, but I've already downloaded tons of shows onto my tablet.",
+      "Honestly, I've never taken such a long flight, though I've already downloaded a bunch of series."
+    ]
+  },
+  {
+    "id": "b3_pp_20",
+    "type": "micro_dialogue",
+    "topics": ["present_perfect"],
+    "level": "C1",
+    "vibe": "tech",
+    "contextLabel": "Рабочий чат команды разработки",
+    "incomingMessage": "QA says the login redirect is still broken on staging.",
+    "taskHintRu": "Напишите, что вы только что запушили фикс и уже перезапустили сборку.",
+    "sampleAnswers": [
+      "I've just pushed a fix for it and I've already restarted the staging build.",
+      "No worries, I've just pushed the patch and triggered a fresh build."
+    ]
+  },
+  {
+    "id": "b3_ppc_01",
+    "type": "mc",
+    "topics": ["present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "My eyes hurt — I ___ ranked matches since 10 a.m.",
+    "options": [
+      "have been grinding",
+      "am grinding",
+      "grind",
+      "was grinding"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Действие началось в прошлом («since 10 a.m.») и длится до настоящего момента, вызывая видимый эффект сейчас («My eyes hurt»), поэтому нужен Present Perfect Continuous.",
+    "optionExplanations": {
+      "0": "Верно: have been grinding подчёркивает длительность процесса с утра до настоящего момента.",
+      "1": "Неверно: Present Continuous не сочетается с указанием начальной точки «since 10 a.m.».",
+      "2": "Неверно: Present Simple не используется для процесса, который тянется с 10 утра.",
+      "3": "Неверно: Past Continuous описывает процесс в прошлом без привязки к текущему моменту."
+    }
+  },
+  {
+    "id": "b3_ppc_02",
+    "type": "mc",
+    "topics": ["present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "How long ___ your friend ___ content for YouTube?",
+    "options": [
+      "has / been making",
+      "is / making",
+      "did / make",
+      "does / make"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Вопрос «How long» о действии, которое началось в прошлом и продолжается сейчас, требует Present Perfect Continuous: has ... been making.",
+    "optionExplanations": {
+      "0": "Верно: has / been making — точная форма для длительности процесса до настоящего момента.",
+      "1": "Неверно: Present Continuous не передаёт длительность от прошлого до текущего момента с «How long».",
+      "2": "Неверно: Past Simple с «How long» означает уже завершённый период в прошлом.",
+      "3": "Неверно: Present Simple не используется для вопроса о том, как долго длится занятие."
+    }
+  },
+  {
+    "id": "b3_ppc_03",
+    "type": "mc",
+    "topics": ["present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "The server ___ on and off all afternoon, so let's postpone the stream.",
+    "options": [
+      "has been lagging",
+      "is lagging",
+      "lags",
+      "lagged"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Фраза «all afternoon» с привязкой к текущему решению («so let's postpone...») указывает на повторяющийся или длительный процесс до настоящего момента — Present Perfect Continuous.",
+    "optionExplanations": {
+      "0": "Верно: has been lagging передаёт, что лаги тянутся весь день вплоть до сейчас.",
+      "1": "Неверно: Present Continuous не охватывает период «all afternoon» от начала дня до настоящего момента.",
+      "2": "Неверно: Present Simple описывает постоянное свойство, а не проблему этого дня.",
+      "3": "Неверно: Past Simple оторвал бы проблему от текущей ситуации."
+    }
+  },
+  {
+    "id": "b3_ppc_04",
+    "type": "mc",
+    "topics": ["present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "She looks exhausted because she ___ for her finals all week.",
+    "options": [
+      "has been cramming",
+      "crammed",
+      "is cramming",
+      "crams"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Причина текущего состояния («looks exhausted») кроется в длительном процессе («all week»), поэтому используется Present Perfect Continuous: has been cramming.",
+    "optionExplanations": {
+      "0": "Верно: has been cramming объясняет текущую усталость длительной подготовкой.",
+      "1": "Неверно: Past Simple не подчёркивает связь длительного процесса с результатом прямо сейчас.",
+      "2": "Неверно: Present Continuous не сочетается с «all week» для описания накопившейся усталости.",
+      "3": "Неверно: Present Simple обозначает регулярную привычку, а не интенсивную зубрёжку на этой неделе."
+    }
+  },
+  {
+    "id": "b3_ppc_05",
+    "type": "mc",
+    "topics": ["present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "Why are your hands covered in paint? ___ you ___ your desk setup?",
+    "options": [
+      "Have / been repainting",
+      "Are / repainting",
+      "Did / repaint",
+      "Do / repaint"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Видимые следы недавнего процесса («hands covered in paint») — классический случай Present Perfect Continuous: Have you been repainting?",
+    "optionExplanations": {
+      "0": "Верно: Have / been repainting спрашивает о процессе, следы которого видны сейчас.",
+      "1": "Неверно: если он уже стоит перед вами с испачканными руками, вопрос скорее о недавнем процессе, а не о действии в эту секунду.",
+      "2": "Неверно: Past Simple менее естественен при акценте на очевидных следах процесса в настоящем.",
+      "3": "Неверно: Present Simple спрашивает о привычке, что не подходит к ситуации."
+    }
+  },
+  {
+    "id": "b3_ppc_06",
+    "type": "mc",
+    "topics": ["present_perfect_continuous"],
+    "level": "C1",
+    "vibe": "anime",
+    "prompt": "Fans ___ for the second season of that studio's flagship anime for nearly four years.",
+    "options": [
+      "have been waiting",
+      "are waiting",
+      "wait",
+      "were waiting"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Длительность ожидания «for nearly four years» вплоть до настоящего момента требует Present Perfect Continuous: have been waiting.",
+    "optionExplanations": {
+      "0": "Верно: have been waiting передаёт непрерывное ожидание с прошлого до сегодняшнего дня.",
+      "1": "Неверно: Present Continuous не используется с указанием срока «for nearly four years».",
+      "2": "Неверно: Present Simple не выражает длительность от прошлого к настоящему.",
+      "3": "Неверно: Past Continuous означал бы, что ожидание происходило в прошлом и уже неактуально."
+    }
+  },
+  {
+    "id": "b3_ppc_07",
+    "type": "cloze",
+    "topics": ["present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "I ___ (play) Elden Ring for three hours straight and still haven't left Limgrave.",
+    "acceptedAnswers": ["'ve been playing", "have been playing"],
+    "explanation": "Процесс длится непрерывно «for three hours straight» до настоящего момента, поэтому нужен Present Perfect Continuous: have/'ve been playing."
+  },
+  {
+    "id": "b3_ppc_08",
+    "type": "cloze",
+    "topics": ["present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "Sam ___ (edit) his vlog since noon, and his laptop fan sounds like a jet engine.",
+    "acceptedAnswers": ["'s been editing", "has been editing"],
+    "explanation": "Действие началось в полдень («since noon») и продолжается до сих пор — используем Present Perfect Continuous: has/'s been editing."
+  },
+  {
+    "id": "b3_ppc_09",
+    "type": "cloze",
+    "topics": ["present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "discord",
+    "prompt": "We ___ (try) to fix the audio echo in this Discord call for twenty minutes.",
+    "acceptedAnswers": ["'ve been trying", "have been trying"],
+    "explanation": "Попытки длятся уже 20 минут и продолжаются прямо сейчас, поэтому выбираем Present Perfect Continuous: have/'ve been trying."
+  },
+  {
+    "id": "b3_ppc_10",
+    "type": "cloze",
+    "topics": ["present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "My phone battery ___ (drain) super fast lately, even on battery saver.",
+    "acceptedAnswers": ["'s been draining", "has been draining"],
+    "explanation": "Наречие «lately» с повторяющейся или длительной проблемой в последнее время требует Present Perfect Continuous: has/'s been draining."
+  },
+  {
+    "id": "b3_ppc_11",
+    "type": "cloze",
+    "topics": ["present_perfect_continuous"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "The research lab ___ (test) a low-latency compression algorithm all semester.",
+    "acceptedAnswers": ["has been testing", "'s been testing"],
+    "explanation": "Длительная работа на протяжении всего семестра («all semester») вплоть до текущего момента передаётся через Present Perfect Continuous."
+  },
+  {
+    "id": "b3_ppc_12",
+    "type": "translation",
+    "topics": ["present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "ru": "Дождь идёт уже два часа, поэтому на улице одни лужи.",
+    "referenceAnswers": [
+      "It's been raining for two hours, so there are puddles everywhere outside.",
+      "It has been raining for two hours, so there are puddles everywhere outside.",
+      "It's been raining for two hours, so the streets are full of puddles."
+    ],
+    "tenseLogicHint": "Процесс, который начался два часа назад и продолжается до сих пор («for two hours»), передаётся через Present Perfect Continuous."
+  },
+  {
+    "id": "b3_ppc_13",
+    "type": "translation",
+    "topics": ["present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "ru": "Как давно ты стримишь на Twitch?",
+    "referenceAnswers": [
+      "How long have you been streaming on Twitch?"
+    ],
+    "tenseLogicHint": "Вопрос «Как давно...?» о занятии, которое продолжается и сейчас, строится в Present Perfect Continuous."
+  },
+  {
+    "id": "b3_ppc_14",
+    "type": "translation",
+    "topics": ["present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "anime",
+    "ru": "Я учу японский с прошлого сентября, чтобы смотреть аниме в оригинале.",
+    "referenceAnswers": [
+      "I've been learning Japanese since last September to watch anime in the original Japanese.",
+      "I have been learning Japanese since last September to watch anime in the original Japanese.",
+      "I've been studying Japanese since last September so I can watch anime in Japanese."
+    ],
+    "tenseLogicHint": "Начальная точка «с прошлого сентября» (since last September) + продолжающийся процесс обучения — Present Perfect Continuous."
+  },
+  {
+    "id": "b3_ppc_15",
+    "type": "translation",
+    "topics": ["present_perfect_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "ru": "В последнее время он слишком много времени тратит на настройку своего Neovim.",
+    "referenceAnswers": [
+      "He's been spending way too much time configuring his Neovim lately.",
+      "He has been spending too much time configuring his Neovim lately."
+    ],
+    "tenseLogicHint": "Повторяющийся процесс в недавний период («lately») с лёгкой эмоциональной оценкой передаётся через Present Perfect Continuous."
+  },
+  {
+    "id": "b3_ppc_16",
+    "type": "rewriting",
+    "topics": ["present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "university",
+    "sourceSentence": "I started writing my lab report at 6 p.m., and I am still writing it.",
+    "instruction": "Объедините идею в одно предложение в Present Perfect Continuous со словом «since».",
+    "referenceAnswers": [
+      "I've been writing my lab report since 6 p.m.",
+      "I have been writing my lab report since 6 p.m."
+    ],
+    "explanation": "Вместо двух частей («начал в 6 и всё ещё пишу») используем Present Perfect Continuous + since 6 p.m."
+  },
+  {
+    "id": "b3_ppc_17",
+    "type": "rewriting",
+    "topics": ["present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "sourceSentence": "They began backpacking across Japan three weeks ago, and they are still there.",
+    "instruction": "Перепишите предложение в Present Perfect Continuous, используя «for three weeks».",
+    "referenceAnswers": [
+      "They've been backpacking across Japan for three weeks.",
+      "They have been backpacking across Japan for three weeks."
+    ],
+    "explanation": "Продолжающееся путешествие с длительностью «for three weeks» выражается через Present Perfect Continuous."
+  },
+  {
+    "id": "b3_ppc_18",
+    "type": "micro_dialogue",
+    "topics": ["present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "discord",
+    "contextLabel": "Голосовой канал в Discord, друг зашёл позже",
+    "incomingMessage": "Sorry I'm late! Have you been waiting long?",
+    "taskHintRu": "Скажите, что ждёте уже 25 минут и всё это время смотрите обзоры на YouTube.",
+    "sampleAnswers": [
+      "Yeah, I've been waiting for 25 minutes and watching YouTube reviews the whole time.",
+      "Kind of — I've been waiting for 25 minutes and I've been watching reviews on YouTube."
+    ]
+  },
+  {
+    "id": "b3_ppc_19",
+    "type": "micro_dialogue",
+    "topics": ["present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "contextLabel": "Переписка с одногруппником про проект",
+    "incomingMessage": "You look dead tired on cam. What's going on?",
+    "taskHintRu": "Объясните, что вы с утра отлаживаете баг с памятью и голова уже не варит.",
+    "sampleAnswers": [
+      "I've been debugging a memory leak since this morning, and my brain is completely fried.",
+      "I've been trying to track down a memory leak all morning."
+    ]
+  },
+  {
+    "id": "b3_ppc_20",
+    "type": "micro_dialogue",
+    "topics": ["present_perfect_continuous"],
+    "level": "C1",
+    "vibe": "youtube",
+    "contextLabel": "Комментарии под стримом или чатик с другом",
+    "incomingMessage": "Wait, how is your mic quality suddenly so crisp?",
+    "taskHintRu": "Ответьте, что последние пару недель тестируете новый аудиоинтерфейс и настраиваете эквалайзер.",
+    "sampleAnswers": [
+      "I've been testing a new audio interface and tweaking the EQ for the past couple of weeks.",
+      "Thanks! I've been experimenting with a new audio interface and EQ settings lately."
+    ]
+  },
+  {
+    "id": "b3_pp_ppc_01",
+    "type": "mc",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "I ___ three videos today, and I'm finally taking a break.",
+    "options": [
+      "have edited",
+      "have been editing",
+      "am editing",
+      "edited"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Указано точное количество завершённых единиц результата («three videos») за незавершённый период («today»), поэтому нужен Present Perfect Simple: have edited.",
+    "optionExplanations": {
+      "0": "Верно: have edited фиксирует конкретный количественный результат — 3 готовых видео.",
+      "1": "Неверно: Present Perfect Continuous не используется с точным количеством завершённых объектов (three videos).",
+      "2": "Неверно: Present Continuous означает процесс прямо сейчас, а говорящий уже делает перерыв.",
+      "3": "Неверно: с незавершённым периодом «today» и итогом на момент речи нужен Present Perfect."
+    }
+  },
+  {
+    "id": "b3_pp_ppc_02",
+    "type": "mc",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "How many side quests ___ you ___ so far in this playthrough?",
+    "options": [
+      "have / completed",
+      "have / been completing",
+      "did / complete",
+      "are / completing"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Вопрос «How many» спрашивает о количестве завершённых квестов («so far»), поэтому требуется Present Perfect Simple: have ... completed.",
+    "optionExplanations": {
+      "0": "Верно: «How many» + «so far» всегда требует Present Perfect Simple.",
+      "1": "Неверно: Present Perfect Continuous отвечает на вопрос «How long?», а не «How many?».",
+      "2": "Неверно: «so far» связывает результат с настоящим моментом, поэтому Past Simple не подходит.",
+      "3": "Неверно: Present Continuous не считает завершённые квесты."
+    }
+  },
+  {
+    "id": "b3_pp_ppc_03",
+    "type": "mc",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "I ___ this mechanical keyboard for two years, and not a single switch has failed.",
+    "options": [
+      "have owned",
+      "have been owning",
+      "am owning",
+      "own"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Глагол «own» (владеть) — стативный, он не употребляется в Continuous, поэтому даже при длительности «for two years» ставится Present Perfect Simple: have owned.",
+    "optionExplanations": {
+      "0": "Верно: для стативных глаголов (own, know, have в значении «владеть») с «for/since» используется Present Perfect Simple.",
+      "1": "Неверно: глагол own не образует длительную форму Continuous.",
+      "2": "Неверно: стативный глагол не ставится в Present Continuous и не сочетается с «for two years».",
+      "3": "Неверно: Present Simple не передаёт длительность владения «for two years» до настоящего момента."
+    }
+  },
+  {
+    "id": "b3_pp_ppc_04",
+    "type": "mc",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "anime",
+    "prompt": "Look at the floor — why is there ramen broth everywhere? ___ you ___ in the dark again?",
+    "options": [
+      "Have / been eating",
+      "Have / eaten",
+      "Did / eat",
+      "Do / eat"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Акцент на самом процессе, который оставил беспорядок в комнате, передаётся через Present Perfect Continuous: Have you been eating...?",
+    "optionExplanations": {
+      "0": "Верно: Have / been eating фокусируется на процессе, объясняющем текущую картину (пролитый бульон).",
+      "1": "Неверно: Have / eaten спрашивало бы о факте «поел ли ты вообще», а не о самом процессе поедания в темноте.",
+      "2": "Неверно: при опоре на свежие следы прямо перед глазами в настоящем естественен Present Perfect Continuous.",
+      "3": "Неверно: Present Simple спрашивает о регулярной привычке, а здесь речь о конкретном беспорядке сейчас."
+    }
+  },
+  {
+    "id": "b3_pp_ppc_05",
+    "type": "mc",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "We ___ the data from 400 survey responses, so we're ready to write the conclusion.",
+    "options": [
+      "have analyzed",
+      "have been analyzing",
+      "are analyzing",
+      "analyzed"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Фраза «so we're ready to write the conclusion» показывает, что анализ полностью завершён и результат готов — это Present Perfect Simple: have analyzed.",
+    "optionExplanations": {
+      "0": "Верно: have analyzed подчёркивает завершённость задачи и готовность переходить к следующему этапу.",
+      "1": "Неверно: have been analyzing означало бы, что анализ ещё идёт или акцент на процессе, а не на полной готовности к выводам.",
+      "2": "Неверно: если анализ ещё в процессе, команда не может уже писать финальный вывод на его основе.",
+      "3": "Неверно: при прямом следствии в настоящем («so we're ready») нужен Present Perfect."
+    }
+  },
+  {
+    "id": "b3_pp_ppc_06",
+    "type": "mc",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "C1",
+    "vibe": "discord",
+    "prompt": "He ___ the same meme in general chat every ten minutes since noon — someone mute him.",
+    "options": [
+      "has been posting",
+      "has posted",
+      "posts",
+      "posted"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Повторяющееся раздражающее действие на протяжении отрезка времени вплоть до сейчас («since noon») передаётся через Present Perfect Continuous: has been posting.",
+    "optionExplanations": {
+      "0": "Верно: has been posting идеально передаёт повторяемость и раздражение от процесса с полудня до сейчас.",
+      "1": "Неверно: Present Perfect Simple здесь хуже передаёт непрерывную серию раздражающих повторов («каждые десять минут с полудня»).",
+      "2": "Неверно: Present Simple не сочетается с начальной точкой «since noon».",
+      "3": "Неверно: Past Simple отрезает ситуацию от настоящего момента, когда его ещё только просят замьютить."
+    }
+  },
+  {
+    "id": "b3_pp_ppc_07",
+    "type": "cloze",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "I ___ (know) my duo partner since we met in an Overwatch lobby in 2020.",
+    "acceptedAnswers": ["'ve known", "have known"],
+    "explanation": "Глагол «know» — стативный и не используется в Continuous, поэтому со словом «since» нужен Present Perfect Simple: have/'ve known."
+  },
+  {
+    "id": "b3_pp_ppc_08",
+    "type": "cloze",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "She ___ (watch) shorts for an hour and hasn't even started her essay.",
+    "acceptedAnswers": ["'s been watching", "has been watching"],
+    "explanation": "Указана длительность процесса («for an hour»), который всё ещё отвлекает её от дела — используем Present Perfect Continuous: has/'s been watching."
+  },
+  {
+    "id": "b3_pp_ppc_09",
+    "type": "cloze",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "We ___ (visit) six shrines today, and my step counter is at 24,000.",
+    "acceptedAnswers": ["'ve visited", "have visited"],
+    "explanation": "Есть точное количество мест («six shrines») и итог на текущий момент — выбираем Present Perfect Simple: have/'ve visited."
+  },
+  {
+    "id": "b3_pp_ppc_10",
+    "type": "cloze",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "How many times ___ (you / restart) the router this evening?",
+    "acceptedAnswers": ["have you restarted"],
+    "explanation": "Вопрос «How many times» спрашивает о количестве завершённых попыток, поэтому нужен Present Perfect Simple: have you restarted."
+  },
+  {
+    "id": "b3_pp_ppc_11",
+    "type": "cloze",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "He ___ (read) that dense philosophy paper for two hours and has only finished three pages.",
+    "acceptedAnswers": ["'s been reading", "has been reading"],
+    "explanation": "Первая часть акцентирует длительность незавершённого процесса («for two hours») — Present Perfect Continuous, в отличие от «has only finished three pages» (количество)."
+  },
+  {
+    "id": "b3_pp_ppc_12",
+    "type": "translation",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "anime",
+    "ru": "Я смотрю это аниме уже три часа и уже досмотрел половину сезона.",
+    "referenceAnswers": [
+      "I've been watching this anime for three hours and I've already finished half the season.",
+      "I have been watching this anime for three hours and have already finished half the season."
+    ],
+    "tenseLogicHint": "Длительность процесса («уже три часа») — Present Perfect Continuous; конкретный завершённый объём («половину сезона») — Present Perfect Simple."
+  },
+  {
+    "id": "b3_pp_ppc_13",
+    "type": "translation",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "ru": "Сколько багов вы уже исправили с начала спринта?",
+    "referenceAnswers": [
+      "How many bugs have you fixed since the start of the sprint?",
+      "How many bugs have you fixed so far this sprint?"
+    ],
+    "tenseLogicHint": "«Сколько» (How many) относится к конкретному количеству результатов — используйте Present Perfect Simple, а не Continuous."
+  },
+  {
+    "id": "b3_pp_ppc_14",
+    "type": "translation",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "ru": "У меня эта кофейная кружка уже пять лет.",
+    "referenceAnswers": [
+      "I've had this coffee mug for five years.",
+      "I have had this coffee mug for five years."
+    ],
+    "tenseLogicHint": "Глагол «have» в значении обладания — стативный, поэтому при «уже пять лет» ставится Present Perfect Simple (have had)."
+  },
+  {
+    "id": "b3_pp_ppc_15",
+    "type": "translation",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "C1",
+    "vibe": "youtube",
+    "ru": "Он весь день монтирует ролик, но так и не выбрал превью.",
+    "referenceAnswers": [
+      "He's been editing the video all day, but he still hasn't picked a thumbnail.",
+      "He has been editing the clip all day, yet he still hasn't chosen a thumbnail."
+    ],
+    "tenseLogicHint": "Длительный процесс («весь день монтирует») — Present Perfect Continuous; отсутствие конкретного результата («так и не выбрал») — Present Perfect Simple."
+  },
+  {
+    "id": "b3_pp_ppc_16",
+    "type": "rewriting",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "sourceSentence": "I've been farming materials in this dungeon for an hour, and now I have 50 crystals.",
+    "instruction": "Перепишите вторую часть предложения с глаголом «collect» в Present Perfect Simple, чтобы подчеркнуть количество результата, сохранив первую часть в Present Perfect Continuous.",
+    "referenceAnswers": [
+      "I've been farming materials in this dungeon for an hour, and I've collected 50 crystals.",
+      "I have been farming materials in this dungeon for an hour, and I have collected 50 crystals."
+    ],
+    "explanation": "Процесс фарма («for an hour») остаётся в Present Perfect Continuous, а точный результат («50 crystals») выражается через Present Perfect Simple."
+  },
+  {
+    "id": "b3_pp_ppc_17",
+    "type": "rewriting",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "sourceSentence": "We've been knowing each other since freshman year.",
+    "instruction": "Исправьте грамматическую ошибку, выбрав правильную форму из пары Present Perfect / Present Perfect Continuous.",
+    "referenceAnswers": [
+      "We've known each other since freshman year.",
+      "We have known each other since freshman year."
+    ],
+    "explanation": "Глагол «know» — стативный и не употребляется в Continuous, поэтому вместо «have been knowing» нужен Present Perfect Simple: have known."
+  },
+  {
+    "id": "b3_pp_ppc_18",
+    "type": "micro_dialogue",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B1",
+    "vibe": "university",
+    "contextLabel": "Встреча с другом в кампусе возле кофейни",
+    "incomingMessage": "Hey! How's the presentation going? Have you finished the slides?",
+    "taskHintRu": "Ответьте, что работаете над ней с обеда (длительность) и пока сделали только половину (результат).",
+    "sampleAnswers": [
+      "Not yet — I've been working on it since lunch, and I've only made half the slides so far.",
+      "Almost! I've been working on it since lunchtime, and I've finished half of them."
+    ]
+  },
+  {
+    "id": "b3_pp_ppc_19",
+    "type": "micro_dialogue",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "contextLabel": "Чат гильдии после долгого вечера в игре",
+    "incomingMessage": "Are you still trying to unlock that achievement?",
+    "taskHintRu": "Напишите, сколько времени вы уже пытаетесь его выбить и сколько раз пробовали (или сколько осталось).",
+    "sampleAnswers": [
+      "Yeah, I've been grinding for it for two hours and I've failed at the final phase four times.",
+      "Sadly yes — I've been trying since 8 p.m. and I've already restarted the run ten times."
+    ]
+  },
+  {
+    "id": "b3_pp_ppc_20",
+    "type": "micro_dialogue",
+    "topics": ["present_perfect", "present_perfect_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "contextLabel": "Обсуждение в Slack/Discord о миграции проекта",
+    "incomingMessage": "How's the database migration looking? Any progress?",
+    "taskHintRu": "Скажите, что скрипт работает уже 40 минут и уже перенёс 80% таблиц.",
+    "sampleAnswers": [
+      "The script has been running for 40 minutes, and it's already migrated 80% of the tables.",
+      "Pretty solid — it's been running for 40 minutes and has transferred 80% of the tables so far."
+    ]
+  },
+  {
+    "id": "b3_ps_pp_01",
+    "type": "mc",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "I ___ that documentary on YouTube last night, and the editing was insane.",
+    "options": [
+      "watched",
+      "have watched",
+      "was watching",
+      "have been watching"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Маркер «last night» обозначает полностью завершённое время в прошлом, поэтому требуется Past Simple: watched.",
+    "optionExplanations": {
+      "0": "Верно: с «last night» всегда используется Past Simple.",
+      "1": "Неверно: Present Perfect не сочетается с закрытыми указателями прошлого времени вроде last night или yesterday.",
+      "2": "Неверно: здесь речь о завершённом факте просмотра целиком, а не о процессе в какой-то момент ночи.",
+      "3": "Неверно: Present Perfect Continuous не употребляется с закрытым временем в прошлом «last night»."
+    }
+  },
+  {
+    "id": "b3_ps_pp_02",
+    "type": "mc",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "My brother ___ his PS5 in 2022 and still plays it every evening.",
+    "options": [
+      "bought",
+      "has bought",
+      "buys",
+      "had bought"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Точный год в прошлом («in 2022») — закрытый период, поэтому действие покупки ставится в Past Simple: bought.",
+    "optionExplanations": {
+      "0": "Верно: с точным годом в прошлом («in 2022») используется только Past Simple.",
+      "1": "Неверно: Present Perfect не используется при указании конкретного года в прошлом.",
+      "2": "Неверно: Present Simple не описывает разовую покупку в 2022 году.",
+      "3": "Неверно: Past Perfect не нужен, так как нет предшествования другому событию в прошлом."
+    }
+  },
+  {
+    "id": "b3_ps_pp_03",
+    "type": "mc",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "Oh no, I ___ my campus ID card! Can you let me into the building?",
+    "options": [
+      "have lost",
+      "lost",
+      "lose",
+      "was losing"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Время потери не указано, а фокус полностью на текущем результате («Can you let me into the building?»), поэтому нужен Present Perfect: have lost.",
+    "optionExplanations": {
+      "0": "Верно: have lost подчёркивает актуальный результат прямо сейчас — карты нет при себе.",
+      "1": "Неверно: без указания прошлого времени (например, yesterday) в британском и стандартном учебном английском для «новость + следствие сейчас» выбирают Present Perfect.",
+      "2": "Неверно: Present Simple обозначает регулярную привычку.",
+      "3": "Неверно: Past Continuous не передаёт факт потери с результатом в настоящем."
+    }
+  },
+  {
+    "id": "b3_ps_pp_04",
+    "type": "mc",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "Where's Alex? He ___ to grab lunch two hours ago and isn't back yet.",
+    "options": [
+      "went",
+      "has gone",
+      "has been",
+      "goes"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Указано точное время в прошлом («two hours ago»), что автоматически требует Past Simple: went.",
+    "optionExplanations": {
+      "0": "Верно: маркер «... ago» всегда требует Past Simple.",
+      "1": "Неверно: «has gone» нельзя сочетать с конкретным временем «two hours ago».",
+      "2": "Неверно: помимо несовместимости с «ago», «has been» означало бы, что он уже сходил и вернулся.",
+      "3": "Неверно: Present Simple не описывает конкретный уход два часа назад."
+    }
+  },
+  {
+    "id": "b3_ps_pp_05",
+    "type": "mc",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "___ you ___ to Kyoto yet, or is this your first trip to Japan?",
+    "options": [
+      "Have / been",
+      "Did / go",
+      "Were / going",
+      "Have / gone"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Вопрос о жизненном опыте с «yet» («вы уже бывали...?») требует Present Perfect: Have you been to Kyoto yet?",
+    "optionExplanations": {
+      "0": "Верно: Have / been — стандартная форма вопроса о посещённых местах к настоящему моменту.",
+      "1": "Неверно: Past Simple с «yet» не используется в стандартном вопросе о жизненном опыте.",
+      "2": "Неверно: Past Continuous не сочетается с «yet» и вопросом об опыте.",
+      "3": "Неверно: «Have you gone to...» означает, что человек сейчас уехал туда и не вернулся, а не спрашивает о его прошлом опыте."
+    }
+  },
+  {
+    "id": "b3_ps_pp_06",
+    "type": "mc",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B2",
+    "vibe": "discord",
+    "prompt": "Our Discord server ___ over 500 members since we launched the modding guide.",
+    "options": [
+      "has gained",
+      "gained",
+      "gains",
+      "was gaining"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Предлог «since» задаёт отрезок от момента запуска в прошлом до настоящего момента, поэтому главное предложение стоит в Present Perfect: has gained.",
+    "optionExplanations": {
+      "0": "Верно: после «since + Past Simple» главное предложение о результате до сегодняшнего дня ставится в Present Perfect.",
+      "1": "Неверно: Past Simple в главной части не отражает рост, который продолжается вплоть до настоящего момента со словом since.",
+      "2": "Неверно: Present Simple не используется с конструкцией «since + событие в прошлом».",
+      "3": "Неверно: Past Continuous не сочетается с точным итогом «over 500 members» и «since»."
+    }
+  },
+  {
+    "id": "b3_ps_pp_07",
+    "type": "mc",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "This morning I ___ three emails to the dean, and it's only 10 a.m.!",
+    "options": [
+      "have sent",
+      "sent",
+      "was sending",
+      "had sent"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Фраза «and it's only 10 a.m.!» показывает, что период «this morning» ещё не закончился, поэтому используется Present Perfect: have sent.",
+    "optionExplanations": {
+      "0": "Верно: так как утро ещё продолжается (10 a.m.), «this morning» — незавершённый период, требующий Present Perfect.",
+      "1": "Неверно: Past Simple с «this morning» употребляется, когда утро уже закончилось (например, днём или вечером).",
+      "2": "Неверно: Past Continuous не подходит к подсчёту отправленных писем («three emails»).",
+      "3": "Неверно: Past Perfect не нужен, так как речь идёт о настоящем моменте (10 a.m.)."
+    }
+  },
+  {
+    "id": "b3_ps_pp_08",
+    "type": "cloze",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B1",
+    "vibe": "anime",
+    "prompt": "I ___ (watch) the season finale yesterday, and that plot twist broke me.",
+    "acceptedAnswers": ["watched"],
+    "explanation": "Наличие маркера завершённого прошлого «yesterday» требует Past Simple: watched."
+  },
+  {
+    "id": "b3_ps_pp_09",
+    "type": "cloze",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "The developers ___ (release) three patches since the game launched.",
+    "acceptedAnswers": ["have released", "'ve released"],
+    "explanation": "Сочетание «since + Past Simple» указывает на период вплоть до настоящего времени, поэтому используется Present Perfect: have/'ve released."
+  },
+  {
+    "id": "b3_ps_pp_10",
+    "type": "cloze",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "When ___ (you / build) your first custom PC?",
+    "acceptedAnswers": ["did you build"],
+    "explanation": "Вопрос с «When» о конкретном моменте в прошлом («когда именно?») всегда строится в Past Simple: did you build."
+  },
+  {
+    "id": "b3_ps_pp_11",
+    "type": "cloze",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "I ___ (not / drink) any energy drinks this week — trying to fix my sleep schedule.",
+    "acceptedAnswers": ["haven't drunk", "have not drunk"],
+    "explanation": "Незавершённый период «this week» с текущим результатом требует Present Perfect: haven't drunk / have not drunk."
+  },
+  {
+    "id": "b3_ps_pp_12",
+    "type": "cloze",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "We ___ (miss) the last train an hour ago, so we took a night bus.",
+    "acceptedAnswers": ["missed"],
+    "explanation": "Маркер «an hour ago» обозначает конкретный момент в прошлом, поэтому нужен Past Simple: missed."
+  },
+  {
+    "id": "b3_ps_pp_13",
+    "type": "cloze",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "C1",
+    "vibe": "youtube",
+    "prompt": "Her channel ___ (grow) massively since she switched to short-form explainers.",
+    "acceptedAnswers": ["has grown", "'s grown"],
+    "explanation": "Рост начался с момента смены формата в прошлом («since she switched») и привёл к нынешнему результату — Present Perfect: has/'s grown."
+  },
+  {
+    "id": "b3_ps_pp_14",
+    "type": "translation",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B1",
+    "vibe": "gaming",
+    "ru": "Я уже купил эту игру, но ещё не запускал её. Я взял её вчера на распродаже.",
+    "referenceAnswers": [
+      "I've already bought this game, but I haven't launched it yet. I got it on sale yesterday.",
+      "I have already bought this game, but I haven't started it yet. I bought it on sale yesterday."
+    ],
+    "tenseLogicHint": "Первое предложение описывает текущий статус без точного времени (already / yet -> Present Perfect), а второе уточняет «вчера» (yesterday -> Past Simple)."
+  },
+  {
+    "id": "b3_ps_pp_15",
+    "type": "translation",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B1",
+    "vibe": "university",
+    "ru": "Когда ты сдал курсовую? — Я отправил её десять минут назад.",
+    "referenceAnswers": [
+      "When did you submit your term paper? — I sent it ten minutes ago.",
+      "When did you hand in your coursework? — I submitted it ten minutes ago."
+    ],
+    "tenseLogicHint": "Оба предложения относятся к конкретному времени в прошлом («Когда?» и «десять минут назад»), поэтому в обоих нужен Past Simple."
+  },
+  {
+    "id": "b3_ps_pp_16",
+    "type": "translation",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B2",
+    "vibe": "tech",
+    "ru": "С тех пор как мы переехали на новый сервер, сайт ни разу не упал.",
+    "referenceAnswers": [
+      "Since we moved to the new server, the site hasn't crashed once.",
+      "The website hasn't gone down once since we migrated to the new server."
+    ],
+    "tenseLogicHint": "Точка отсчёта в прошлом после «since» (переехали) — Past Simple; результат до сегодняшнего дня (ни разу не упал) — Present Perfect."
+  },
+  {
+    "id": "b3_ps_pp_17",
+    "type": "translation",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B2",
+    "vibe": "travel",
+    "ru": "Ты когда-нибудь был в Токио? — Да, я ездил туда летом 2023 года.",
+    "referenceAnswers": [
+      "Have you ever been to Tokyo? — Yes, I went there in the summer of 2023.",
+      "Have you ever been to Tokyo? — Yes, I visited Tokyo in the summer of 2023."
+    ],
+    "tenseLogicHint": "Вопрос об опыте («когда-нибудь») — Present Perfect; уточнение конкретного года («в 2023 году») — Past Simple."
+  },
+  {
+    "id": "b3_ps_pp_18",
+    "type": "translation",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "C1",
+    "vibe": "daily_life",
+    "ru": "Сегодня утром я выпил три эспрессо, и вот сейчас уже вечер, а я всё ещё не сплю.",
+    "referenceAnswers": [
+      "I drank three espressos this morning, and now it's evening and I'm still wide awake.",
+      "I had three espressos this morning, and now it's evening and I still can't sleep."
+    ],
+    "tenseLogicHint": "Так как сейчас уже вечер, «сегодня утром» (this morning) стало завершённым прошлым периодом — используйте Past Simple."
+  },
+  {
+    "id": "b3_ps_pp_19",
+    "type": "rewriting",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B1",
+    "vibe": "youtube",
+    "sourceSentence": "I've seen that streamer's charity broadcast yesterday.",
+    "instruction": "Исправьте ошибку с временем глагола, учитывая маркер «yesterday».",
+    "referenceAnswers": [
+      "I saw that streamer's charity broadcast yesterday.",
+      "I watched that streamer's charity broadcast yesterday."
+    ],
+    "explanation": "Present Perfect несовместим с закрытым временем в прошлом «yesterday», поэтому нужен Past Simple."
+  },
+  {
+    "id": "b3_ps_pp_20",
+    "type": "rewriting",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B2",
+    "vibe": "tech",
+    "sourceSentence": "He joined our Discord community in January, and he is still active.",
+    "instruction": "Перепишите предложение в Present Perfect, используя «since January» и глагол «be» (например, «be a member» или «be active»).",
+    "referenceAnswers": [
+      "He's been active in our Discord community since January.",
+      "He has been a member of our Discord community since January."
+    ],
+    "explanation": "Событие вступления произошло в прошлом (in January -> Past Simple), а состояние присутствия в сообществе с января по сей день выражается через Present Perfect."
+  },
+  {
+    "id": "b3_ps_pp_21",
+    "type": "rewriting",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "C1",
+    "vibe": "university",
+    "sourceSentence": "The last time we updated the lab wiki was six months ago.",
+    "instruction": "Перепишите предложение в отрицательной форме в Present Perfect с «for six months».",
+    "referenceAnswers": [
+      "We haven't updated the lab wiki for six months.",
+      "We have not updated the lab wiki for six months."
+    ],
+    "explanation": "«Последний раз 6 месяцев назад» (Past Simple) эквивалентно «не обновляли в течение 6 месяцев до сих пор» (Present Perfect)."
+  },
+  {
+    "id": "b3_ps_pp_22",
+    "type": "micro_dialogue",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B1",
+    "vibe": "anime",
+    "contextLabel": "Обсуждение новинок в чате с другом",
+    "incomingMessage": "Have you checked out the new Studio Trigger movie yet?",
+    "taskHintRu": "Ответьте, что да, вы посмотрели его на прошлых выходных, и назовите одно впечатление в Past Simple.",
+    "sampleAnswers": [
+      "Yeah, I watched it last weekend! The animation was unreal.",
+      "Yes, I saw it last weekend — the soundtrack blew me away."
+    ]
+  },
+  {
+    "id": "b3_ps_pp_23",
+    "type": "micro_dialogue",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "B2",
+    "vibe": "tech",
+    "contextLabel": "Утренний созвон с коллегой",
+    "incomingMessage": "Did you get a chance to test the new API endpoint yesterday?",
+    "taskHintRu": "Скажите, что вчера вы не успели (Past Simple), но только что протестировали его сегодня утром (Present Perfect).",
+    "sampleAnswers": [
+      "I didn't have time yesterday, but I've just tested it this morning and it works great.",
+      "Actually, I didn't get to it yesterday, but I've just run the tests and everything passed."
+    ]
+  },
+  {
+    "id": "b3_ps_pp_24",
+    "type": "micro_dialogue",
+    "topics": ["past_simple", "present_perfect"],
+    "level": "C1",
+    "vibe": "travel",
+    "contextLabel": "Переписка с другом, который планирует поездку",
+    "incomingMessage": "You've been to Lisbon, right? What's the best time to go?",
+    "taskHintRu": "Подтвердите опыт и уточните, когда именно вы там были (например, осенью два года назад) и какая была погода.",
+    "sampleAnswers": [
+      "Yeah, I have! I went there two years ago in October, and the weather was still super warm.",
+      "Yes, I've been there once — I visited in autumn 2022 and it was sunny the whole week."
+    ]
+  }
+]

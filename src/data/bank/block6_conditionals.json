@@ -1,0 +1,1486 @@
+[
+  {
+    "id": "b6_c01_01",
+    "type": "mc",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "If your ping spikes above 200 ms, the game ___ you from ranked matches automatically.",
+    "options": ["kicks", "will kick", "kicked", "would kick"],
+    "correctIndex": 0,
+    "correctExplanation": "Zero Conditional: речь о постоянном правиле работы сервера — при высоком пинге игра всегда автоматически выкидывает игрока (Present Simple + Present Simple).",
+    "optionExplanations": {
+      "0": "Верно: Present Simple описывает автоматическое правило системы (Zero Conditional).",
+      "1": "will kick (First Conditional) используется для разовой ситуации в будущем, а здесь описано общее правило со словом automatically.",
+      "2": "kicked — Past Simple, не подходит для описания постоянного правила в настоящем.",
+      "3": "would kick — Second Conditional для нереальных ситуаций, а не для реального поведения сервера."
+    }
+  },
+  {
+    "id": "b6_c01_02",
+    "type": "mc",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "If she ___ this video tonight, I'll watch it right after my lecture.",
+    "options": ["uploads", "will upload", "uploaded", "is upload"],
+    "correctIndex": 0,
+    "correctExplanation": "First Conditional: в придаточном условии после if для будущего времени используется Present Simple (uploads), а не will.",
+    "optionExplanations": {
+      "0": "Верно: в if-clause первого типа ставится Present Simple (uploads) даже при значении будущего времени.",
+      "1": "Ошибка: после if в First Conditional обычно не ставят will.",
+      "2": "uploaded — Past Simple (Second Conditional), но главная часть I'll watch указывает на реальный план в будущем.",
+      "3": "is upload — грамматически неверная форма глагола."
+    }
+  },
+  {
+    "id": "b6_c01_03",
+    "type": "mc",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B1",
+    "vibe": "tech",
+    "prompt": "When you ___ Ctrl+Shift+T in Chrome, it reopens the last closed tab.",
+    "options": ["press", "will press", "pressed", "would press"],
+    "correctIndex": 0,
+    "correctExplanation": "Zero Conditional: сочетание клавиш всегда даёт один и тот же результат, поэтому в обеих частях используется Present Simple.",
+    "optionExplanations": {
+      "0": "Верно: Present Simple (press) описывает постоянное правило работы браузера.",
+      "1": "После when в общем правиле (Zero Conditional) will не используется.",
+      "2": "pressed — прошедшее время, не сочетается с reopens.",
+      "3": "would press не подходит для реального факта о горячих клавишах."
+    }
+  },
+  {
+    "id": "b6_c01_04",
+    "type": "mc",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "Unless you ___ the PDF before midnight, the portal won't accept your lab report.",
+    "options": ["submit", "don't submit", "will submit", "submitted"],
+    "correctIndex": 0,
+    "correctExplanation": "First Conditional с unless (= if not): после unless глагол стоит в утвердительной форме Present Simple, потому что отрицание уже заложено в самом союзе.",
+    "optionExplanations": {
+      "0": "Верно: unless + утвердительный Present Simple (submit) = 'если не сдашь'.",
+      "1": "Двойное отрицание: unless уже означает 'если не', поэтому don't лишнее.",
+      "2": "После unless в First Conditional не ставится will.",
+      "3": "submitted — Past Simple, не согласуется с won't accept."
+    }
+  },
+  {
+    "id": "b6_c01_05",
+    "type": "mc",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B2",
+    "vibe": "discord",
+    "prompt": "If the bot ___ responding again, ping a moderator in #support.",
+    "options": ["stops", "will stop", "stopped", "would stop"],
+    "correctIndex": 0,
+    "correctExplanation": "First Conditional с повелительным наклонением в главной части: if + Present Simple, а в результате — императив (ping).",
+    "optionExplanations": {
+      "0": "Верно: Present Simple (stops) + повелительное наклонение (ping) — стандартная инструкция для реальной ситуации.",
+      "1": "В придаточном с if не используется will.",
+      "2": "stopped (Past Simple) не сочетается с реальной инструкцией в настоящем/будущем.",
+      "3": "would stop — неверная форма для if-clause в данном контексте."
+    }
+  },
+  {
+    "id": "b6_c01_06",
+    "type": "mc",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "We ___ the early train if we don't leave the hostel in ten minutes.",
+    "options": ["might miss", "missed", "miss", "would have missed"],
+    "correctIndex": 0,
+    "correctExplanation": "First Conditional: в главной части вместо will можно использовать модальный глагол (might miss), чтобы показать вероятность в реальном будущем.",
+    "optionExplanations": {
+      "0": "Верно: might miss отлично передаёт реальный риск в будущем (First Conditional).",
+      "1": "missed — прошедшее время, не подходит к реальной ситуации сейчас.",
+      "2": "miss в Present Simple звучит как регулярная привычка, а не конкретный поезд через 10 минут.",
+      "3": "would have missed — Third Conditional (сожаление о прошлом), а здесь ситуация в настоящем/будущем."
+    }
+  },
+  {
+    "id": "b6_c01_07",
+    "type": "cloze",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "If I drink coffee after 6 p.m., I ___ (not / sleep) well at night.",
+    "acceptedAnswers": ["don't sleep", "do not sleep"],
+    "explanation": "Zero Conditional: регулярная закономерность (если пью кофе вечером, то плохо сплю), поэтому в обеих частях Present Simple."
+  },
+  {
+    "id": "b6_c01_08",
+    "type": "cloze",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "If we win this map, we ___ (qualify) for the weekend tournament.",
+    "acceptedAnswers": ["'ll qualify", "will qualify"],
+    "explanation": "First Conditional: реальный результат в будущем после условия win (Present Simple) — используем will qualify."
+  },
+  {
+    "id": "b6_c01_09",
+    "type": "cloze",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B1",
+    "vibe": "tech",
+    "prompt": "Your phone battery degrades faster if you always ___ (charge) it to 100% overnight.",
+    "acceptedAnswers": ["charge"],
+    "explanation": "Zero Conditional: общий технический факт и регулярное действие (маркер always) — Present Simple (charge)."
+  },
+  {
+    "id": "b6_c01_10",
+    "type": "cloze",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B2",
+    "vibe": "anime",
+    "prompt": "If the new season ___ (drop) on Friday, I'm going to binge it all weekend.",
+    "acceptedAnswers": ["drops"],
+    "explanation": "First Conditional: в условии после if для будущего события (выхода сезона в пятницу) ставим Present Simple — drops."
+  },
+  {
+    "id": "b6_c01_11",
+    "type": "cloze",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "If the professor doesn't reply by 5 p.m., I ___ (send) a polite follow-up email.",
+    "acceptedAnswers": ["'ll send", "will send"],
+    "explanation": "First Conditional: конкретный план на будущее при реальном условии (doesn't reply) — will send."
+  },
+  {
+    "id": "b6_c01_12",
+    "type": "translation",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B1",
+    "vibe": "tech",
+    "ru": "Если ты включишь тёмную тему, глаза будут уставать меньше.",
+    "referenceAnswers": [
+      "If you turn on dark mode, your eyes will get less tired.",
+      "If you enable dark mode, your eyes get less tired.",
+      "If you switch on dark mode, your eyes will get less tired."
+    ],
+    "tenseLogicHint": "В части с if нужен Present Simple (turn on / enable). В главной части допустим как will (First Conditional для конкретного случая), так и Present Simple (Zero Conditional как общий факт)."
+  },
+  {
+    "id": "b6_c01_13",
+    "type": "translation",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B2",
+    "vibe": "discord",
+    "ru": "Если он не починит микрофон до стрима, зрители его не услышат.",
+    "referenceAnswers": [
+      "If he doesn't fix his mic before the stream, viewers won't hear him.",
+      "Unless he fixes his mic before the stream, the viewers will not hear him.",
+      "If he does not fix his microphone before the stream, viewers won't hear him."
+    ],
+    "tenseLogicHint": "First Conditional: реальная ситуация в будущем. В условии ставим Present Simple (doesn't fix или unless he fixes), в результате — will/won't + глагол."
+  },
+  {
+    "id": "b6_c01_14",
+    "type": "translation",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "ru": "Когда идёт дождь, я обычно заказываю еду вместо того, чтобы идти в магазин.",
+    "referenceAnswers": [
+      "When it rains, I usually order food instead of going to the store.",
+      "If it rains, I usually order food instead of going to the shop."
+    ],
+    "tenseLogicHint": "Zero Conditional: регулярная привычка (маркер usually), поэтому в обеих частях используется Present Simple."
+  },
+  {
+    "id": "b6_c01_15",
+    "type": "rewriting",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B2",
+    "vibe": "university",
+    "sourceSentence": "If you don't back up your slides, you might lose everything before the presentation.",
+    "instruction": "Перепишите предложение как First Conditional с союзом unless, сохранив смысл.",
+    "referenceAnswers": [
+      "Unless you back up your slides, you might lose everything before the presentation."
+    ],
+    "explanation": "Unless означает 'if ... not', поэтому убираем don't и оставляем глагол в утвердительной форме Present Simple: Unless you back up..."
+  },
+  {
+    "id": "b6_c01_16",
+    "type": "rewriting",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B1",
+    "vibe": "gaming",
+    "sourceSentence": "Pressing F5 refreshes the page immediately.",
+    "instruction": "Перепишите как Zero Conditional с союзом if и подлежащим you.",
+    "referenceAnswers": [
+      "If you press F5, it refreshes the page immediately.",
+      "If you press F5, the page refreshes immediately."
+    ],
+    "explanation": "Для общего правила работы программы используем Zero Conditional: If you press F5 (Present Simple), the page refreshes (Present Simple)."
+  },
+  {
+    "id": "b6_c01_17",
+    "type": "micro_dialogue",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B1",
+    "vibe": "gaming",
+    "contextLabel": "Чат в Discord перед вечерней каткой",
+    "incomingMessage": "Yo, are we playing Valorant tonight or is everyone busy?",
+    "taskHintRu": "Ответьте в First Conditional: скажите, что зайдёте в игру, если закончите домашку/дела до 9.",
+    "sampleAnswers": [
+      "If I finish my assignment before 9, I'll hop on!",
+      "I'll join the voice channel if I wrap up my work by 9."
+    ]
+  },
+  {
+    "id": "b6_c01_18",
+    "type": "micro_dialogue",
+    "topics": ["cond_zero", "cond_first"],
+    "level": "B2",
+    "vibe": "tech",
+    "contextLabel": "Переписка с другом о новом ноутбуке",
+    "incomingMessage": "My laptop keeps freezing whenever I open Figma and 20 Chrome tabs.",
+    "taskHintRu": "Дайте совет или объясните закономерность через Zero/First Conditional (например, что происходит при нехватке RAM).",
+    "sampleAnswers": [
+      "If you run out of RAM, Chrome starts lagging like crazy. Try closing a few tabs.",
+      "If you upgrade to 16 GB of RAM, it'll handle both apps easily."
+    ]
+  },
+  {
+    "id": "b6_c2_01",
+    "type": "mc",
+    "topics": ["cond_second"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "If I ___ a better GPU, I would stream Elden Ring at 60 fps.",
+    "options": ["had", "have", "would have", "will have"],
+    "correctIndex": 0,
+    "correctExplanation": "Second Conditional: воображаемая ситуация в настоящем (сейчас хорошей видеокарты нет), поэтому после if нужен Past Simple (had), а в результате — would stream.",
+    "optionExplanations": {
+      "0": "Верно: Past Simple (had) в условии + would + V1 в результате (Second Conditional).",
+      "1": "have (Present Simple) не сочетается с нереальным результатом would stream.",
+      "2": "would не ставится в самой части с if в стандартном Second Conditional.",
+      "3": "will have не используется после if и не подходит к нереальному условию."
+    }
+  },
+  {
+    "id": "b6_c2_02",
+    "type": "mc",
+    "topics": ["cond_second"],
+    "level": "B1",
+    "vibe": "travel",
+    "prompt": "If I ___ you, I wouldn't book a flight with a 40-minute layover.",
+    "options": ["were", "am", "would be", "have been"],
+    "correctIndex": 0,
+    "correctExplanation": "Устойчивая конструкция совета If I were you ('На твоём месте') в Second Conditional: используется were (формально точнее, чем was).",
+    "optionExplanations": {
+      "0": "Верно: классический совет в Second Conditional — If I were you.",
+      "1": "am — настоящее время, не подходит для гипотетической ситуации 'на твоём месте'.",
+      "2": "would be не ставится в if-clause.",
+      "3": "have been — Present Perfect, не используется в Second Conditional."
+    }
+  },
+  {
+    "id": "b6_c2_03",
+    "type": "mc",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "What ___ if your YouTube channel suddenly hit a million subscribers overnight?",
+    "options": ["would you do", "will you do", "did you do", "do you do"],
+    "correctIndex": 0,
+    "correctExplanation": "Second Conditional: маловероятный, воображаемый сценарий (hit здесь в Past Simple), поэтому вопрос в главной части строится с would you do.",
+    "optionExplanations": {
+      "0": "Верно: would + подлежащее + V1 — вопрос в Second Conditional.",
+      "1": "will you do — для реального будущего (First Conditional), но здесь условие маловероятно и глагол hit стоит в прошедшей форме.",
+      "2": "did you do спрашивает о реальном прошлом, а не о гипотетической ситуации.",
+      "3": "do you do спрашивает о регулярной привычке."
+    }
+  },
+  {
+    "id": "b6_c2_04",
+    "type": "mc",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "She ___ so stressed about finals if she didn't have three part-time shifts this week.",
+    "options": ["wouldn't feel", "won't feel", "didn't feel", "doesn't feel"],
+    "correctIndex": 0,
+    "correctExplanation": "Second Conditional: условие в настоящем нереально (didn't have — на самом деле смены у неё есть), поэтому в результате ставим wouldn't feel.",
+    "optionExplanations": {
+      "0": "Верно: wouldn't feel описывает гипотетический результат в настоящем.",
+      "1": "won't feel относится к First Conditional и не согласуется с didn't have.",
+      "2": "didn't feel в главной части не передаёт гипотетический результат 'не чувствовала бы'.",
+      "3": "doesn't feel не согласуется с Past Simple в условии."
+    }
+  },
+  {
+    "id": "b6_c2_05",
+    "type": "mc",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "anime",
+    "prompt": "If anime studios ___ animators better salaries, maybe fewer projects would get delayed.",
+    "options": ["paid", "pay", "would pay", "had paid"],
+    "correctIndex": 0,
+    "correctExplanation": "Second Conditional: гипотетическое изменение текущей ситуации (в условии Past Simple — paid, в результате — would get delayed).",
+    "optionExplanations": {
+      "0": "Верно: Past Simple (paid) в if-clause соответствует Second Conditional.",
+      "1": "pay (Present Simple) не согласуется с would get delayed.",
+      "2": "would pay нельзя ставить в часть с if.",
+      "3": "had paid (Past Perfect) относится к Third Conditional (события в прошлом), а здесь рассуждение о ситуации в целом."
+    }
+  },
+  {
+    "id": "b6_c2_06",
+    "type": "mc",
+    "topics": ["cond_second"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "If the app ___ offline mode, travelers could use it on flights without Wi-Fi.",
+    "options": ["supported", "supports", "would support", "had supported"],
+    "correctIndex": 0,
+    "correctExplanation": "Second Conditional с модальным глаголом could в главной части: в условии используется Past Simple (supported), так как сейчас офлайн-режима нет.",
+    "optionExplanations": {
+      "0": "Верно: Past Simple (supported) + could use (Second Conditional).",
+      "1": "supports (Present Simple) не согласуется с гипотетическим could use.",
+      "2": "would support не ставится в придаточном с if.",
+      "3": "had supported (Third Conditional) требует would/could have used в главной части."
+    }
+  },
+  {
+    "id": "b6_c2_07",
+    "type": "cloze",
+    "topics": ["cond_second"],
+    "level": "B1",
+    "vibe": "tech",
+    "prompt": "If I had an extra monitor, I ___ (keep) Discord open on the second screen.",
+    "acceptedAnswers": ["'d keep", "would keep"],
+    "explanation": "Second Conditional: гипотетическая ситуация в настоящем — в главной части используем would keep (или сокращённо 'd keep)."
+  },
+  {
+    "id": "b6_c2_08",
+    "type": "cloze",
+    "topics": ["cond_second"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "If I ___ (be) in your shoes, I'd ask for a refund right away.",
+    "acceptedAnswers": ["were", "was"],
+    "explanation": "Second Conditional: для глагола be в нереальном условии стандартно используется were (If I were in your shoes), а в разговорной речи также допустимо was."
+  },
+  {
+    "id": "b6_c2_09",
+    "type": "cloze",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "More people would play this indie game if the devs ___ (not / lock) cosmetics behind a paywall.",
+    "acceptedAnswers": ["didn't lock", "did not lock"],
+    "explanation": "Second Conditional: в условии после if ставим отрицание в Past Simple — didn't lock / did not lock."
+  },
+  {
+    "id": "b6_c2_10",
+    "type": "cloze",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "If we lived closer to the mountains, we ___ (go) snowboarding every weekend.",
+    "acceptedAnswers": ["'d go", "would go"],
+    "explanation": "Second Conditional: воображаемая ситуация в настоящем (lived — Past Simple), поэтому в результате ставим would go / 'd go."
+  },
+  {
+    "id": "b6_c2_11",
+    "type": "cloze",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "He wouldn't pull so many all-nighters if he ___ (manage) his deadlines better.",
+    "acceptedAnswers": ["managed"],
+    "explanation": "Second Conditional: в условии после if используется Past Simple (managed), так как речь о воображаемом изменении привычки в настоящем."
+  },
+  {
+    "id": "b6_c2_12",
+    "type": "translation",
+    "topics": ["cond_second"],
+    "level": "B1",
+    "vibe": "travel",
+    "ru": "Если бы у меня сейчас был отпуск, я бы полетел в Токио.",
+    "referenceAnswers": [
+      "If I had a vacation right now, I would fly to Tokyo.",
+      "If I were on vacation right now, I'd fly to Tokyo.",
+      "If I had time off right now, I would fly to Tokyo."
+    ],
+    "tenseLogicHint": "Нереальная ситуация в настоящем (сейчас отпуска нет) — Second Conditional: If + Past Simple, would + V1."
+  },
+  {
+    "id": "b6_c2_13",
+    "type": "translation",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "youtube",
+    "ru": "На твоём месте я бы не тратил деньги на этот микрофон — у него куча плохих отзывов.",
+    "referenceAnswers": [
+      "If I were you, I wouldn't spend money on that mic—it has tons of bad reviews.",
+      "If I were you, I would not spend money on this microphone; it has lots of bad reviews."
+    ],
+    "tenseLogicHint": "Совет в гипотетической форме строится через Second Conditional: If I were you, I wouldn't + V1."
+  },
+  {
+    "id": "b6_c2_14",
+    "type": "translation",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "tech",
+    "ru": "Если бы этот сайт не показывал столько рекламы, им бы пользовалось больше людей.",
+    "referenceAnswers": [
+      "If this site didn't show so many ads, more people would use it.",
+      "If this website did not show so many ads, more people would use it."
+    ],
+    "tenseLogicHint": "Гипотетическое условие о настоящем: в части с if нужен Past Simple (didn't show), а в результате — would use."
+  },
+  {
+    "id": "b6_c2_15",
+    "type": "rewriting",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "sourceSentence": "I can't adopt a cat because my apartment is too small.",
+    "instruction": "Перепишите предложение в Second Conditional, начиная с If my apartment...",
+    "referenceAnswers": [
+      "If my apartment weren't so small, I could adopt a cat.",
+      "If my apartment wasn't too small, I would adopt a cat.",
+      "If my apartment were bigger, I could adopt a cat."
+    ],
+    "explanation": "Переводим реальную причину в нереальное условие в настоящем (Second Conditional): If + Past Simple (weren't/wasn't), I could/would + V1."
+  },
+  {
+    "id": "b6_c2_16",
+    "type": "rewriting",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "gaming",
+    "sourceSentence": "He doesn't have a steady internet connection, so he lags in every raid.",
+    "instruction": "Перепишите как Second Conditional с союзом if, описывая обратную ситуацию.",
+    "referenceAnswers": [
+      "If he had a steady internet connection, he wouldn't lag in every raid.",
+      "If he had a stable internet connection, he would not lag in every raid."
+    ],
+    "explanation": "Чтобы показать воображаемый сценарий без лагов, ставим Past Simple в условие (had) и wouldn't + V1 в результат."
+  },
+  {
+    "id": "b6_c2_17",
+    "type": "micro_dialogue",
+    "topics": ["cond_second"],
+    "level": "B1",
+    "vibe": "travel",
+    "contextLabel": "Обсуждение планов на год в чате с другом",
+    "incomingMessage": "If you could work remotely from anywhere for six months, where would you go?",
+    "taskHintRu": "Ответьте в Second Conditional, назвав город или страну и объяснив, что бы вы там делали.",
+    "sampleAnswers": [
+      "If I could work from anywhere, I'd move to Seoul and explore cool cafes after work.",
+      "I would go to Lisbon if I had the chance—the weather and ocean look amazing."
+    ]
+  },
+  {
+    "id": "b6_c2_18",
+    "type": "micro_dialogue",
+    "topics": ["cond_second"],
+    "level": "B2",
+    "vibe": "tech",
+    "contextLabel": "Совет другу перед покупкой гаджета",
+    "incomingMessage": "Should I buy this cheap no-name tablet for university notes, or save up for an iPad?",
+    "taskHintRu": "Дайте совет, используя конструкцию Second Conditional (например, If I were you...).",
+    "sampleAnswers": [
+      "If I were you, I'd save up for the iPad—it'll last way longer.",
+      "If I were in your place, I wouldn't buy the cheap one because the stylus latency is usually awful."
+    ]
+  },
+  {
+    "id": "b6_c12_01",
+    "type": "mc",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "Look at those dark clouds—if it ___ in ten minutes, we'll have to grab a cab.",
+    "options": ["starts", "started", "would start", "will start"],
+    "correctIndex": 0,
+    "correctExplanation": "First Conditional: тёмные тучи — реальная угроза прямо сейчас, и главная часть (we'll have to) тоже указывает на реальное будущее, поэтому после if нужен Present Simple.",
+    "optionExplanations": {
+      "0": "Верно: реальное условие в ближайшем будущем (Present Simple + will).",
+      "1": "started (Second Conditional) сделал бы ситуацию маловероятной, что противоречит 'Look at those dark clouds' и 'we'll have to'.",
+      "2": "would start не ставится в придаточном с if.",
+      "3": "will start не используется в части с if."
+    }
+  },
+  {
+    "id": "b6_c12_02",
+    "type": "mc",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "I know the ticket is $500, so I'm definitely not going. Still, if I ___ that kind of spare cash, I'd fly to the esports finals.",
+    "options": ["had", "have", "will have", "would have"],
+    "correctIndex": 0,
+    "correctExplanation": "Second Conditional: говорящий прямо говорит, что точно не поедет ('I'm definitely not going'), а главная часть содержит I'd fly, значит условие нереально — нужен Past Simple (had).",
+    "optionExplanations": {
+      "0": "Верно: нереальное условие в настоящем (Past Simple + would).",
+      "1": "have (First Conditional) означает реальный шанс поехать, что противоречит контексту и I'd fly.",
+      "2": "will have не ставится после if.",
+      "3": "would have нельзя использовать в if-clause."
+    }
+  },
+  {
+    "id": "b6_c12_03",
+    "type": "mc",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "If the dean approves our budget tomorrow, our club ___ a campus hackathon next month.",
+    "options": ["will host", "would host", "hosted", "hosts"],
+    "correctIndex": 0,
+    "correctExplanation": "First Conditional: в условии стоит Present Simple (approves) с реальным сроком tomorrow — это реальный план, поэтому в результате ставим will host.",
+    "optionExplanations": {
+      "0": "Верно: approves (Present Simple) + will host (First Conditional).",
+      "1": "would host относится к Second Conditional и не согласуется с approves.",
+      "2": "hosted — прошедшее время, не подходит для плана на следующий месяц.",
+      "3": "hosts (Zero Conditional) выражает регулярный факт, а не конкретное событие next month."
+    }
+  },
+  {
+    "id": "b6_c12_04",
+    "type": "mc",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "If humans ___ sleep at all, think how many extra hours we'd have every day!",
+    "options": ["didn't need", "don't need", "won't need", "wouldn't need"],
+    "correctIndex": 0,
+    "correctExplanation": "Second Conditional: фантастическая, невозможная ситуация ('если бы людям вообще не нужен был сон'), плюс we'd have в результате — нужен Past Simple (didn't need).",
+    "optionExplanations": {
+      "0": "Верно: нереальное условие в настоящем выражается через Past Simple (didn't need).",
+      "1": "don't need (First Conditional) подразумевает реальную возможность, что здесь бессмысленно.",
+      "2": "won't need не используется в условии с if.",
+      "3": "wouldn't need нельзя ставить в if-clause."
+    }
+  },
+  {
+    "id": "b6_c12_05",
+    "type": "mc",
+    "topics": ["cond_first", "cond_second"],
+    "level": "C1",
+    "vibe": "discord",
+    "prompt": "I'm pretty sure Sam is online right now. If you ___ him a DM, he'll probably answer in a minute.",
+    "options": ["send", "sent", "would send", "will send"],
+    "correctIndex": 0,
+    "correctExplanation": "First Conditional: Сэм почти наверняка в сети, действие вполне реальное, и в результате стоит he'll answer — значит, в условии нужен Present Simple (send).",
+    "optionExplanations": {
+      "0": "Верно: реальная ситуация сейчас -> Present Simple (send) + will answer.",
+      "1": "sent (Second Conditional) сделал бы отправку сообщения маловероятной или гипотетической.",
+      "2": "would send не ставится после if.",
+      "3": "will send не используется в придаточном с if."
+    }
+  },
+  {
+    "id": "b6_c12_06",
+    "type": "mc",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "anime",
+    "prompt": "The manga is way too long to adapt in one cour, but if they ___ it 24 episodes, the pacing would be perfect.",
+    "options": ["gave", "give", "will give", "would give"],
+    "correctIndex": 0,
+    "correctExplanation": "Second Conditional: речь о воображаемом сценарии (would be perfect в главной части), поэтому в условии ставится Past Simple (gave).",
+    "optionExplanations": {
+      "0": "Верно: Past Simple (gave) согласуется с would be (Second Conditional).",
+      "1": "give (Present Simple) требует will be в главной части (First Conditional).",
+      "2": "will give не используется после if.",
+      "3": "would give нельзя ставить в if-clause."
+    }
+  },
+  {
+    "id": "b6_c12_07",
+    "type": "cloze",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "My train arrives at 6:15. If there's no traffic, I ___ (be) home by 6:40.",
+    "acceptedAnswers": ["'ll be", "will be"],
+    "explanation": "First Conditional: вполне реальный расчёт времени на сегодня, после if стоит Present Simple (there's), значит в результате — will be / 'll be."
+  },
+  {
+    "id": "b6_c12_08",
+    "type": "cloze",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "It's a shame this game is single-player only. If it ___ (have) co-op, we'd play it together every night.",
+    "acceptedAnswers": ["had"],
+    "explanation": "Second Conditional: игра только одиночная (условие противоречит реальности), и в результате стоит we'd play — нужен Past Simple (had)."
+  },
+  {
+    "id": "b6_c12_09",
+    "type": "cloze",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "If I ___ (win) the coding competition next week, I'll put the prize money toward a new MacBook.",
+    "acceptedAnswers": ["win"],
+    "explanation": "First Conditional: реальное участие в конкурсе на следующей неделе (в результате I'll put), поэтому после if ставим Present Simple (win)."
+  },
+  {
+    "id": "b6_c12_10",
+    "type": "cloze",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "Tickets to Japan cost a fortune right now. If they ___ (be) half the price, I'd book one today.",
+    "acceptedAnswers": ["were", "was"],
+    "explanation": "Second Conditional: сейчас билеты дорогие, поэтому 'были бы в два раза дешевле' — нереальное условие (Past Simple: were или разговорное was)."
+  },
+  {
+    "id": "b6_c12_11",
+    "type": "cloze",
+    "topics": ["cond_first", "cond_second"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "I doubt the prof will extend the deadline, honestly—but if he ___ (do), we'll finally get some sleep.",
+    "acceptedAnswers": ["does"],
+    "explanation": "First Conditional: несмотря на сомнения (I doubt), говорящий всё же допускает реальную возможность (в результате we'll get), поэтому после if — Present Simple (does)."
+  },
+  {
+    "id": "b6_c12_12",
+    "type": "translation",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "ru": "Если завтра будет хорошая погода, мы пойдём в парк (реальный план).",
+    "referenceAnswers": [
+      "If the weather is nice tomorrow, we'll go to the park.",
+      "If it's nice tomorrow, we will go to the park."
+    ],
+    "tenseLogicHint": "Реальный план на завтра — First Conditional: If + Present Simple, will + V1."
+  },
+  {
+    "id": "b6_c12_13",
+    "type": "translation",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "ru": "Если бы у нас всегда была такая тёплая погода, я бы никогда не уезжал из этого города (гипотеза).",
+    "referenceAnswers": [
+      "If we always had such warm weather, I would never leave this city.",
+      "If the weather were always this warm, I'd never leave this city."
+    ],
+    "tenseLogicHint": "Воображаемая ситуация, отличная от реальности — Second Conditional: If + Past Simple, would + V1."
+  },
+  {
+    "id": "b6_c12_14",
+    "type": "translation",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "tech",
+    "ru": "Если они не выпустят патч до пятницы, игроки начнут массово возвращать деньги.",
+    "referenceAnswers": [
+      "If they don't release a patch by Friday, players will start asking for refunds.",
+      "Unless they release a patch by Friday, players will start refunding the game."
+    ],
+    "tenseLogicHint": "Реальный прогноз на ближайшую пятницу — First Conditional (Present Simple в условии + will в результате)."
+  },
+  {
+    "id": "b6_c12_15",
+    "type": "rewriting",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "university",
+    "sourceSentence": "If I get the internship, I'll move to Berlin for the summer.",
+    "instruction": "Сделайте ситуацию менее вероятной/гипотетической, переписав её в Second Conditional.",
+    "referenceAnswers": [
+      "If I got the internship, I'd move to Berlin for the summer.",
+      "If I got the internship, I would move to Berlin for the summer."
+    ],
+    "explanation": "При переходе от First к Second Conditional меняем Present Simple (get) на Past Simple (got) и will ('ll) на would ('d)."
+  },
+  {
+    "id": "b6_c12_16",
+    "type": "rewriting",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "youtube",
+    "sourceSentence": "If she bought a better camera, her vlogs would look much sharper.",
+    "instruction": "Перепишите предложение так, чтобы это звучало как реальный план (First Conditional).",
+    "referenceAnswers": [
+      "If she buys a better camera, her vlogs will look much sharper."
+    ],
+    "explanation": "Для реального плана в будущем меняем Past Simple (bought) на Present Simple (buys), а would на will."
+  },
+  {
+    "id": "b6_c12_17",
+    "type": "micro_dialogue",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B2",
+    "vibe": "gaming",
+    "contextLabel": "Обсуждение нового дорогого скина в игре",
+    "incomingMessage": "Are you actually gonna buy that $80 bundle? Or is it way out of budget?",
+    "taskHintRu": "Ответьте через Second Conditional, что купили бы его, если бы он стоил дешевле / если бы были лишние деньги.",
+    "sampleAnswers": [
+      "No way—if it cost $20, I'd grab it, but $80 is insane.",
+      "If I had extra cash lying around, I might buy it, but not at that price."
+    ]
+  },
+  {
+    "id": "b6_c12_18",
+    "type": "micro_dialogue",
+    "topics": ["cond_first", "cond_second"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "contextLabel": "Сообщение от соседа по комнате",
+    "incomingMessage": "Hey, I'm heading to the supermarket. Need anything?",
+    "taskHintRu": "Ответьте через First Conditional: попросите что-нибудь купить, если он/она ещё не ушёл(а) или если товар будет по акции.",
+    "sampleAnswers": [
+      "If you see any oat milk on sale, grab two cartons for me please!",
+      "If you haven't left yet, could you pick up some coffee?"
+    ]
+  },
+  {
+    "id": "b6_c3_01",
+    "type": "mc",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "If I ___ my progress before the power went out, I wouldn't have lost three hours of gameplay.",
+    "options": ["had saved", "saved", "would have saved", "have saved"],
+    "correctIndex": 0,
+    "correctExplanation": "Third Conditional: сожаление о прошлом (свет уже отключился, прогресс потерян). В части с if нужен Past Perfect (had saved).",
+    "optionExplanations": {
+      "0": "Верно: Past Perfect (had saved) в условии + wouldn't have lost в результате (Third Conditional).",
+      "1": "saved (Past Simple) используется во Second Conditional, но здесь речь о прошлом, а не о настоящем.",
+      "2": "would have saved нельзя ставить в часть с if.",
+      "3": "have saved (Present Perfect) не используется для нереального прошлого."
+    }
+  },
+  {
+    "id": "b6_c3_02",
+    "type": "mc",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "She ___ the exam easily if she hadn't mixed up the two formulas at the very end.",
+    "options": ["would have passed", "would pass", "had passed", "will have passed"],
+    "correctIndex": 0,
+    "correctExplanation": "Third Conditional: в условии стоит Past Perfect (hadn't mixed up), значит в результате о прошлом нужно would have + V3 (would have passed).",
+    "optionExplanations": {
+      "0": "Верно: would have passed описывает нереальный результат в прошлом.",
+      "1": "would pass (Second/Mixed) относится к настоящему или будущему, а экзамен уже прошёл.",
+      "2": "had passed (Past Perfect) ставится в условии, а не в главной части.",
+      "3": "will have passed (Future Perfect) не подходит для нереального прошлого."
+    }
+  },
+  {
+    "id": "b6_c3_03",
+    "type": "mc",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "We wouldn't have missed the ferry if we ___ the wrong bus at the station.",
+    "options": ["hadn't taken", "didn't take", "wouldn't take", "haven't taken"],
+    "correctIndex": 0,
+    "correctExplanation": "Third Conditional: паром уже ушёл в прошлом, поэтому в if-clause требуется Past Perfect (hadn't taken).",
+    "optionExplanations": {
+      "0": "Верно: Past Perfect (hadn't taken) согласуется с wouldn't have missed.",
+      "1": "didn't take (Past Simple) не используется в стандартном Third Conditional.",
+      "2": "wouldn't take не ставится после if.",
+      "3": "haven't taken (Present Perfect) не подходит для нереального прошлого."
+    }
+  },
+  {
+    "id": "b6_c3_04",
+    "type": "mc",
+    "topics": ["cond_third"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "If the dev team ___ the bug during QA, the update wouldn't have crashed thousands of devices.",
+    "options": ["had caught", "caught", "would catch", "was catching"],
+    "correctIndex": 0,
+    "correctExplanation": "Third Conditional: обновление уже вызвало сбой в прошлом, поэтому в условии нужен Past Perfect (had caught).",
+    "optionExplanations": {
+      "0": "Верно: If + Past Perfect (had caught) -> wouldn't have crashed.",
+      "1": "caught (Past Simple) не передаёт нереальное условие в прошлом.",
+      "2": "would catch не используется в if-clause.",
+      "3": "was catching не образует Third Conditional."
+    }
+  },
+  {
+    "id": "b6_c3_05",
+    "type": "mc",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "If he hadn't posted that clickbait thumbnail, nobody ___ on the stream.",
+    "options": ["would have clicked", "would click", "clicked", "had clicked"],
+    "correctIndex": 0,
+    "correctExplanation": "Third Conditional: стрим уже прошёл, в условии стоит hadn't posted (Past Perfect), поэтому в главной части нужно would have clicked.",
+    "optionExplanations": {
+      "0": "Верно: would have + V3 для гипотетического результата в прошлом.",
+      "1": "would click относится к настоящему/будущему, а не к прошедшему стриму.",
+      "2": "clicked (Past Simple) не передаёт гипотетичность 'нажали бы'.",
+      "3": "had clicked — это Past Perfect для if-clause, а не для результата."
+    }
+  },
+  {
+    "id": "b6_c3_06",
+    "type": "mc",
+    "topics": ["cond_third"],
+    "level": "C1",
+    "vibe": "discord",
+    "prompt": "I ___ you the link earlier if I'd known you were looking for the VOD.",
+    "options": ["could have sent", "can send", "sent", "had sent"],
+    "correctIndex": 0,
+    "correctExplanation": "Third Conditional: вместо would have в главной части можно использовать could have + V3 ('мог бы отправить раньше').",
+    "optionExplanations": {
+      "0": "Верно: could have sent сочетается с if I'd known (= if I had known) в Third Conditional.",
+      "1": "can send относится к настоящему времени и не согласуется с earlier и I'd known.",
+      "2": "sent — реальный факт в прошлом, а не упущенная возможность.",
+      "3": "had sent не используется в главной части Third Conditional."
+    }
+  },
+  {
+    "id": "b6_c3_07",
+    "type": "cloze",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "If I ___ (set) two alarms last night, I wouldn't have overslept this morning.",
+    "acceptedAnswers": ["had set", "'d set"],
+    "explanation": "Third Conditional: ситуация осталась в прошлом (проспал утром), поэтому в условии после if ставим Past Perfect — had set / 'd set."
+  },
+  {
+    "id": "b6_c3_08",
+    "type": "cloze",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "anime",
+    "prompt": "I ___ (not / get) spoiled on the ending if I hadn't scrolled through TikTok last night.",
+    "acceptedAnswers": ["wouldn't have gotten", "would not have gotten", "wouldn't have got", "would not have got"],
+    "explanation": "Third Conditional: гипотетический результат в прошлом — wouldn't have gotten / got (обе формы V3 от get корректны)."
+  },
+  {
+    "id": "b6_c3_09",
+    "type": "cloze",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "If you had read the error log carefully, you ___ (spot) the typo in seconds.",
+    "acceptedAnswers": ["would have spotted", "'d have spotted"],
+    "explanation": "Third Conditional: после if + Past Perfect (had read) в главной части ставим would have spotted / 'd have spotted."
+  },
+  {
+    "id": "b6_c3_10",
+    "type": "cloze",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "They wouldn't have gotten lost in Shibuya if their eSIM ___ (work) properly.",
+    "acceptedAnswers": ["had worked", "'d worked"],
+    "explanation": "Third Conditional: действие в прошлом (eSIM не сработала во время поездки), поэтому в условии ставим Past Perfect — had worked."
+  },
+  {
+    "id": "b6_c3_11",
+    "type": "cloze",
+    "topics": ["cond_third"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "If she ___ (not / stay) up playing Hades until 4 a.m., she would have been much sharper during the seminar.",
+    "acceptedAnswers": ["hadn't stayed", "had not stayed"],
+    "explanation": "Third Conditional: отрицание в Past Perfect для нереального прошлого — hadn't stayed / had not stayed."
+  },
+  {
+    "id": "b6_c3_12",
+    "type": "translation",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "gaming",
+    "ru": "Если бы мы запушили мид раньше, мы бы выиграли тот матч.",
+    "referenceAnswers": [
+      "If we had pushed mid earlier, we would have won that match.",
+      "If we'd pushed mid sooner, we'd have won that game."
+    ],
+    "tenseLogicHint": "Оба события уже в прошлом (матч проигран) — Third Conditional: If + Past Perfect, would have + V3."
+  },
+  {
+    "id": "b6_c3_13",
+    "type": "translation",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "tech",
+    "ru": "Я бы не удалил этот файл случайно, если бы не торопился.",
+    "referenceAnswers": [
+      "I wouldn't have deleted that file by mistake if I hadn't been rushing.",
+      "I wouldn't have accidentally deleted that file if I hadn't been in a hurry."
+    ],
+    "tenseLogicHint": "Сожаление о прошлой ошибке: в главной части wouldn't have + V3, в условии — Past Perfect (или Past Perfect Continuous)."
+  },
+  {
+    "id": "b6_c3_14",
+    "type": "translation",
+    "topics": ["cond_third"],
+    "level": "C1",
+    "vibe": "youtube",
+    "ru": "Если бы они не выложили тизер так рано, хайп не утих бы к релизу.",
+    "referenceAnswers": [
+      "If they hadn't dropped the teaser so early, the hype wouldn't have died down by release.",
+      "If they had not released the teaser so early, the hype would not have faded by launch."
+    ],
+    "tenseLogicHint": "Нереальная причина и следствие в прошлом — Third Conditional: If + hadn't + V3, wouldn't have + V3."
+  },
+  {
+    "id": "b6_c3_15",
+    "type": "rewriting",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "sourceSentence": "I forgot my power bank at home, so my phone died at the concert.",
+    "instruction": "Перепишите предложение в Third Conditional, начиная с If I...",
+    "referenceAnswers": [
+      "If I hadn't forgotten my power bank at home, my phone wouldn't have died at the concert.",
+      "If I had remembered my power bank, my phone wouldn't have died at the concert."
+    ],
+    "explanation": "Переворачиваем реальную причину в прошлом в нереальное условие (Past Perfect: hadn't forgotten) и нереальный результат (wouldn't have died)."
+  },
+  {
+    "id": "b6_c3_16",
+    "type": "rewriting",
+    "topics": ["cond_third"],
+    "level": "C1",
+    "vibe": "university",
+    "sourceSentence": "We didn't check the syllabus, which is why we wrote the essay on the wrong topic.",
+    "instruction": "Объедините в одно предложение Third Conditional с союзом if.",
+    "referenceAnswers": [
+      "If we had checked the syllabus, we wouldn't have written the essay on the wrong topic.",
+      "We wouldn't have written the essay on the wrong topic if we'd checked the syllabus."
+    ],
+    "explanation": "Заменяем реальное прошлое (didn't check -> wrote) на Third Conditional: If + had checked, wouldn't have written."
+  },
+  {
+    "id": "b6_c3_17",
+    "type": "micro_dialogue",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "travel",
+    "contextLabel": "Переписка после неудачной поездки в аэропорт",
+    "incomingMessage": "Wait, you actually missed the flight?! What happened?",
+    "taskHintRu": "Объясните через Third Conditional, что успели бы на рейс, если бы не пробка / не опоздал поезд / не забыли паспорт.",
+    "sampleAnswers": [
+      "Yeah, it sucked. If the Uber hadn't gotten stuck in traffic, I would have made it on time.",
+      "If I'd left 20 minutes earlier, I wouldn't have missed boarding."
+    ]
+  },
+  {
+    "id": "b6_c3_18",
+    "type": "micro_dialogue",
+    "topics": ["cond_third"],
+    "level": "B2",
+    "vibe": "gaming",
+    "contextLabel": "Разбор проигранного клатча в Discord",
+    "incomingMessage": "Bro, that last round was so close! How did we throw that?",
+    "taskHintRu": "Ответьте в Third Conditional: что было бы, если бы вы не перезарядились / кинули смок / подождали команду.",
+    "sampleAnswers": [
+      "If I hadn't reloaded right before peeking, I would have won that 1v1.",
+      "We would have taken the site easily if we'd waited for your flash."
+    ]
+  },
+  {
+    "id": "b6_cmix_01",
+    "type": "mc",
+    "topics": ["cond_mixed"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "If I had gone to bed before 2 a.m., I ___ like a zombie right now.",
+    "options": ["wouldn't feel", "wouldn't have felt", "didn't feel", "won't feel"],
+    "correctIndex": 0,
+    "correctExplanation": "Mixed Conditional (прошлое условие -> результат в настоящем): лёг спать поздно в прошлом (had gone), а как зомби чувствую себя прямо сейчас (right now), поэтому нужен wouldn't feel.",
+    "optionExplanations": {
+      "0": "Верно: Past Perfect (had gone) в условии + would/wouldn't + V1 (wouldn't feel) для результата в настоящем.",
+      "1": "wouldn't have felt относится к прошлому (Third Conditional), что противоречит маркеру right now.",
+      "2": "didn't feel не выражает гипотетический результат.",
+      "3": "won't feel — это First Conditional для будущего."
+    }
+  },
+  {
+    "id": "b6_cmix_02",
+    "type": "mc",
+    "topics": ["cond_mixed"],
+    "level": "C1",
+    "vibe": "anime",
+    "prompt": "If I ___ Japanese, I wouldn't have needed subtitles for the raw stream yesterday.",
+    "options": ["spoke", "had spoken", "speak", "would speak"],
+    "correctIndex": 0,
+    "correctExplanation": "Mixed Conditional (постоянное свойство в настоящем -> результат в прошлом): я в целом не знаю японский (Past Simple — spoke), поэтому вчера не обошёлся бы без субтитров (wouldn't have needed).",
+    "optionExplanations": {
+      "0": "Верно: постоянный факт о настоящем в смешанном условии передаётся через Past Simple (spoke).",
+      "1": "had spoken (Third Conditional) подразумевает, что знание языка относилось только к прошлому, а не к настоящему вообще.",
+      "2": "speak (Present Simple) не сочетается с нереальным результатом wouldn't have needed.",
+      "3": "would speak не ставится в if-clause."
+    }
+  },
+  {
+    "id": "b6_cmix_03",
+    "type": "mc",
+    "topics": ["cond_mixed"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "If you hadn't spilled iced latte on your keyboard last week, you ___ on an external one today.",
+    "options": ["wouldn't be typing", "wouldn't have typed", "aren't typing", "didn't type"],
+    "correctIndex": 0,
+    "correctExplanation": "Mixed Conditional (прошлое действие -> процесс в настоящем): кофе пролили на прошлой неделе (hadn't spilled), а печатать приходится прямо сейчас (today) — используем wouldn't be typing.",
+    "optionExplanations": {
+      "0": "Верно: wouldn't be typing описывает текущую ситуацию сегодня как следствие прошлой ошибки.",
+      "1": "wouldn't have typed относится к завершённому действию в прошлом, а не к today.",
+      "2": "aren't typing — реальный факт, не гипотеза.",
+      "3": "didn't type не подходит к today и структуре условного предложения."
+    }
+  },
+  {
+    "id": "b6_cmix_04",
+    "type": "mc",
+    "topics": ["cond_mixed"],
+    "level": "C1",
+    "vibe": "gaming",
+    "prompt": "If she ___ so afraid of horror games, she would have joined our Phasmophobia stream last night.",
+    "options": ["weren't", "hadn't been", "isn't", "wouldn't be"],
+    "correctIndex": 0,
+    "correctExplanation": "Mixed Conditional (черта характера в настоящем -> действие в прошлом): она вообще боится хорроров (weren't — Past Simple), поэтому не присоединилась к стриму вчера (would have joined).",
+    "optionExplanations": {
+      "0": "Верно: постоянное состояние в настоящем выражается через Past Simple (weren't).",
+      "1": "hadn't been звучит так, будто она боялась только вчера, а не в целом.",
+      "2": "isn't (Present Simple) не согласуется с нереальным would have joined.",
+      "3": "wouldn't be нельзя ставить после if."
+    }
+  },
+  {
+    "id": "b6_cmix_05",
+    "type": "mc",
+    "topics": ["cond_mixed"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "We ___ in Lisbon right now if we had bought those cheap tickets in March.",
+    "options": ["would be", "would have been", "were", "will be"],
+    "correctIndex": 0,
+    "correctExplanation": "Mixed Conditional (прошлое условие -> положение дел сейчас): билеты не купили в марте (had bought), поэтому сейчас были бы в Лиссабоне (would be ... right now).",
+    "optionExplanations": {
+      "0": "Верно: would be + right now после условия в Past Perfect.",
+      "1": "would have been относится к прошлому, а не к right now.",
+      "2": "were не выражает гипотетический результат в главной части.",
+      "3": "will be относится к реальному будущему."
+    }
+  },
+  {
+    "id": "b6_cmix_06",
+    "type": "mc",
+    "topics": ["cond_mixed"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "If Mark ___ better at time management, he wouldn't have missed the scholarship deadline on Monday.",
+    "options": ["were", "had been", "is", "would be"],
+    "correctIndex": 0,
+    "correctExplanation": "Mixed Conditional (постоянное качество в настоящем -> промах в прошлом): Марк в целом неорганизованный (were), из-за чего в понедельник пропустил дедлайн (wouldn't have missed).",
+    "optionExplanations": {
+      "0": "Верно: Past Simple (were) описывает постоянную черту в настоящем, повлиявшую на прошлое.",
+      "1": "had been ограничивает это качество только прошлым.",
+      "2": "is не сочетается с нереальным результатом wouldn't have missed.",
+      "3": "would be не ставится в if-clause."
+    }
+  },
+  {
+    "id": "b6_cmix_07",
+    "type": "cloze",
+    "topics": ["cond_mixed"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "If I had saved some money last summer, I ___ (not / be) broke right now.",
+    "acceptedAnswers": ["wouldn't be", "would not be"],
+    "explanation": "Mixed Conditional (прошлое -> настоящее): условие в Past Perfect (had saved), а результат относится к настоящему (right now) — wouldn't be."
+  },
+  {
+    "id": "b6_cmix_08",
+    "type": "cloze",
+    "topics": ["cond_mixed"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "If she ___ (know) Python, she wouldn't have spent four hours cleaning that CSV manually yesterday.",
+    "acceptedAnswers": ["knew"],
+    "explanation": "Mixed Conditional (настоящее -> прошлое): владение языком — постоянный навык (Past Simple: knew), который избавил бы от ручной работы вчера (wouldn't have spent)."
+  },
+  {
+    "id": "b6_cmix_09",
+    "type": "cloze",
+    "topics": ["cond_mixed"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "If they hadn't deleted the original VOD, everyone ___ (watch) the clip right now.",
+    "acceptedAnswers": ["would be watching", "'d be watching"],
+    "explanation": "Mixed Conditional (прошлое -> настоящее): видео удалили в прошлом (hadn't deleted), а смотрели бы прямо сейчас (right now) — would be watching."
+  },
+  {
+    "id": "b6_cmix_10",
+    "type": "cloze",
+    "topics": ["cond_mixed"],
+    "level": "C1",
+    "vibe": "travel",
+    "prompt": "If I ___ (not / hate) flying so much, I would have gone to Bali with the group last month.",
+    "acceptedAnswers": ["didn't hate", "did not hate"],
+    "explanation": "Mixed Conditional (настоящее -> прошлое): нелюбовь к перелётам — постоянная особенность в настоящем (didn't hate), которая повлияла на поездку в прошлом (would have gone)."
+  },
+  {
+    "id": "b6_cmix_11",
+    "type": "cloze",
+    "topics": ["cond_mixed"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "He'd be playing in the finals today if he ___ (not / get) banned for toxicity last season.",
+    "acceptedAnswers": ["hadn't gotten", "had not gotten", "hadn't got", "had not got"],
+    "explanation": "Mixed Conditional (прошлое -> настоящее): играет/не играет сегодня (he'd be playing today) из-за бана в прошлом сезоне — в условии ставим Past Perfect (hadn't gotten/got)."
+  },
+  {
+    "id": "b6_cmix_12",
+    "type": "translation",
+    "topics": ["cond_mixed"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "ru": "Если бы я лёг спать пораньше вчера, я бы сейчас не был таким уставшим.",
+    "referenceAnswers": [
+      "If I had gone to bed earlier yesterday, I wouldn't be so tired right now.",
+      "If I'd gone to sleep earlier yesterday, I wouldn't be this tired now."
+    ],
+    "tenseLogicHint": "Mixed Conditional (прошлое условие -> результат в настоящем): If + Past Perfect, wouldn't + V1 (now)."
+  },
+  {
+    "id": "b6_cmix_13",
+    "type": "translation",
+    "topics": ["cond_mixed"],
+    "level": "C1",
+    "vibe": "anime",
+    "ru": "Если бы я знал японский, мне бы вчера не понадобились субтитры.",
+    "referenceAnswers": [
+      "If I spoke Japanese, I wouldn't have needed subtitles yesterday.",
+      "If I knew Japanese, I wouldn't have needed subtitles yesterday."
+    ],
+    "tenseLogicHint": "Mixed Conditional (постоянный факт в настоящем -> результат в прошлом): If + Past Simple, wouldn't have + V3."
+  },
+  {
+    "id": "b6_cmix_14",
+    "type": "translation",
+    "topics": ["cond_mixed"],
+    "level": "C1",
+    "vibe": "university",
+    "ru": "Если бы она не бросила тот курс в прошлом году, у неё бы сейчас уже был диплом.",
+    "referenceAnswers": [
+      "If she hadn't dropped that course last year, she would have a degree now.",
+      "If she hadn't quit that program last year, she'd already have her diploma now."
+    ],
+    "tenseLogicHint": "Прошлое действие (Past Perfect: hadn't dropped) и его результат в настоящем (would have ... now)."
+  },
+  {
+    "id": "b6_cmix_15",
+    "type": "rewriting",
+    "topics": ["cond_mixed"],
+    "level": "B2",
+    "vibe": "tech",
+    "sourceSentence": "I forgot to charge my headphones last night, so they're dead now.",
+    "instruction": "Перепишите в Mixed Conditional (прошлое условие -> результат в настоящем), начиная с If I...",
+    "referenceAnswers": [
+      "If I hadn't forgotten to charge my headphones last night, they wouldn't be dead now.",
+      "If I had charged my headphones last night, they wouldn't be dead now."
+    ],
+    "explanation": "Прошлое действие оформляем через Past Perfect (hadn't forgotten / had charged), а текущее состояние — через wouldn't be dead now."
+  },
+  {
+    "id": "b6_cmix_16",
+    "type": "rewriting",
+    "topics": ["cond_mixed"],
+    "level": "C1",
+    "vibe": "travel",
+    "sourceSentence": "He doesn't have a driver's license, which is why he couldn't rent a car on that trip.",
+    "instruction": "Перепишите в Mixed Conditional (постоянный факт в настоящем -> результат в прошлом).",
+    "referenceAnswers": [
+      "If he had a driver's license, he could have rented a car on that trip.",
+      "If he had a driver's license, he would have been able to rent a car on that trip."
+    ],
+    "explanation": "Постоянное условие в настоящем выражаем через Past Simple (had), а упущенную возможность в прошлой поездке — через could have rented."
+  },
+  {
+    "id": "b6_cmix_17",
+    "type": "micro_dialogue",
+    "topics": ["cond_mixed"],
+    "level": "B2",
+    "vibe": "university",
+    "contextLabel": "Утренний разговор перед парой",
+    "incomingMessage": "You look exhausted. Why are you chugging two energy drinks at 9 a.m.?",
+    "taskHintRu": "Ответьте в Mixed Conditional: что не были бы таким сонным сейчас, если бы не сидели до ночи вчера.",
+    "sampleAnswers": [
+      "If I hadn't stayed up finishing my lab until 3 a.m., I wouldn't be dying right now.",
+      "I wouldn't need these if I'd gone to sleep at a normal hour last night."
+    ]
+  },
+  {
+    "id": "b6_cmix_18",
+    "type": "micro_dialogue",
+    "topics": ["cond_mixed"],
+    "level": "C1",
+    "vibe": "gaming",
+    "contextLabel": "Обсуждение вчерашнего турнира с тиммейтом",
+    "incomingMessage": "Wait, why didn't Alex sub in for us yesterday?",
+    "taskHintRu": "Ответьте в Mixed Conditional (настоящее -> прошлое): он бы сыграл вчера, если бы не жил в другом часовом поясе / не работал по ночам.",
+    "sampleAnswers": [
+      "If he didn't live in a totally different time zone, he would have played with us yesterday.",
+      "He would have subbed in last night if he weren't so busy with his new job."
+    ]
+  },
+  {
+    "id": "b6_wish_01",
+    "type": "mc",
+    "topics": ["wish_if_only"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "I wish I ___ closer to the campus—this 90-minute commute is brutal.",
+    "options": ["lived", "live", "would live", "had lived"],
+    "correctIndex": 0,
+    "correctExplanation": "Сожаление о текущей ситуации в настоящем: после I wish используется Past Simple (lived).",
+    "optionExplanations": {
+      "0": "Верно: wish + Past Simple (lived) выражает желание, чтобы в настоящем всё было иначе.",
+      "1": "live (Present Simple) после wish не используется.",
+      "2": "wish + would не используется для собственного состояния (I wish I would...), а также выражает раздражение чужим поведением.",
+      "3": "had lived (Past Perfect) выражает сожаление о прошлом, а не о текущей дороге на учёбу."
+    }
+  },
+  {
+    "id": "b6_wish_02",
+    "type": "mc",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "I wish I ___ all my crafting materials on that useless weapon last night.",
+    "options": ["hadn't spent", "didn't spend", "wouldn't spend", "haven't spent"],
+    "correctIndex": 0,
+    "correctExplanation": "Сожаление о поступке в прошлом (last night): после wish ставится Past Perfect (hadn't spent).",
+    "optionExplanations": {
+      "0": "Верно: wish + Past Perfect (hadn't spent) — сожаление о прошлой ошибке.",
+      "1": "didn't spend (Past Simple) выражает сожаление о настоящем, а не о вчерашнем вечере.",
+      "2": "wouldn't spend не подходит для сожаления о собственном прошлом действии.",
+      "3": "haven't spent (Present Perfect) не используется в конструкциях с wish."
+    }
+  },
+  {
+    "id": "b6_wish_03",
+    "type": "mc",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "discord",
+    "prompt": "I wish my roommate ___ his mechanical keyboard at 3 a.m. while I'm trying to sleep!",
+    "options": ["would stop using", "stopped using", "had stopped using", "stops using"],
+    "correctIndex": 0,
+    "correctExplanation": "Раздражение поведением другого человека и желание, чтобы он перестал так делать: используется wish + would + V1 (would stop using).",
+    "optionExplanations": {
+      "0": "Верно: wish + would выражает раздражение привычкой другого человека в настоящем.",
+      "1": "stopped using звучит как нейтральное сожаление о факте, тогда как здесь явное раздражение действием другого человека.",
+      "2": "had stopped using относится к конкретному событию в прошлом.",
+      "3": "stops using (Present Simple) грамматически неверно после wish."
+    }
+  },
+  {
+    "id": "b6_wish_04",
+    "type": "mc",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "anime",
+    "prompt": "If only they ___ a second season of this anime—the ending left way too many questions.",
+    "options": ["would announce", "announce", "will announce", "have announced"],
+    "correctIndex": 0,
+    "correctExplanation": "If only + would + V1 выражает сильное желание, чтобы кто-то (студия) наконец совершил действие в будущем ('Эх, хоть бы они анонсировали!').",
+    "optionExplanations": {
+      "0": "Верно: If only + would announce передаёт нетерпеливое желание перемен.",
+      "1": "Present Simple после if only не используется.",
+      "2": "will после if only не ставится.",
+      "3": "Present Perfect не используется в нереальных желаниях с if only."
+    }
+  },
+  {
+    "id": "b6_wish_05",
+    "type": "mc",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "If only I ___ a backup before running that terminal script—half my photos are gone.",
+    "options": ["had made", "made", "would make", "make"],
+    "correctIndex": 0,
+    "correctExplanation": "Сожаление о том, что не было сделано в прошлом (фотографии уже удалены): If only + Past Perfect (had made).",
+    "optionExplanations": {
+      "0": "Верно: If only + Past Perfect выражает острое сожаление о прошлом.",
+      "1": "made (Past Simple) относится к настоящему, а скрипт уже запущен в прошлом.",
+      "2": "would make не выражает сожаление о своём прошлом действии.",
+      "3": "make (Present Simple) неверно после if only."
+    }
+  },
+  {
+    "id": "b6_wish_06",
+    "type": "mc",
+    "topics": ["wish_if_only"],
+    "level": "C1",
+    "vibe": "youtube",
+    "prompt": "I wish YouTube ___ recommending me spoilers in my home feed every time a new episode drops.",
+    "options": ["would stop", "had stopped", "stops", "will stop"],
+    "correctIndex": 0,
+    "correctExplanation": "Раздражение регулярным поведением платформы/алгоритма: wish + would stop.",
+    "optionExplanations": {
+      "0": "Верно: wish + would выражает недовольство повторяющимся раздражающим действием.",
+      "1": "had stopped относилось бы к разовому событию в прошлом.",
+      "2": "stops (Present Simple) неверно после wish.",
+      "3": "will stop после wish не используется."
+    }
+  },
+  {
+    "id": "b6_wish_07",
+    "type": "cloze",
+    "topics": ["wish_if_only"],
+    "level": "B1",
+    "vibe": "travel",
+    "prompt": "I wish I ___ (be) in Kyoto right now instead of sitting in traffic.",
+    "acceptedAnswers": ["were", "was"],
+    "explanation": "Сожаление о текущей ситуации в настоящем: wish + Past Simple (для be традиционно were, в разговорной речи также допустимо was)."
+  },
+  {
+    "id": "b6_wish_08",
+    "type": "cloze",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "If only I ___ (start) this research paper two weeks ago instead of yesterday.",
+    "acceptedAnswers": ["had started", "'d started"],
+    "explanation": "Сожаление о прошлом (не начал две недели назад): If only + Past Perfect (had started / 'd started)."
+  },
+  {
+    "id": "b6_wish_09",
+    "type": "cloze",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "I wish random teammates ___ (stop) insta-locking duelists and actually talk on comms.",
+    "acceptedAnswers": ["would stop", "'d stop"],
+    "explanation": "Раздражение действиями других людей: wish + would + V1 (would stop / 'd stop)."
+  },
+  {
+    "id": "b6_wish_10",
+    "type": "cloze",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "She wishes she ___ (have) enough free time to learn 3D modeling this semester.",
+    "acceptedAnswers": ["had"],
+    "explanation": "Желание изменить текущее положение дел в настоящем (сейчас времени нет): wish + Past Simple (had)."
+  },
+  {
+    "id": "b6_wish_11",
+    "type": "cloze",
+    "topics": ["wish_if_only"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "I wish I ___ (not / update) my OS right before a big deadline—half my plugins broke.",
+    "acceptedAnswers": ["hadn't updated", "had not updated"],
+    "explanation": "Сожаление о прошлом действии (обновление уже прошло и сломало плагины): wish + Past Perfect (hadn't updated)."
+  },
+  {
+    "id": "b6_wish_12",
+    "type": "translation",
+    "topics": ["wish_if_only"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "ru": "Жаль, что у меня сейчас нет второй пары наушников.",
+    "referenceAnswers": [
+      "I wish I had a second pair of headphones right now.",
+      "If only I had a spare pair of headphones now."
+    ],
+    "tenseLogicHint": "Сожаление о настоящем (сейчас нет): I wish / If only + Past Simple (had)."
+  },
+  {
+    "id": "b6_wish_13",
+    "type": "translation",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "gaming",
+    "ru": "Зря я купил этот скин на распродаже вчера — он мне уже надоел.",
+    "referenceAnswers": [
+      "I wish I hadn't bought that skin on sale yesterday—I'm already tired of it.",
+      "If only I hadn't bought this skin on sale yesterday; I'm already bored of it."
+    ],
+    "tenseLogicHint": "Сожаление о прошлом поступке: I wish / If only + Past Perfect (hadn't bought)."
+  },
+  {
+    "id": "b6_wish_14",
+    "type": "translation",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "discord",
+    "ru": "Хоть бы он перестал спамить гифками в общий чат!",
+    "referenceAnswers": [
+      "I wish he would stop spamming GIFs in the general chat!",
+      "If only he'd stop spamming GIFs in general chat!"
+    ],
+    "tenseLogicHint": "Раздражение поведением другого человека: I wish / If only + would + V1."
+  },
+  {
+    "id": "b6_wish_15",
+    "type": "rewriting",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "travel",
+    "sourceSentence": "I regret not booking the window seat for the overnight flight.",
+    "instruction": "Перепишите предложение с использованием конструкции I wish...",
+    "referenceAnswers": [
+      "I wish I had booked the window seat for the overnight flight.",
+      "I wish I'd booked the window seat for the overnight flight."
+    ],
+    "explanation": "Сожаление о прошлом действии (I regret not doing...) передаётся через I wish + Past Perfect (had booked)."
+  },
+  {
+    "id": "b6_wish_16",
+    "type": "rewriting",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "tech",
+    "sourceSentence": "It's so annoying that Windows keeps restarting automatically for updates.",
+    "instruction": "Перепишите предложение с помощью I wish, выразив раздражение.",
+    "referenceAnswers": [
+      "I wish Windows would stop restarting automatically for updates.",
+      "I wish Windows wouldn't keep restarting automatically for updates."
+    ],
+    "explanation": "Раздражение повторяющимся внешним действием оформляется через I wish + would / wouldn't + V1."
+  },
+  {
+    "id": "b6_wish_17",
+    "type": "micro_dialogue",
+    "topics": ["wish_if_only"],
+    "level": "B2",
+    "vibe": "university",
+    "contextLabel": "Чат одногруппников после сложного зачёта",
+    "incomingMessage": "That quiz was brutal. Did you at least review chapter 4?",
+    "taskHintRu": "Ответьте с помощью I wish или If only, выразив сожаление о прошлом (что не повторили/не выспались).",
+    "sampleAnswers": [
+      "Nope, I wish I'd actually read chapter 4 instead of skimming the summary.",
+      "If only I had studied the formulas last night instead of watching YouTube!"
+    ]
+  },
+  {
+    "id": "b6_wish_18",
+    "type": "micro_dialogue",
+    "topics": ["wish_if_only"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "contextLabel": "Жалоба другу в мессенджере",
+    "incomingMessage": "My upstairs neighbor has been drilling walls since 8 a.m. on a Sunday.",
+    "taskHintRu": "Поддержите друга или прокомментируйте ситуацию с помощью I wish + would или Past Simple.",
+    "sampleAnswers": [
+      "Ugh, I'd lose my mind. I wish people would wait until noon on weekends!",
+      "That's the worst. I wish apartments had better soundproofing."
+    ]
+  }
+]

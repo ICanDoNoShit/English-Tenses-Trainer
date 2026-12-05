@@ -1,0 +1,1000 @@
+[
+  {
+    "id": "b4_fs_01",
+    "type": "mc",
+    "topics": ["future_simple"],
+    "level": "B1",
+    "vibe": "discord",
+    "prompt": "Hold on, my mic is muted. Give me a second and I ___ it right now.",
+    "options": ["will fix", "am fixing", "fix", "will be fixing"],
+    "correctIndex": 0,
+    "correctExplanation": "Спонтанное решение, принятое прямо в момент речи (увидел проблему и сразу решил её исправить) — используется Future Simple (will fix).",
+    "optionExplanations": {
+      "0": "Верно: спонтанное решение в момент разговора (right now) требует will + V1.",
+      "1": "Present Continuous здесь не подходит, так как это не заранее запланированная встреча или договорённость, а мгновенная реакция.",
+      "2": "Present Simple используется для расписаний и регулярных действий, а не для спонтанного обещания.",
+      "3": "Future Continuous описывает процесс в конкретный момент будущего, а здесь важно само быстрое действие-решение."
+    }
+  },
+  {
+    "id": "b4_fs_02",
+    "type": "mc",
+    "topics": ["future_simple"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "I'm sure the devs ___ this game-breaking bug in the next hotfix.",
+    "options": ["have patched", "will patch", "patch", "are patching"],
+    "correctIndex": 1,
+    "correctExplanation": "После выражений личного мнения и уверенности (I'm sure, I think, I bet) о будущем обычно используется Future Simple (will patch).",
+    "optionExplanations": {
+      "0": "Present Perfect относится к уже свершившемуся к настоящему моменту действию, а здесь речь о следующем хотфиксе (in the next hotfix).",
+      "1": "Верно: личное мнение или прогноз без прямых доказательств (I'm sure) выражается через Future Simple.",
+      "2": "Present Simple не выражает личный прогноз о действии разработчиков.",
+      "3": "Present Continuous обозначает личную договорённость, а не мнение говорящего о чужих действиях."
+    }
+  },
+  {
+    "id": "b4_fs_03",
+    "type": "mc",
+    "topics": ["future_simple"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "Don't worry about the thumbnail — I promise I ___ it before you go live.",
+    "options": ["will finish", "am finishing", "finish", "will be finishing"],
+    "correctIndex": 0,
+    "correctExplanation": "Обещания (I promise) в английском языке передаются с помощью Future Simple (will finish).",
+    "optionExplanations": {
+      "0": "Верно: обещание (I promise) — классический случай употребления Future Simple.",
+      "1": "Present Continuous не используется для обещаний, это форма для запланированных встреч.",
+      "2": "Present Simple не подходит для разового обещания на будущее.",
+      "3": "Future Continuous означает, что действие будет в процессе, а обещание требует результата до начала стрима (before you go live)."
+    }
+  },
+  {
+    "id": "b4_fs_04",
+    "type": "mc",
+    "topics": ["future_simple"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "This old laptop ___ another heavy render; it's already overheating.",
+    "options": ["isn't surviving", "doesn't survive", "won't survive", "won't be surviving"],
+    "correctIndex": 2,
+    "correctExplanation": "Для прогноза-предупреждения и оценки возможностей (особенно в значении «не выдержит / не переживёт») используется Future Simple в отрицательной форме (won't survive).",
+    "optionExplanations": {
+      "0": "Present Continuous не используется для прогнозов о том, выдержит ли техника нагрузку.",
+      "1": "Present Simple звучит как общий факт «вообще никогда», а здесь речь о конкретном следующем рендере.",
+      "2": "Верно: прогноз результата («не переживёт ещё один тяжёлый рендер») выражается через won't + V1.",
+      "3": "Future Continuous здесь неуместен, так как речь о факте/результате, а не о процессе в заданный момент."
+    }
+  },
+  {
+    "id": "b4_fs_05",
+    "type": "mc",
+    "topics": ["future_simple"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "___ me the lecture slides once the professor uploads them?",
+    "options": ["Are you sending", "Will you send", "Do you send", "Will you be sending"],
+    "correctIndex": 1,
+    "correctExplanation": "Вежливая просьба что-то сделать в будущем (Will you...?) строится с помощью Future Simple.",
+    "optionExplanations": {
+      "0": "Are you sending спрашивает о заранее принятом плане, а не выражает просьбу.",
+      "1": "Верно: конструкция Will you + V1...? — стандартный способ попросить о чём-то в будущем.",
+      "2": "Do you send спрашивает о регулярной привычке.",
+      "3": "Will you be sending? — это деликатный вопрос о планах, чтобы не показаться навязчивым, но с once the professor uploads them нужна прямая просьба о конкретном действии."
+    }
+  },
+  {
+    "id": "b4_fs_06",
+    "type": "cloze",
+    "topics": ["future_simple"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "Wait, you forgot your charger? No problem, I ___ (lend) you mine.",
+    "acceptedAnswers": ["'ll lend", "will lend"],
+    "explanation": "Спонтанное предложение помощи в момент разговора передаётся через Future Simple (will lend / 'll lend)."
+  },
+  {
+    "id": "b4_fs_07",
+    "type": "cloze",
+    "topics": ["future_simple"],
+    "level": "B1",
+    "vibe": "anime",
+    "prompt": "I don't think this anime ___ (get) a second season anytime soon.",
+    "acceptedAnswers": ["will get", "'ll get"],
+    "explanation": "После I don't think для прогноза о будущем используется Future Simple (will get). Отрицание уже есть в первой части предложения."
+  },
+  {
+    "id": "b4_fs_08",
+    "type": "cloze",
+    "topics": ["future_simple"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "If we rush mid without smokes, we ___ (not / win) this round.",
+    "acceptedAnswers": ["won't win", "will not win"],
+    "explanation": "В главном предложении условного предложения 1-го типа (First Conditional) для результата в будущем используется Future Simple (won't win / will not win)."
+  },
+  {
+    "id": "b4_fs_09",
+    "type": "cloze",
+    "topics": ["future_simple"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "I'm exhausted from the flight, so I ___ (probably / crash) as soon as we reach the hotel.",
+    "acceptedAnswers": ["'ll probably crash", "will probably crash"],
+    "explanation": "Наречие вероятности probably обычно ставится между will ('ll) и основным глаголом: 'll probably crash / will probably crash."
+  },
+  {
+    "id": "b4_fs_10",
+    "type": "cloze",
+    "topics": ["future_simple"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "Trust me, she ___ (not / leak) the beta build — she signed a strict NDA.",
+    "acceptedAnswers": ["won't leak", "will not leak"],
+    "explanation": "Уверенное заверение о будущем поведении человека (Trust me) выражается через Future Simple (won't leak / will not leak)."
+  },
+  {
+    "id": "b4_fs_11",
+    "type": "translation",
+    "topics": ["future_simple"],
+    "level": "B1",
+    "vibe": "discord",
+    "ru": "Я сейчас скину тебе ссылку в Discord.",
+    "referenceAnswers": [
+      "I'll send you the link on Discord.",
+      "I will send you the link on Discord.",
+      "I'll drop you the link on Discord.",
+      "I'll send you the link in Discord."
+    ],
+    "tenseLogicHint": "Спонтанное решение, принятое прямо в момент речи: используйте Future Simple (I'll / I will + глагол)."
+  },
+  {
+    "id": "b4_fs_12",
+    "type": "translation",
+    "topics": ["future_simple"],
+    "level": "B1",
+    "vibe": "youtube",
+    "ru": "Думаю, это видео наберёт миллион просмотров.",
+    "referenceAnswers": [
+      "I think this video will get a million views.",
+      "I think this video will reach a million views.",
+      "I think that this video will get a million views."
+    ],
+    "tenseLogicHint": "Личное мнение о будущем без опоры на факты («Думаю...»): используйте I think + will + глагол."
+  },
+  {
+    "id": "b4_fs_13",
+    "type": "translation",
+    "topics": ["future_simple"],
+    "level": "B2",
+    "vibe": "university",
+    "ru": "Обещаю, я не буду откладывать этот проект на последний день.",
+    "referenceAnswers": [
+      "I promise I won't put off this project until the last day.",
+      "I promise I will not put off this project until the last day.",
+      "I promise I won't leave this project until the last day."
+    ],
+    "tenseLogicHint": "Обещание выражается через Future Simple: I promise + I won't / will not + глагол."
+  },
+  {
+    "id": "b4_fs_14",
+    "type": "translation",
+    "topics": ["future_simple"],
+    "level": "C1",
+    "vibe": "gaming",
+    "ru": "Без нормального хилера наша команда не продержится в этом рейде и пяти минут.",
+    "referenceAnswers": [
+      "Without a proper healer, our team won't last five minutes in this raid.",
+      "Without a decent healer, our team will not last five minutes in this raid.",
+      "Without a good healer, our team won't survive five minutes in this raid."
+    ],
+    "tenseLogicHint": "Прогноз-уверенность о будущем результате при определённом условии: используйте won't / will not + глагол."
+  },
+  {
+    "id": "b4_fs_15",
+    "type": "rewriting",
+    "topics": ["future_simple"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "sourceSentence": "I've just decided to order ramen instead of cooking.",
+    "instruction": "Перепишите предложение в Future Simple, чтобы показать спонтанное решение.",
+    "referenceAnswers": [
+      "I'll order ramen instead of cooking.",
+      "I will order ramen instead of cooking."
+    ],
+    "explanation": "Для выражения спонтанного решения замените вводную конструкцию I've just decided на Future Simple: I'll order / I will order."
+  },
+  {
+    "id": "b4_fs_16",
+    "type": "rewriting",
+    "topics": ["future_simple"],
+    "level": "B2",
+    "vibe": "tech",
+    "sourceSentence": "I'm offering to check your code for bugs after lunch.",
+    "instruction": "Переформулируйте предложение в Future Simple как предложение помощи.",
+    "referenceAnswers": [
+      "I'll check your code for bugs after lunch.",
+      "I will check your code for bugs after lunch."
+    ],
+    "explanation": "Предложение помощи в будущем естественно звучит через Future Simple: I'll check / I will check."
+  },
+  {
+    "id": "b4_fs_17",
+    "type": "micro_dialogue",
+    "topics": ["future_simple"],
+    "level": "B1",
+    "vibe": "discord",
+    "contextLabel": "Чат в Discord перед каткой",
+    "incomingMessage": "Yo, my game just crashed on the loading screen. Can you guys wait two minutes?",
+    "taskHintRu": "Ответьте другу, пообещав подождать или предложив не начинать без него, используя Future Simple.",
+    "sampleAnswers": [
+      "Sure, we'll wait for you. Take your time!",
+      "No worries, I won't queue up until you're back.",
+      "Yeah, we'll hold on for a couple of minutes."
+    ]
+  },
+  {
+    "id": "b4_fs_18",
+    "type": "micro_dialogue",
+    "topics": ["future_simple"],
+    "level": "B2",
+    "vibe": "university",
+    "contextLabel": "Переписка с одногруппником",
+    "incomingMessage": "I totally missed today's seminar. Do you think the prof will post the notes?",
+    "taskHintRu": "Выскажите предположение о преподавателе и предложите прислать свои заметки, используя Future Simple.",
+    "sampleAnswers": [
+      "I'm not sure he'll post them, so I'll send you my notes tonight.",
+      "I think he'll upload them tomorrow, but I'll share mine with you anyway.",
+      "He probably won't, so I'll take a photo of my notebook and send it."
+    ]
+  },
+  {
+    "id": "b4_gt_01",
+    "type": "mc",
+    "topics": ["future_going_to"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "I've already bought a new mic and a ring light — I ___ a tech channel next month.",
+    "options": ["will start", "am going to start", "start", "will be starting"],
+    "correctIndex": 1,
+    "correctExplanation": "Человек уже всё купил и принял решение заранее — это сформированное намерение (prior plan), поэтому используется be going to.",
+    "optionExplanations": {
+      "0": "Will используется для спонтанных решений, а здесь подготовка уже идёт (already bought).",
+      "1": "Верно: заранее обдуманный план и намерение (am going to start).",
+      "2": "Present Simple не используется для личных планов запуска канала.",
+      "3": "Future Continuous делает акцент на процессе в конкретный момент, а здесь речь о намерении запустить проект."
+    }
+  },
+  {
+    "id": "b4_gt_02",
+    "type": "mc",
+    "topics": ["future_going_to"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "Look at his health bar and zero mana — he ___ that boss fight.",
+    "options": ["isn't going to survive", "won't survive", "doesn't survive", "isn't surviving"],
+    "correctIndex": 0,
+    "correctExplanation": "Прогноз, основанный на очевидных признаках в настоящем (Look at his health bar and zero mana), требует конструкции be going to.",
+    "optionExplanations": {
+      "0": "Верно: видимые прямо сейчас доказательства неизбежного исхода требуют isn't going to survive.",
+      "1": "Won't используется для общего мнения без прямой опоры на видимые факты.",
+      "2": "Present Simple описывает регулярные события, а не конкретный текущий бой.",
+      "3": "Present Continuous не выражает прогноз по внешним признакам."
+    }
+  },
+  {
+    "id": "b4_gt_03",
+    "type": "mc",
+    "topics": ["future_going_to"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "We checked the forecast and booked the Airbnb; we ___ a week in Lisbon this autumn.",
+    "options": ["will spend", "are going to spend", "spend", "will be spending"],
+    "correctIndex": 1,
+    "correctExplanation": "Заранее принятое решение и намерение на отпуск (checked... booked...) передаётся через are going to spend.",
+    "optionExplanations": {
+      "0": "Will не подходит, так как решение не спонтанное, а уже подкреплённое бронью.",
+      "1": "Верно: чёткий заранее принятый план на осень (are going to spend).",
+      "2": "Present Simple здесь не используется, это не расписание транспорта.",
+      "3": "Future Continuous здесь лишний, нет акцента на конкретном моменте процесса."
+    }
+  },
+  {
+    "id": "b4_gt_04",
+    "type": "mc",
+    "topics": ["future_going_to"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "The server CPU is at 99% and the memory is full — it ___ any second now!",
+    "options": ["crashes", "will crash", "is going to crash", "will be crashing"],
+    "correctIndex": 2,
+    "correctExplanation": "Когда что-то вот-вот случится и мы видим явные признаки этого прямо сейчас (CPU at 99%, memory is full), используется be going to.",
+    "optionExplanations": {
+      "0": "Present Simple не передаёт неизбежное разовое событие в ближайшие секунды.",
+      "1": "Will звучит как отвлечённое предположение, а не реакция на конкретные показатели на экране.",
+      "2": "Верно: очевидный признак неизбежного сбоя прямо сейчас (is going to crash).",
+      "3": "Future Continuous не используется для мгновенного события вроде сбоя (crash)."
+    }
+  },
+  {
+    "id": "b4_gt_05",
+    "type": "mc",
+    "topics": ["future_going_to"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "___ your thesis topic before the semester ends, or are you sticking with AI ethics?",
+    "options": ["Will you change", "Are you going to change", "Do you change", "Will you be changing"],
+    "correctIndex": 1,
+    "correctExplanation": "Вопрос о намерениях и планах собеседника («собираешься ли ты менять... или остаёшься с...») строится через Are you going to...?",
+    "optionExplanations": {
+      "0": "Will you change звучит как просьба «поменяй, пожалуйста», а не вопрос о намерении.",
+      "1": "Верно: вопрос о сформированном решении/намерении (Are you going to change).",
+      "2": "Do you change спрашивает о регулярном действии.",
+      "3": "Will you be changing в паре с or are you sticking звучит менее естественно, чем прямое сравнение планов через going to."
+    }
+  },
+  {
+    "id": "b4_gt_06",
+    "type": "cloze",
+    "topics": ["future_going_to"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "I've saved enough money, so I ___ (upgrade) my GPU this weekend.",
+    "acceptedAnswers": ["'m going to upgrade", "am going to upgrade"],
+    "explanation": "Заранее запланированное намерение, к которому человек уже подготовился (saved enough money), требует be going to: 'm going to upgrade / am going to upgrade."
+  },
+  {
+    "id": "b4_gt_07",
+    "type": "cloze",
+    "topics": ["future_going_to"],
+    "level": "B1",
+    "vibe": "anime",
+    "prompt": "Watch out! Your coffee mug ___ (fall) off the desk!",
+    "acceptedAnswers": ["is going to fall", "'s going to fall"],
+    "explanation": "Когда мы видим, что событие неизбежно произойдёт через секунду (Watch out!), используется be going to: is going to fall / 's going to fall."
+  },
+  {
+    "id": "b4_gt_08",
+    "type": "cloze",
+    "topics": ["future_going_to"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "They ___ (not / nerf) that character yet; the patch notes aren't even drafted.",
+    "acceptedAnswers": ["aren't going to nerf", "are not going to nerf", "'re not going to nerf"],
+    "explanation": "Вывод о ближайших планах на основе фактов (the patch notes aren't even drafted) передаётся через отрицательную форму be going to."
+  },
+  {
+    "id": "b4_gt_09",
+    "type": "cloze",
+    "topics": ["future_going_to"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "Wait, ___ you ___ (really / delete) your whole VOD archive?",
+    "acceptedAnswers": ["are you really going to delete", "are / really going to delete"],
+    "explanation": "В вопросах с be going to порядок слов: Are + подлежащее + (really) + going to + глагол. Принимается как полный вопрос, так и заполнение двух пропусков."
+  },
+  {
+    "id": "b4_gt_10",
+    "type": "cloze",
+    "topics": ["future_going_to"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "With all these layoffs in the studio, the sequel ___ (obviously / get) delayed.",
+    "acceptedAnswers": ["is obviously going to get", "'s obviously going to get"],
+    "explanation": "Очевидный прогноз, основанный на текущей ситуации в студии (all these layoffs), строится с be going to: is obviously going to get."
+  },
+  {
+    "id": "b4_gt_11",
+    "type": "translation",
+    "topics": ["future_going_to"],
+    "level": "B1",
+    "vibe": "anime",
+    "ru": "Мы с друзьями собираемся пересмотреть все фильмы Миядзаки на этих выходных.",
+    "referenceAnswers": [
+      "My friends and I are going to rewatch all Miyazaki movies this weekend.",
+      "My friends and I are going to rewatch all of Miyazaki's movies this weekend.",
+      "My friends and I are going to binge-watch all Miyazaki films this weekend."
+    ],
+    "tenseLogicHint": "Заранее принятое намерение («собираемся») — используйте конструкцию be going to."
+  },
+  {
+    "id": "b4_gt_12",
+    "type": "translation",
+    "topics": ["future_going_to"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "ru": "Посмотри на эти чёрные тучи — сейчас точно пойдёт дождь.",
+    "referenceAnswers": [
+      "Look at those dark clouds — it's definitely going to rain.",
+      "Look at these black clouds — it is definitely going to rain.",
+      "Look at those dark clouds — it's going to rain for sure."
+    ],
+    "tenseLogicHint": "Прогноз по очевидным признакам прямо перед глазами («Посмотри на тучи») требует be going to."
+  },
+  {
+    "id": "b4_gt_13",
+    "type": "translation",
+    "topics": ["future_going_to"],
+    "level": "B2",
+    "vibe": "university",
+    "ru": "Я не собираюсь зубрить всю ночь перед экзаменом.",
+    "referenceAnswers": [
+      "I'm not going to cram all night before the exam.",
+      "I am not going to cram all night before the exam.",
+      "I'm not going to pull an all-nighter studying before the exam."
+    ],
+    "tenseLogicHint": "Твёрдое намерение отказаться от действия («не собираюсь») выражается через I'm not going to + глагол."
+  },
+  {
+    "id": "b4_gt_14",
+    "type": "translation",
+    "topics": ["future_going_to"],
+    "level": "C1",
+    "vibe": "tech",
+    "ru": "Судя по утечкам, новый смартфон будет стоить дороже, чем ожидалось.",
+    "referenceAnswers": [
+      "Judging by the leaks, the new smartphone is going to cost more than expected.",
+      "Based on the leaks, the new phone is going to be more expensive than expected."
+    ],
+    "tenseLogicHint": "Прогноз, опирающийся на конкретные данные/утечки в настоящем, передаётся через be going to."
+  },
+  {
+    "id": "b4_gt_15",
+    "type": "rewriting",
+    "topics": ["future_going_to"],
+    "level": "B1",
+    "vibe": "youtube",
+    "sourceSentence": "My plan is to edit the vlog tonight.",
+    "instruction": "Перепишите предложение, используя конструкцию be going to.",
+    "referenceAnswers": [
+      "I'm going to edit the vlog tonight.",
+      "I am going to edit the vlog tonight."
+    ],
+    "explanation": "Фраза My plan is to... заменяется на конструкцию намерения be going to: I'm going to edit."
+  },
+  {
+    "id": "b4_gt_16",
+    "type": "rewriting",
+    "topics": ["future_going_to"],
+    "level": "B2",
+    "vibe": "gaming",
+    "sourceSentence": "From the way their jungler is playing, it's obvious they will lose the match.",
+    "instruction": "Перепишите предложение с be going to, чтобы подчеркнуть прогноз по видимым признакам.",
+    "referenceAnswers": [
+      "From the way their jungler is playing, they're going to lose the match.",
+      "From the way their jungler is playing, they are going to lose the match."
+    ],
+    "explanation": "Когда вывод основан на том, что происходит прямо сейчас (From the way... is playing), вместо it's obvious they will естественно использовать they're going to lose."
+  },
+  {
+    "id": "b4_gt_17",
+    "type": "micro_dialogue",
+    "topics": ["future_going_to"],
+    "level": "B1",
+    "vibe": "travel",
+    "contextLabel": "Сообщение от друга в Telegram",
+    "incomingMessage": "Hey, what are your plans for the summer break? Staying in town?",
+    "taskHintRu": "Расскажите о своих планах и намерениях на лето, используя конструкцию be going to.",
+    "sampleAnswers": [
+      "No, I'm going to visit my cousin in Berlin for two weeks.",
+      "Yeah, I'm going to stay here and take an intensive coding course.",
+      "I'm going to travel around Georgia with a couple of friends."
+    ]
+  },
+  {
+    "id": "b4_gt_18",
+    "type": "micro_dialogue",
+    "topics": ["future_going_to"],
+    "level": "B2",
+    "vibe": "tech",
+    "contextLabel": "Рабочий чат команды",
+    "incomingMessage": "Did you see the user feedback on the new dashboard? Half the buttons are cut off on mobile.",
+    "taskHintRu": "Ответьте коллеге о вашем намерении исправить это или о неизбежных последствиях, используя be going to.",
+    "sampleAnswers": [
+      "Yeah, I saw it. I'm going to fix the mobile layout right after standup.",
+      "Oof, users are definitely going to complain if we don't patch it today.",
+      "I'm going to roll back the CSS update until we test it properly."
+    ]
+  },
+  {
+    "id": "b4_fc_01",
+    "type": "mc",
+    "topics": ["future_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "Don't call me at 9 PM tonight — I ___ the tournament finals with my squad.",
+    "options": ["will stream", "will be streaming", "stream", "am going to stream"],
+    "correctIndex": 1,
+    "correctExplanation": "Действие будет находиться в самом разгаре в конкретный момент в будущем (at 9 PM tonight) — это Future Continuous (will be streaming).",
+    "optionExplanations": {
+      "0": "Future Simple обозначает факт или решение, а здесь важно, что в 21:00 действие уже будет идти (в процессе).",
+      "1": "Верно: процесс в точно указанный момент будущего (at 9 PM tonight) выражается через will be + V-ing.",
+      "2": "Present Simple не подходит для разового события сегодня вечером.",
+      "3": "Going to говорит о намерении в целом, а не о том, что в 21:00 ты будешь занят процессом."
+    }
+  },
+  {
+    "id": "b4_fc_02",
+    "type": "mc",
+    "topics": ["future_continuous"],
+    "level": "B1",
+    "vibe": "travel",
+    "prompt": "This time tomorrow, we ___ over the Alps on our way to Milan.",
+    "options": ["will fly", "fly", "will be flying", "are going to fly"],
+    "correctIndex": 2,
+    "correctExplanation": "Маркер «This time tomorrow» (в это же время завтра) указывает на действие в процессе в конкретный момент будущего — Future Continuous.",
+    "optionExplanations": {
+      "0": "Future Simple не передаёт ощущение процесса полёта в конкретную секунду завтрашнего дня.",
+      "1": "Present Simple здесь грамматически и логически неверен.",
+      "2": "Верно: классический маркер This time tomorrow требует will be flying.",
+      "3": "Be going to выражает намерение, а не картинку процесса «в это же время завтра»."
+    }
+  },
+  {
+    "id": "b4_fc_03",
+    "type": "mc",
+    "topics": ["future_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "___ the shared Figma file later today? I need to export some icons.",
+    "options": ["Will you be using", "Do you use", "Will you use", "Are you used to"],
+    "correctIndex": 0,
+    "correctExplanation": "Future Continuous часто используется для вежливого и ненавязчивого вопроса о планах собеседника, чтобы понять, не помешаем ли мы ему.",
+    "optionExplanations": {
+      "0": "Верно: вежливый вопрос о том, будет ли файл занят позже сегодня (Will you be using...?).",
+      "1": "Present Simple спрашивает о привычке вообще, а не о сегодняшнем дне.",
+      "2": "Will you use звучит либо как просьба/предложение, либо слишком резко по сравнению с деликатным Future Continuous.",
+      "3": "Are you used to означает «привык ли ты», что не имеет отношения к будущему времени."
+    }
+  },
+  {
+    "id": "b4_fc_04",
+    "type": "mc",
+    "topics": ["future_continuous"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "I ___ all Sunday afternoon, so please keep the noise down in the hallway.",
+    "options": ["will record", "will be recording", "record", "have recorded"],
+    "correctIndex": 1,
+    "correctExplanation": "Для длительного процесса, который займёт определённый период в будущем (all Sunday afternoon) и служит фоном для просьбы, используется Future Continuous.",
+    "optionExplanations": {
+      "0": "Future Simple не подчёркивает длительность процесса на протяжении всего дня.",
+      "1": "Верно: длительное действие-процесс в заданный отрезок будущего (all Sunday afternoon).",
+      "2": "Present Simple не подходит для конкретного ближайшего воскресенья.",
+      "3": "Present Perfect относится к прошлому опыту, а не к будущему воскресенью."
+    }
+  },
+  {
+    "id": "b4_fc_05",
+    "type": "mc",
+    "topics": ["future_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "In five years, most junior devs ___ AI copilots as naturally as we use search engines today.",
+    "options": ["use", "will be using", "are going to use", "used"],
+    "correctIndex": 1,
+    "correctExplanation": "Future Continuous также используется для описания обычных, ожидаемых процессов и трендов, которые будут происходить как само собой разумеющееся в будущем (In five years...).",
+    "optionExplanations": {
+      "0": "Present Simple не передаёт прогноз на пять лет вперёд.",
+      "1": "Верно: прогнозируемая регулярная практика в будущем (will be using).",
+      "2": "Going to говорит о чьём-то конкретном намерении, а здесь речь о естественном развитии индустрии.",
+      "3": "Past Simple относится к прошлому."
+    }
+  },
+  {
+    "id": "b4_fc_06",
+    "type": "cloze",
+    "topics": ["future_continuous"],
+    "level": "B1",
+    "vibe": "discord",
+    "prompt": "At 8 PM sharp, I ___ (stream) the new DLC, so hop into voice chat!",
+    "acceptedAnswers": ["'ll be streaming", "will be streaming"],
+    "explanation": "Конкретный момент в будущем (At 8 PM sharp) требует Future Continuous: 'll be streaming / will be streaming."
+  },
+  {
+    "id": "b4_fc_07",
+    "type": "cloze",
+    "topics": ["future_continuous"],
+    "level": "B1",
+    "vibe": "anime",
+    "prompt": "This time next week, we ___ (watch) the season finale together in Tokyo.",
+    "acceptedAnswers": ["'ll be watching", "will be watching"],
+    "explanation": "Выражение This time next week указывает на действие в процессе в конкретный момент будущего — Future Continuous ('ll be watching / will be watching)."
+  },
+  {
+    "id": "b4_fc_08",
+    "type": "cloze",
+    "topics": ["future_continuous"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "Don't worry about waking me up at 7 AM — I ___ (not / sleep) anyway.",
+    "acceptedAnswers": ["won't be sleeping", "will not be sleeping"],
+    "explanation": "Отрицательная форма Future Continuous показывает, что в указанный момент (at 7 AM) действие не будет происходить: won't be sleeping / will not be sleeping."
+  },
+  {
+    "id": "b4_fc_09",
+    "type": "cloze",
+    "topics": ["future_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "___ you ___ (pass) by the IT helpdesk on your way back from lunch?",
+    "acceptedAnswers": ["will you be passing", "will / be passing"],
+    "explanation": "Вежливый вопрос о том, будет ли действие происходить по пути/в ходе обычных планов: Will you be passing...?"
+  },
+  {
+    "id": "b4_fc_10",
+    "type": "cloze",
+    "topics": ["future_continuous"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "While you're relaxing at the beach, I ___ (still / write) my dissertation.",
+    "acceptedAnswers": ["'ll still be writing", "will still be writing"],
+    "explanation": "Два параллельных длительных процесса в будущем (While you're relaxing..., I'll still be writing...) требуют Future Continuous в главной части."
+  },
+  {
+    "id": "b4_fc_11",
+    "type": "translation",
+    "topics": ["future_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "ru": "Завтра в это же время мы уже будем играть в новый патч.",
+    "referenceAnswers": [
+      "This time tomorrow, we'll already be playing the new patch.",
+      "This time tomorrow, we will already be playing the new patch.",
+      "At this time tomorrow, we'll already be playing the new patch."
+    ],
+    "tenseLogicHint": "Маркер «Завтра в это же время» (This time tomorrow) указывает на процесс в конкретный момент будущего — используйте Future Continuous."
+  },
+  {
+    "id": "b4_fc_12",
+    "type": "translation",
+    "topics": ["future_continuous"],
+    "level": "B1",
+    "vibe": "travel",
+    "ru": "В восемь вечера я всё ещё буду ехать в поезде.",
+    "referenceAnswers": [
+      "At 8 PM, I'll still be riding the train.",
+      "At 8 PM, I will still be riding the train.",
+      "At eight in the evening, I'll still be travelling by train."
+    ],
+    "tenseLogicHint": "Процесс, который будет продолжаться в указанный час (At 8 PM), передаётся через Future Continuous (will still be + V-ing)."
+  },
+  {
+    "id": "b4_fc_13",
+    "type": "translation",
+    "topics": ["future_continuous"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "ru": "Ты будешь пользоваться ноутбуком сегодня вечером? Мне нужно смонтировать ролик.",
+    "referenceAnswers": [
+      "Will you be using the laptop tonight? I need to edit a video.",
+      "Will you be using your laptop this evening? I need to edit a clip."
+    ],
+    "tenseLogicHint": "Вежливый вопрос о чужих планах, чтобы узнать, свободен ли предмет, строится в Future Continuous: Will you be using...?"
+  },
+  {
+    "id": "b4_fc_14",
+    "type": "translation",
+    "topics": ["future_continuous"],
+    "level": "C1",
+    "vibe": "youtube",
+    "ru": "Пока другие отдыхают на каникулах, наша команда будет снимать контент на месяц вперёд.",
+    "referenceAnswers": [
+      "While others are relaxing over the break, our team will be filming a month's worth of content.",
+      "While everyone else is relaxing on vacation, our team will be shooting content for a whole month ahead."
+    ],
+    "tenseLogicHint": "Длительное действие в будущем на фоне другого действия (While...) выражается через Future Continuous (will be + V-ing)."
+  },
+  {
+    "id": "b4_fc_15",
+    "type": "rewriting",
+    "topics": ["future_continuous"],
+    "level": "B1",
+    "vibe": "university",
+    "sourceSentence": "I'll be in the middle of my coding lab at 3 PM tomorrow.",
+    "instruction": "Перепишите предложение с глаголом code в Future Continuous.",
+    "referenceAnswers": [
+      "I'll be coding in my lab at 3 PM tomorrow.",
+      "I will be coding in the lab at 3 PM tomorrow."
+    ],
+    "explanation": "Фраза I'll be in the middle of... легко заменяется на Future Continuous (I'll be coding), который сам по себе означает «быть в процессе чего-то в заданный момент»."
+  },
+  {
+    "id": "b4_fc_16",
+    "type": "rewriting",
+    "topics": ["future_continuous"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "sourceSentence": "Do you plan to go to the supermarket later? Could you grab some oat milk?",
+    "instruction": "Замените первый вопрос на более вежливый вопрос о планах в Future Continuous.",
+    "referenceAnswers": [
+      "Will you be going to the supermarket later? Could you grab some oat milk?",
+      "Will you be heading to the supermarket later? Could you grab some oat milk?"
+    ],
+    "explanation": "Вопрос Will you be going...? звучит мягче и естественнее, когда мы хотим попутно о чём-то попросить."
+  },
+  {
+    "id": "b4_fc_17",
+    "type": "micro_dialogue",
+    "topics": ["future_continuous"],
+    "level": "B1",
+    "vibe": "discord",
+    "contextLabel": "Сообщение в групповом чате",
+    "incomingMessage": "Hey, can we hop on a call at 6 PM to discuss the group presentation?",
+    "taskHintRu": "Вежливо откажите или согласитесь, объяснив, что именно вы будете делать ровно в 18:00, используя Future Continuous.",
+    "sampleAnswers": [
+      "Sorry, at 6 PM I'll be commuting home from uni. Can we do 7?",
+      "I'll be eating dinner at 6, so let's call at 6:30!",
+      "At 6 PM I'll actually be sitting at my desk anyway, so yeah, let's call."
+    ]
+  },
+  {
+    "id": "b4_fc_18",
+    "type": "micro_dialogue",
+    "topics": ["future_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "contextLabel": "Чат с тиммейтом перед релизом",
+    "incomingMessage": "I'm heading out to grab coffee. Need anything from the café downstairs?",
+    "taskHintRu": "Уточните, будет ли он проходить мимо чего-то или где он будет через 10 минут, используя Future Continuous.",
+    "sampleAnswers": [
+      "Will you be passing by the bakery next door? Grab me a croissant if you are!",
+      "No thanks, I'll be wrapping up the tests while you're gone.",
+      "Wait, will you be coming right back to the office, or working from there?"
+    ]
+  },
+  {
+    "id": "b4_mix_01",
+    "type": "mc",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "Oh no, I spilled soda on my keyboard! Wait, I ___ a towel right now.",
+    "options": ["am going to grab", "will grab", "will be grabbing", "grab"],
+    "correctIndex": 1,
+    "correctExplanation": "Мгновенная реакция на неожиданную ситуацию (spilled soda -> right now) требует Future Simple (will grab).",
+    "optionExplanations": {
+      "0": "Going to используется для заранее продуманных планов, а здесь реакция сиюминутная.",
+      "1": "Верно: спонтанное решение в момент речи — will grab.",
+      "2": "Future Continuous описывает процесс в заданный момент будущего, а не быстрое решение.",
+      "3": "Present Simple не используется для спонтанных действий."
+    }
+  },
+  {
+    "id": "b4_mix_02",
+    "type": "mc",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "I've already written the script and booked the studio — I ___ the documentary next Monday.",
+    "options": ["will film", "am going to film", "will be filming", "film"],
+    "correctIndex": 1,
+    "correctExplanation": "Наличие предварительной подготовки (already written... booked...) ясно указывает на заранее принятый план — be going to.",
+    "optionExplanations": {
+      "0": "Will не подходит, так как решение было принято давно, о чём говорит подготовка.",
+      "1": "Верно: заранее сформированный план и намерение (am going to film).",
+      "2": "Здесь не указан конкретный час процесса (например, at 3 PM), речь о самом факте плана на понедельник.",
+      "3": "Present Simple не используется для личных планов съёмок."
+    }
+  },
+  {
+    "id": "b4_mix_03",
+    "type": "mc",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "Don't text me between 7 and 9 PM — I ___ ranked matches with my duo.",
+    "options": ["will play", "am going to play", "will be playing", "play"],
+    "correctIndex": 2,
+    "correctExplanation": "Указан точный будущий промежуток времени (between 7 and 9 PM), в течение которого действие будет в процессе — это Future Continuous.",
+    "optionExplanations": {
+      "0": "Future Simple не передаёт длительный процесс на отрезке времени.",
+      "1": "Going to фокусируется на намерении, а не на том, что в 7–9 вечера человек будет занят процессом игры.",
+      "2": "Верно: действие в процессе в заданный интервал будущего (will be playing).",
+      "3": "Present Simple не подходит для разового плана на сегодняшний вечер."
+    }
+  },
+  {
+    "id": "b4_mix_04",
+    "type": "mc",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "Look at that 15 GB update queue on slow Wi-Fi — it ___ at least two hours to download.",
+    "options": ["is going to take", "will be taking", "takes", "is taking"],
+    "correctIndex": 0,
+    "correctExplanation": "Прогноз на основе видимых прямо сейчас фактов (15 GB update queue on slow Wi-Fi) требует be going to.",
+    "optionExplanations": {
+      "0": "Верно: вывод из очевидных признаков перед глазами (is going to take).",
+      "1": "Глагол take в значении «занимать время» редко ставится в Continuous и здесь не нужен процесс в конкретный час.",
+      "2": "Present Simple не выражает прогноз для конкретной текущей загрузки.",
+      "3": "Present Continuous не используется для прогнозов по внешним признакам."
+    }
+  },
+  {
+    "id": "b4_mix_05",
+    "type": "mc",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "C1",
+    "vibe": "travel",
+    "prompt": "___ the car tomorrow afternoon? If not, could I borrow it to pick up my monitor?",
+    "options": ["Will you use", "Were you using", "Will you be using", "Do you use"],
+    "correctIndex": 2,
+    "correctExplanation": "Когда мы деликатно спрашиваем о чьих-то планах на будущее время, чтобы попросить об одолжении (If not, could I borrow it?), естественнее всего использовать Future Continuous.",
+    "optionExplanations": {
+      "0": "Will you use звучит слишком прямолинейно, как требование или просьба.",
+      "1": "Past Continuous относится к прошлому, а вопрос о завтрашнем дне (tomorrow afternoon).",
+      "2": "Верно: вежливый, ненавязчивый вопрос о планах собеседника (Will you be using...?).",
+      "3": "Present Simple спрашивает о привычке вообще, а не о завтрашнем дне."
+    }
+  },
+  {
+    "id": "b4_mix_06",
+    "type": "mc",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "C1",
+    "vibe": "anime",
+    "prompt": "I bet the studio ___ the manga ending completely — they always do.",
+    "options": ["will change", "will be changing", "is changing", "changes"],
+    "correctIndex": 0,
+    "correctExplanation": "После I bet (ставлю на то, что / уверен) для личного прогноза без прямых доказательств в настоящем используется Future Simple (will change).",
+    "optionExplanations": {
+      "0": "Верно: прогноз-мнение после I bet строится через Future Simple.",
+      "1": "Future Continuous здесь неуместен, так как важен сам факт изменения концовки, а не процесс в конкретный час.",
+      "2": "Present Continuous не используется для прогнозов о действиях сторонней студии.",
+      "3": "Present Simple описывает регулярные факты, а не прогноз на будущий сезон."
+    }
+  },
+  {
+    "id": "b4_mix_07",
+    "type": "cloze",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B1",
+    "vibe": "discord",
+    "prompt": "Someone's at the door — I ___ (get) it, stay on the call.",
+    "acceptedAnswers": ["'ll get", "will get"],
+    "explanation": "Спонтанное решение прямо в момент речи (кто-то у двери) — Future Simple ('ll get / will get)."
+  },
+  {
+    "id": "b4_mix_08",
+    "type": "cloze",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "I've already enrolled in the course, so I ___ (learn) Python this semester.",
+    "acceptedAnswers": ["'m going to learn", "am going to learn"],
+    "explanation": "Заранее принятое решение и сделанный шаг (already enrolled) требуют be going to: 'm going to learn / am going to learn."
+  },
+  {
+    "id": "b4_mix_09",
+    "type": "cloze",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "At midnight, we ___ (drive) through the mountains toward the border.",
+    "acceptedAnswers": ["'ll be driving", "will be driving"],
+    "explanation": "Действие в процессе в точный момент будущего (At midnight) — Future Continuous ('ll be driving / will be driving)."
+  },
+  {
+    "id": "b4_mix_10",
+    "type": "cloze",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "Look at the battery percentage — it's at 1%, so your phone ___ (die) in a second.",
+    "acceptedAnswers": ["is going to die", "'s going to die"],
+    "explanation": "Очевидный признак неизбежного события прямо сейчас (it's at 1%) требует be going to: is going to die / 's going to die."
+  },
+  {
+    "id": "b4_mix_11",
+    "type": "translation",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "ru": "Не волнуйся, я помогу тебе перенести коробки.",
+    "referenceAnswers": [
+      "Don't worry, I'll help you carry the boxes.",
+      "Don't worry, I will help you carry the boxes.",
+      "Don't worry, I'll help you move the boxes."
+    ],
+    "tenseLogicHint": "Спонтанное предложение помощи и утешение («Не волнуйся, я...») передаётся через Future Simple (will / 'll)."
+  },
+  {
+    "id": "b4_mix_12",
+    "type": "translation",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B2",
+    "vibe": "youtube",
+    "ru": "Мы уже купили камеру и собираемся снимать обзоры на гаджеты.",
+    "referenceAnswers": [
+      "We've already bought a camera and we're going to film gadget reviews.",
+      "We already bought a camera and we are going to shoot gadget reviews."
+    ],
+    "tenseLogicHint": "Заранее подготовленный план и намерение («собираемся») — используйте be going to."
+  },
+  {
+    "id": "b4_mix_13",
+    "type": "translation",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "ru": "Завтра в девять вечера я буду стримить финал турнира.",
+    "referenceAnswers": [
+      "Tomorrow at 9 PM, I'll be streaming the tournament finals.",
+      "At 9 PM tomorrow, I will be streaming the tournament final."
+    ],
+    "tenseLogicHint": "Действие в процессе в конкретный момент будущего («в девять вечера») — Future Continuous (will be + V-ing)."
+  },
+  {
+    "id": "b4_mix_14",
+    "type": "translation",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "ru": "Посмотри на эти ошибки в консоли — билд точно упадёт.",
+    "referenceAnswers": [
+      "Look at these errors in the console — the build is definitely going to fail.",
+      "Look at those errors in the console — the build is going to crash for sure."
+    ],
+    "tenseLogicHint": "Прогноз по видимым прямо сейчас доказательствам («Посмотри на эти ошибки») требует be going to."
+  },
+  {
+    "id": "b4_mix_15",
+    "type": "rewriting",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "sourceSentence": "I intend to clean up my desktop folders this weekend.",
+    "instruction": "Перепишите предложение, заменив intend to на подходящую форму будущего времени для выражения намерения.",
+    "referenceAnswers": [
+      "I'm going to clean up my desktop folders this weekend.",
+      "I am going to clean up my desktop folders this weekend."
+    ],
+    "explanation": "Заранее сформированное намерение (intend to) в разговорном английском передаётся через be going to."
+  },
+  {
+    "id": "b4_mix_16",
+    "type": "rewriting",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "C1",
+    "vibe": "university",
+    "sourceSentence": "At 10 AM tomorrow, my presentation will be in progress.",
+    "instruction": "Перепишите предложение с глаголом present, используя форму для процесса в конкретный момент будущего.",
+    "referenceAnswers": [
+      "At 10 AM tomorrow, I'll be presenting.",
+      "At 10 AM tomorrow, I will be presenting."
+    ],
+    "explanation": "Процесс, который будет идти в точно заданный момент будущего (At 10 AM tomorrow), выражается через Future Continuous: I'll be presenting."
+  },
+  {
+    "id": "b4_mix_17",
+    "type": "micro_dialogue",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B1",
+    "vibe": "discord",
+    "contextLabel": "Внезапная просьба в Discord",
+    "incomingMessage": "My headset just died mid-match! Does anyone have a spare mic or should we pause?",
+    "taskHintRu": "Отреагируйте спонтанным решением или обещанием (Future Simple), чтобы выручить тиммейта.",
+    "sampleAnswers": [
+      "Hold on, I'll pause the match for you right now.",
+      "Don't worry, I'll call out everything in text chat for you.",
+      "Wait a sec, I'll switch to pings so you don't miss anything."
+    ]
+  },
+  {
+    "id": "b4_mix_18",
+    "type": "micro_dialogue",
+    "topics": ["future_simple", "future_going_to", "future_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "contextLabel": "Переписка перед поездкой",
+    "incomingMessage": "I'm landing at 4 PM on Friday. What's your schedule like around then?",
+    "taskHintRu": "Расскажите, что вы будете делать ровно в 4 часа (Future Continuous) и какие у вас планы на вечер (be going to).",
+    "sampleAnswers": [
+      "At 4 PM I'll still be driving to the airport, and then we're going to grab ramen near your hotel.",
+      "I'll be finishing my shift at 4, so I'm going to meet you downtown at 5:30.",
+      "At 4 PM I'll be waiting at the arrivals gate — after that, we're going to check in and crash."
+    ]
+  }
+]

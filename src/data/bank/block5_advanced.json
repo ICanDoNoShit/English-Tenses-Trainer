@@ -1,0 +1,1044 @@
+[
+  {
+    "id": "b5_pp_01",
+    "type": "mc",
+    "topics": ["past_perfect"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "By the time I finally joined the Discord call, the squad ___ the raid without me.",
+    "options": ["already started", "had already started", "has already started", "was already starting"],
+    "correctIndex": 1,
+    "correctExplanation": "Действие (рейд начался) завершилось до другого момента в прошлом (я зашёл в звонок), поэтому нужен Past Perfect: had already started.",
+    "optionExplanations": {
+      "0": "Past Simple не подчёркивает, что рейд начался ещё до того, как ты зашёл, хотя в разговорной речи с already иногда встречается; здесь классический маркер By the time + Past Simple требует Past Perfect.",
+      "1": "Верно! Past Perfect показывает предпрошедшее действие, завершившееся до момента в прошлом.",
+      "2": "Present Perfect связывает действие с настоящим, а не с прошлым моментом joined.",
+      "3": "Past Continuous означает процесс в тот момент, а не завершённый к нему старт."
+    }
+  },
+  {
+    "id": "b5_pp_02",
+    "type": "mc",
+    "topics": ["past_perfect"],
+    "level": "B1",
+    "vibe": "tech",
+    "prompt": "Mia realized she ___ her laptop charger at the coworking space when she got home.",
+    "options": ["left", "had left", "was leaving", "would leave"],
+    "correctIndex": 1,
+    "correctExplanation": "Она оставила зарядку раньше, чем осознала это дома — предпрошедшее действие выражается через Past Perfect (had left).",
+    "optionExplanations": {
+      "0": "Past Simple описывает последовательные действия, а не взгляд назад на более раннее событие.",
+      "1": "Верно! Осознание (realized) произошло позже, а сама потеря зарядки (had left) — до этого.",
+      "2": "Past Continuous означает процесс оставления, что здесь нелогично.",
+      "3": "Would leave выражает будущее в прошлом или привычку, но не свершившийся ранее факт."
+    }
+  },
+  {
+    "id": "b5_pp_03",
+    "type": "mc",
+    "topics": ["past_perfect"],
+    "level": "B2",
+    "vibe": "anime",
+    "prompt": "I couldn't avoid spoilers on Twitter because half of my feed ___ the season finale before I woke up.",
+    "options": ["watched", "had watched", "were watching", "have watched"],
+    "correctIndex": 1,
+    "correctExplanation": "Лента посмотрела финал ещё до того, как ты проснулся (before I woke up), поэтому используется Past Perfect: had watched.",
+    "optionExplanations": {
+      "0": "Past Simple не передаёт чёткого предшествования действию woke up.",
+      "1": "Верно! Past Perfect фиксирует действие, завершившееся до другого события в прошлом.",
+      "2": "Past Continuous описывает процесс в момент пробуждения, а спойлеры уже были в ленте после просмотра.",
+      "3": "Present Perfect не сочетается с привязкой к прошлому моменту woke up."
+    }
+  },
+  {
+    "id": "b5_pp_04",
+    "type": "mc",
+    "topics": ["past_perfect"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "We had to book a hostel at midnight because our original Airbnb host ___ our reservation without warning.",
+    "options": ["canceled", "had canceled", "was canceling", "has canceled"],
+    "correctIndex": 1,
+    "correctExplanation": "Хозяин отменил бронь ещё до того, как им пришлось искать хостел в полночь — причина в предпрошедшем времени (Past Perfect).",
+    "optionExplanations": {
+      "0": "Past Simple сглаживает временную перспективу и не показывает причину как уже свершившееся ранее событие.",
+      "1": "Верно! Past Perfect ясно показывает, что отмена произошла до необходимости бронировать хостел.",
+      "2": "Past Continuous означает незавершённый процесс, а бронь уже была отменена.",
+      "3": "Present Perfect привязан к настоящему моменту, а вся ситуация в прошлом."
+    }
+  },
+  {
+    "id": "b5_pp_05",
+    "type": "mc",
+    "topics": ["past_perfect"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "Never before ___ such a brutal algorithms exam, even after three semesters of coding.",
+    "options": ["I faced", "I had faced", "had I faced", "did I face"],
+    "correctIndex": 2,
+    "correctExplanation": "Отрицательное наречие Never before в начале предложения требует инверсии в Past Perfect: had + подлежащее + V3 (had I faced).",
+    "optionExplanations": {
+      "0": "Отсутствует и Past Perfect для опыта до того момента, и обязательная инверсия после Never before.",
+      "1": "Время выбрано верно, но после Never before в начале предложения порядок слов должен быть инвертированным.",
+      "2": "Верно! Инверсия had I faced в Past Perfect подчёркивает, что до этого экзамена такого опыта никогда не было.",
+      "3": "Past Simple с инверсией не передаёт накопленный до того момента опыт (нужен Past Perfect)."
+    }
+  },
+  {
+    "id": "b5_pp_06",
+    "type": "cloze",
+    "topics": ["past_perfect"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "When my PC crashed, I ___ (not / save) my progress for two hours.",
+    "acceptedAnswers": ["hadn't saved", "had not saved"],
+    "explanation": "До того как ПК завис, сохранение не делалось — предпрошедшее действие требует отрицательной формы Past Perfect: hadn't saved / had not saved."
+  },
+  {
+    "id": "b5_pp_07",
+    "type": "cloze",
+    "topics": ["past_perfect"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "By the time I clicked the notification, the streamer ___ (already / end) the live broadcast.",
+    "acceptedAnswers": ["had already ended", "'d already ended"],
+    "explanation": "Фраза By the time + Past Simple указывает, что к тому моменту стрим уже закончился, поэтому нужен Past Perfect."
+  },
+  {
+    "id": "b5_pp_08",
+    "type": "cloze",
+    "topics": ["past_perfect"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "She ___ (never / try) matcha latte before she visited Tokyo last autumn.",
+    "acceptedAnswers": ["had never tried", "'d never tried"],
+    "explanation": "Речь об отсутствии опыта до определённого момента в прошлом (before she visited Tokyo), поэтому используется Past Perfect."
+  },
+  {
+    "id": "b5_pp_09",
+    "type": "cloze",
+    "topics": ["past_perfect"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "After we ___ (deploy) the hotfix, the server load finally dropped back to normal.",
+    "acceptedAnswers": ["had deployed", "'d deployed"],
+    "explanation": "Сначала выкатили хотфикс, потом упала нагрузка. Для подчёркнутого предшествования используется Past Perfect: had deployed / 'd deployed."
+  },
+  {
+    "id": "b5_pp_10",
+    "type": "cloze",
+    "topics": ["past_perfect"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "Hardly ___ (we / submit) the group project when the professor sent an email changing the requirements.",
+    "acceptedAnswers": ["had we submitted"],
+    "explanation": "Конструкция Hardly ... when в начале предложения требует инверсии в Past Perfect: had + подлежащее + V3 (had we submitted)."
+  },
+  {
+    "id": "b5_pp_11",
+    "type": "translation",
+    "topics": ["past_perfect"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "ru": "К тому времени, как мы пришли в кинотеатр, трейлеры уже закончились.",
+    "referenceAnswers": [
+      "By the time we got to the cinema, the trailers had already ended.",
+      "By the time we arrived at the cinema, the trailers had already finished."
+    ],
+    "tenseLogicHint": "Опора на past_perfect: окончание трейлеров произошло раньше твоего прихода (By the time + Past Simple, ... had already V3)."
+  },
+  {
+    "id": "b5_pp_12",
+    "type": "translation",
+    "topics": ["past_perfect"],
+    "level": "B2",
+    "vibe": "gaming",
+    "ru": "Он понял, что забыл выключить микрофон, только после того как закончил катку.",
+    "referenceAnswers": [
+      "He realized he had forgotten to mute his mic only after he finished the match.",
+      "He only realized he'd forgotten to turn off his mic after he had finished the game."
+    ],
+    "tenseLogicHint": "Опора на past_perfect: забыть выключить микрофон (had forgotten) случилось раньше момента осознания (realized)."
+  },
+  {
+    "id": "b5_pp_13",
+    "type": "translation",
+    "topics": ["past_perfect"],
+    "level": "B2",
+    "vibe": "travel",
+    "ru": "Я никогда раньше не видел такого чистого неба, пока не поехал в Исландию.",
+    "referenceAnswers": [
+      "I had never seen such a clear sky before I went to Iceland.",
+      "I'd never seen such a clear sky until I traveled to Iceland."
+    ],
+    "tenseLogicHint": "Опора на past_perfect: опыт до конкретной поездки в прошлом передаётся через had never + V3."
+  },
+  {
+    "id": "b5_pp_14",
+    "type": "translation",
+    "topics": ["past_perfect"],
+    "level": "C1",
+    "vibe": "tech",
+    "ru": "Едва они перезагрузили базу данных, как сайт снова упал.",
+    "referenceAnswers": [
+      "Hardly had they restarted the database when the website crashed again.",
+      "No sooner had they rebooted the database than the site went down again."
+    ],
+    "tenseLogicHint": "Опора на past_perfect: используй инверсию Hardly had + S + V3 ... when или No sooner had + S + V3 ... than."
+  },
+  {
+    "id": "b5_pp_15",
+    "type": "rewriting",
+    "topics": ["past_perfect"],
+    "level": "B1",
+    "vibe": "youtube",
+    "sourceSentence": "First, my favorite YouTuber deleted the vlog. Then I opened the link.",
+    "instruction": "Объедини два предложения в одно с помощью By the time и Past Perfect.",
+    "referenceAnswers": [
+      "By the time I opened the link, my favorite YouTuber had deleted the vlog.",
+      "By the time I opened the link, my favorite YouTuber had already deleted the vlog."
+    ],
+    "explanation": "Первое действие (удаление влога) ставим в Past Perfect (had deleted), а более позднее — в Past Simple после By the time."
+  },
+  {
+    "id": "b5_pp_16",
+    "type": "rewriting",
+    "topics": ["past_perfect"],
+    "level": "B2",
+    "vibe": "university",
+    "sourceSentence": "I didn't back up my thesis, so I lost three chapters when my SSD died.",
+    "instruction": "Перепиши предложение, начав с I lost three chapters because... и используя Past Perfect.",
+    "referenceAnswers": [
+      "I lost three chapters because I hadn't backed up my thesis.",
+      "I lost three chapters because I had not backed up my thesis."
+    ],
+    "explanation": "Причина потери глав произошла раньше самой поломки SSD, поэтому после because ставим Past Perfect: hadn't backed up."
+  },
+  {
+    "id": "b5_pp_17",
+    "type": "micro_dialogue",
+    "topics": ["past_perfect"],
+    "level": "B1",
+    "vibe": "discord",
+    "contextLabel": "Чат в Discord с тиммейтом после пропущенного турнира",
+    "incomingMessage": "Dude, where were you? We waited 15 minutes in the lobby!",
+    "taskHintRu": "Извинись и объясни, что к тому моменту, как ты пришёл домой, твой интернет уже отключился (используй Past Perfect).",
+    "sampleAnswers": [
+      "Sorry! By the time I got home, my internet had already gone out.",
+      "My bad, man. When I turned on my PC, the Wi-Fi had already died."
+    ]
+  },
+  {
+    "id": "b5_pp_18",
+    "type": "micro_dialogue",
+    "topics": ["past_perfect"],
+    "level": "B2",
+    "vibe": "series",
+    "contextLabel": "Переписка с другом о новом сериале",
+    "incomingMessage": "Wait, why did you skip episode 4? Did you already know the plot twist?",
+    "taskHintRu": "Ответь, что да — к тому моменту ты уже видел спойлер в TikTok (Past Perfect).",
+    "sampleAnswers": [
+      "Yeah, I had already seen the spoiler on TikTok before I started watching.",
+      "Unfortunately, yes—someone had already spoiled it for me on TikTok."
+    ]
+  },
+  {
+    "id": "b5_ppc_01",
+    "type": "mc",
+    "topics": ["past_perfect_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "My eyes were completely red because I ___ Valorant for six hours straight.",
+    "options": ["played", "had played", "had been playing", "was playing"],
+    "correctIndex": 2,
+    "correctExplanation": "Подчёркивается длительный процесс в прошлом (for six hours straight), который объясняет видимый результат в прошлом (красные глаза) — это Past Perfect Continuous.",
+    "optionExplanations": {
+      "0": "Past Simple не передаёт длительность процесса, предшествовавшего результату.",
+      "1": "Past Perfect фокусируется на результате/факте завершения, а не на изнурительном процессе в течение 6 часов.",
+      "2": "Верно! Past Perfect Continuous (had been playing) идеально связывает длительное действие до момента в прошлом с его последствиями.",
+      "3": "Past Continuous означает действие в конкретный момент, а не накопленную длительность до него."
+    }
+  },
+  {
+    "id": "b5_ppc_02",
+    "type": "mc",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "Before the senior dev spotted the missing semicolon, we ___ that bug since morning.",
+    "options": ["debugged", "had debugged", "had been debugging", "were debugging"],
+    "correctIndex": 2,
+    "correctExplanation": "Маркер длительности since morning до другого события в прошлом (spotted) требует Past Perfect Continuous: had been debugging.",
+    "optionExplanations": {
+      "0": "Past Simple не сочетается с маркером длительности since morning до прошлого события.",
+      "1": "Past Perfect не передаёт незавершённый процесс поиска бага с самого утра.",
+      "2": "Верно! Длительный процесс, начавшийся утром и шедший до момента обнаружения ошибки, — это Past Perfect Continuous.",
+      "3": "Past Continuous не показывает, с какого момента до этого тянулся процесс (since morning)."
+    }
+  },
+  {
+    "id": "b5_ppc_03",
+    "type": "mc",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "When the train finally arrived, the passengers ___ on the freezing platform for over forty minutes.",
+    "options": ["waited", "had been waiting", "have been waiting", "were waiting"],
+    "correctIndex": 1,
+    "correctExplanation": "Действие длилось более 40 минут до момента прибытия поезда в прошлом — нужен Past Perfect Continuous (had been waiting).",
+    "optionExplanations": {
+      "0": "Past Simple не подчёркивает длительность ожидания до прибытия поезда.",
+      "1": "Верно! Past Perfect Continuous показывает, сколько времени длился процесс до точки в прошлом.",
+      "2": "Present Perfect Continuous связывает ожидание с настоящим, а поезд уже пришёл в прошлом (arrived).",
+      "3": "Past Continuous с указанием точной длительности (for over forty minutes) до события в прошлом звучит неестественно."
+    }
+  },
+  {
+    "id": "b5_ppc_04",
+    "type": "mc",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "How long ___ your YouTube channel before it finally hit 100k subscribers?",
+    "options": ["did you run", "were you running", "had you been running", "have you been running"],
+    "correctIndex": 2,
+    "correctExplanation": "Вопрос How long о длительности процесса до момента в прошлом (before it finally hit 100k) требует Past Perfect Continuous: had you been running.",
+    "optionExplanations": {
+      "0": "Past Simple спрашивает о завершённом периоде без привязки к процессу до конкретной отметки.",
+      "1": "Past Continuous не используется с How long для измерения длительности до точки в прошлом.",
+      "2": "Верно! Past Perfect Continuous измеряет длительность процесса до достижения результата в прошлом.",
+      "3": "Present Perfect Continuous относится к настоящему моменту, а отметка 100k уже была достигнута в прошлом."
+    }
+  },
+  {
+    "id": "b5_ppc_05",
+    "type": "mc",
+    "topics": ["past_perfect_continuous"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "She aced the presentation effortlessly because she ___ her slides all week.",
+    "options": ["polished", "had been polishing", "was polishing", "has been polishing"],
+    "correctIndex": 1,
+    "correctExplanation": "Подготовка слайдов шла всю неделю (all week) до самой презентации (aced) — длительное предшествующее действие в Past Perfect Continuous.",
+    "optionExplanations": {
+      "0": "Past Simple не передаёт длительность подготовки, предшествовавшей успеху.",
+      "1": "Верно! Past Perfect Continuous подчёркивает продолжительную работу, приведшую к результату в прошлом.",
+      "2": "Past Continuous означал бы, что она делала слайды прямо в момент выступления.",
+      "3": "Present Perfect Continuous не согласуется с глаголом в прошлом времени aced."
+    }
+  },
+  {
+    "id": "b5_ppc_06",
+    "type": "cloze",
+    "topics": ["past_perfect_continuous"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "The streets were wet because it ___ (rain) all night.",
+    "acceptedAnswers": ["had been raining", "'d been raining"],
+    "explanation": "Мокрые улицы в прошлом — следствие длительного дождя, который шёл всю ночь до этого момента. Нужен Past Perfect Continuous."
+  },
+  {
+    "id": "b5_ppc_07",
+    "type": "cloze",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "I ___ (grind) that boss fight for three hours before I finally learned its attack pattern.",
+    "acceptedAnswers": ["had been grinding", "'d been grinding"],
+    "explanation": "Длительный процесс (for three hours) до момента в прошлом (learned) выражается через Past Perfect Continuous."
+  },
+  {
+    "id": "b5_ppc_08",
+    "type": "cloze",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "They ___ (not / test) the mobile app for very long before they decided to launch the beta.",
+    "acceptedAnswers": ["hadn't been testing", "had not been testing"],
+    "explanation": "Отрицание длительного действия перед прошлым решением: hadn't been testing / had not been testing."
+  },
+  {
+    "id": "b5_ppc_09",
+    "type": "cloze",
+    "topics": ["past_perfect_continuous"],
+    "level": "C1",
+    "vibe": "anime",
+    "prompt": "Fans ___ (wait) for the second season of the anime for nearly four years when the studio dropped the teaser.",
+    "acceptedAnswers": ["had been waiting"],
+    "explanation": "Фанаты ждали почти четыре года к моменту выхода тизера в прошлом — используется Past Perfect Continuous: had been waiting."
+  },
+  {
+    "id": "b5_ppc_10",
+    "type": "translation",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "ru": "Я готовился к экзамену по физике всю ночь, поэтому на паре чуть не уснул.",
+    "referenceAnswers": [
+      "I had been studying for the physics exam all night, so I almost fell asleep in class.",
+      "I'd been prepping for the physics exam all night, so I nearly fell asleep during the lecture."
+    ],
+    "tenseLogicHint": "Опора на past_perfect_continuous: длительная подготовка всю ночь (had been studying) объясняет усталость в прошлом."
+  },
+  {
+    "id": "b5_ppc_11",
+    "type": "translation",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "ru": "Сколько времени твой ноут шумел, прежде чем вентилятор наконец остановился?",
+    "referenceAnswers": [
+      "How long had your laptop been making noise before the fan finally stopped?",
+      "How long had your laptop been buzzing before the fan finally stopped?"
+    ],
+    "tenseLogicHint": "Опора на past_perfect_continuous: вопрос о длительности процесса до момента в прошлом строится через How long had ... been V-ing?"
+  },
+  {
+    "id": "b5_ppc_12",
+    "type": "translation",
+    "topics": ["past_perfect_continuous"],
+    "level": "C1",
+    "vibe": "daily_life",
+    "ru": "Она была в отличной форме, потому что бегала по утрам уже полгода.",
+    "referenceAnswers": [
+      "She was in great shape because she had been running every morning for six months.",
+      "She was in great shape because she'd been jogging in the mornings for half a year."
+    ],
+    "tenseLogicHint": "Опора на past_perfect_continuous: регулярный процесс в течение полугода до момента в прошлом передаётся через had been V-ing."
+  },
+  {
+    "id": "b5_ppc_13",
+    "type": "rewriting",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "sourceSentence": "We started streaming at 8 p.m. At midnight, our internet suddenly died.",
+    "instruction": "Объедини предложения в одно с помощью Past Perfect Continuous и предлога for.",
+    "referenceAnswers": [
+      "We had been streaming for four hours when our internet suddenly died.",
+      "When our internet suddenly died, we had been streaming for four hours."
+    ],
+    "explanation": "С 8 вечера до полуночи прошло 4 часа; процесс, длившийся до обрыва связи в прошлом, оформляем в Past Perfect Continuous."
+  },
+  {
+    "id": "b5_ppc_14",
+    "type": "rewriting",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "youtube",
+    "sourceSentence": "He edited the video all afternoon, so he had a massive headache.",
+    "instruction": "Перепиши предложение, подчеркнув длительность процесса до головной боли с помощью Past Perfect Continuous.",
+    "referenceAnswers": [
+      "He had been editing the video all afternoon, so he had a massive headache.",
+      "He had a massive headache because he had been editing the video all afternoon."
+    ],
+    "explanation": "Замена edited на had been editing делает акцент на утомительном длительном процессе, который привёл к головной боли."
+  },
+  {
+    "id": "b5_ppc_15",
+    "type": "micro_dialogue",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "contextLabel": "Утренний стендап с коллегой после вчерашнего деплоя",
+    "incomingMessage": "You looked exhausted on the Zoom call yesterday. Everything okay?",
+    "taskHintRu": "Ответь, что ты весь день чинил утечку памяти перед самым звонком (Past Perfect Continuous).",
+    "sampleAnswers": [
+      "Yeah, I'm good now. I'd been trying to fix a memory leak all day before the call.",
+      "I was just fried—I had been debugging a nasty memory issue for hours right before Zoom."
+    ]
+  },
+  {
+    "id": "b5_ppc_16",
+    "type": "micro_dialogue",
+    "topics": ["past_perfect_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "contextLabel": "Переписка с другом о поездке в горы",
+    "incomingMessage": "Was the view at the summit actually worth it?",
+    "taskHintRu": "Скажи, что да — к тому моменту, как вы дошли до вершины, вы карабкались вверх три часа под дождём (Past Perfect Continuous).",
+    "sampleAnswers": [
+      "Totally! We had been hiking up in the rain for three hours when we reached the top, and the view blew us away.",
+      "100%. By the time we got there, we'd been climbing for three hours in the rain, so seeing the sun break through felt amazing."
+    ]
+  },
+  {
+    "id": "b5_ps_pp_01",
+    "type": "mc",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "I ___ the boss fight on my first try because I ___ a guide on YouTube earlier.",
+    "options": [
+      "beat / watched",
+      "had beaten / watched",
+      "beat / had watched",
+      "had beaten / had watched"
+    ],
+    "correctIndex": 2,
+    "correctExplanation": "Сначала он посмотрел гайд (предпрошедшее — Past Perfect: had watched), а потом победил босса (основное действие в прошлом — Past Simple: beat).",
+    "optionExplanations": {
+      "0": "Два Past Simple не показывают, что просмотр гайда предшествовал победе и стал её причиной.",
+      "1": "Здесь времена перепутаны: получается, он победил босса ещё до того, как посмотрел гайд.",
+      "2": "Верно! Основное событие — Past Simple (beat), более ранняя причина — Past Perfect (had watched).",
+      "3": "Два Past Perfect избыточны, так как последовательность событий задаётся относительно точки в прошлом."
+    }
+  },
+  {
+    "id": "b5_ps_pp_02",
+    "type": "mc",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "When I ___ to the coffee shop, I suddenly ___ that I had left my wallet at home.",
+    "options": [
+      "got / realized",
+      "had gotten / realized",
+      "got / had realized",
+      "had gotten / had realized"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Пришёл в кофейню и тут же понял — это два последовательных действия в прошлом, оба в Past Simple (got / realized), а кошелёк уже был забыт раньше (had left).",
+    "optionExplanations": {
+      "0": "Верно! Последовательные действия в прошлом (пришёл -> понял) передаются через Past Simple.",
+      "1": "Нет смысла ставить got в Past Perfect: он не приходил в кофейню раньше момента осознания в смысле предпрошедшего.",
+      "2": "Если поставить had realized, получится, что он понял это ещё до того, как пришёл в кофейню.",
+      "3": "Оба действия произошли последовательно в основной сюжетной линии, Past Perfect здесь лишний."
+    }
+  },
+  {
+    "id": "b5_ps_pp_03",
+    "type": "mc",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "The app finally ___ smoothly because the devs ___ the old cache.",
+    "options": [
+      "runs / cleared",
+      "had run / cleared",
+      "ran / had cleared",
+      "was running / had cleared"
+    ],
+    "correctIndex": 2,
+    "correctExplanation": "Сначала разработчики очистили кэш (had cleared — Past Perfect), поэтому приложение в итоге заработало плавно (ran — Past Simple).",
+    "optionExplanations": {
+      "0": "Present Simple (runs) не согласуется с действием в прошлом (cleared).",
+      "1": "Времена перепутаны: приложение не могло работать плавно до очистки кэша.",
+      "2": "Верно! Past Simple для результата (ran) и Past Perfect для предшествующего действия (had cleared).",
+      "3": "Past Continuous означает процесс в момент, а здесь важен факт начала плавной работы после фикса."
+    }
+  },
+  {
+    "id": "b5_ps_pp_04",
+    "type": "mc",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "Although she ___ all the lecture notes, she still ___ nervous before the oral exam.",
+    "options": [
+      "reviewed / felt",
+      "had reviewed / felt",
+      "reviewed / had felt",
+      "had reviewed / had felt"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Повторение конспектов завершилось до экзамена (had reviewed — Past Perfect), а волнение было в момент перед экзаменом (felt — Past Simple).",
+    "optionExplanations": {
+      "0": "Past Simple не подчёркивает, что повторение уже было полностью завершено к моменту экзамена.",
+      "1": "Верно! Контраст между завершённой подготовкой (Past Perfect) и состоянием в прошлом (Past Simple).",
+      "2": "Нарушена хронология: получается, она волновалась ещё до того, как повторила конспекты.",
+      "3": "Основное состояние (felt nervous) должно быть в Past Simple."
+    }
+  },
+  {
+    "id": "b5_ps_pp_05",
+    "type": "mc",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B2",
+    "vibe": "series",
+    "prompt": "By the time we ___ the popcorn, the opening credits ___.",
+    "options": [
+      "finished / already rolled",
+      "had finished / already rolled",
+      "finished / had already rolled",
+      "had finished / had already rolled"
+    ],
+    "correctIndex": 2,
+    "correctExplanation": "В придаточном времени с By the time используется Past Simple (finished), а в главном — Past Perfect для действия, которое уже успело завершиться к этому моменту (had already rolled).",
+    "optionExplanations": {
+      "0": "Past Simple во второй части не передаёт завершённости титров к моменту доедания попкорна.",
+      "1": "После By the time в прошлом не ставится Past Perfect — там точка отсчёта в Past Simple.",
+      "2": "Верно! Классическая связка: By the time + Past Simple, ... Past Perfect.",
+      "3": "Два Past Perfect в конструкции с By the time грамматически неверны."
+    }
+  },
+  {
+    "id": "b5_ps_pp_06",
+    "type": "mc",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "C1",
+    "vibe": "travel",
+    "prompt": "Only after we ___ through customs did we notice that the airline ___ our suitcase.",
+    "options": [
+      "passed / lost",
+      "had passed / lost",
+      "passed / had lost",
+      "were passing / lost"
+    ],
+    "correctIndex": 2,
+    "correctExplanation": "Мы заметили после прохождения таможни (passed — точка отсчёта в Past Simple, т.к. уже есть инверсия did we notice), а чемодан авиакомпания потеряла ещё раньше (had lost — Past Perfect).",
+    "optionExplanations": {
+      "0": "Потеря чемодана произошла до того, как они заметили это на таможне, поэтому нужен Past Perfect.",
+      "1": "Здесь времена перепутаны: получается, они потеряли чемодан уже после того, как прошли таможню.",
+      "2": "Верно! Прошли таможню (Past Simple) и поняли, что чемодан потеряли ещё до прилёта (Past Perfect).",
+      "3": "Past Continuous не подходит для завершённого прохождения таможни перед осознанием."
+    }
+  },
+  {
+    "id": "b5_ps_pp_07",
+    "type": "cloze",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B1",
+    "vibe": "discord",
+    "prompt": "He ___ (delete) his message before anyone in the server ___ (see) it.",
+    "acceptedAnswers": ["deleted / saw", "had deleted / saw", "'d deleted / saw"],
+    "explanation": "Первое действие произошло до второго: можно использовать как Past Perfect (had deleted), так и Past Simple (deleted) с предлогом before, а второе действие — точка отсчёта в Past Simple (saw)."
+  },
+  {
+    "id": "b5_ps_pp_08",
+    "type": "cloze",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "I ___ (not / know) that someone ___ (already / fix) the issue in the main branch.",
+    "acceptedAnswers": ["didn't know / had already fixed", "did not know / had already fixed", "didn't know / 'd already fixed", "did not know / 'd already fixed"],
+    "explanation": "Незнание в тот момент — Past Simple (didn't know), а то, что проблему уже починили ранее — Past Perfect (had already fixed)."
+  },
+  {
+    "id": "b5_ps_pp_09",
+    "type": "cloze",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B2",
+    "vibe": "youtube",
+    "prompt": "As soon as the video ___ (hit) a million views, the creator ___ (post) a thank-you tweet.",
+    "acceptedAnswers": ["hit / posted", "had hit / posted"],
+    "explanation": "После As soon as для быстрой последовательности подходит Past Simple (hit / posted) или Past Perfect (had hit / posted) для подчёркивания завершённости."
+  },
+  {
+    "id": "b5_ps_pp_10",
+    "type": "cloze",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "She ___ (feel) much better once she ___ (talk) to her best friend about it.",
+    "acceptedAnswers": ["felt / had talked", "felt / 'd talked", "felt / talked"],
+    "explanation": "Стала чувствовать себя лучше — Past Simple (felt), после того как поговорила — Past Perfect (had talked) или Past Simple (talked) с once."
+  },
+  {
+    "id": "b5_ps_pp_11",
+    "type": "cloze",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "C1",
+    "vibe": "gaming",
+    "prompt": "No sooner ___ (the patch / go) live than players ___ (find) a new duplication glitch.",
+    "acceptedAnswers": ["had the patch gone / found"],
+    "explanation": "Конструкция No sooner + Past Perfect с инверсией (had the patch gone) ... than + Past Simple (found)."
+  },
+  {
+    "id": "b5_ps_pp_12",
+    "type": "translation",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "ru": "Когда я открыл холодильник, я увидел, что кто-то съел мой кусок пиццы.",
+    "referenceAnswers": [
+      "When I opened the fridge, I saw that someone had eaten my slice of pizza.",
+      "When I opened the fridge, I noticed someone had eaten my piece of pizza."
+    ],
+    "tenseLogicHint": "Опора на past_simple и past_perfect: открыл и увидел — последовательно в Past Simple, а пиццу съели раньше — Past Perfect."
+  },
+  {
+    "id": "b5_ps_pp_13",
+    "type": "translation",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B2",
+    "vibe": "university",
+    "ru": "Он не сдал зачёт, потому что пропустил слишком много семинаров.",
+    "referenceAnswers": [
+      "He failed the test because he had skipped too many seminars.",
+      "He didn't pass the credit because he had missed too many classes."
+    ],
+    "tenseLogicHint": "Опора на past_simple и past_perfect: провал зачёта — Past Simple, а пропуск семинаров до этого — Past Perfect."
+  },
+  {
+    "id": "b5_ps_pp_14",
+    "type": "translation",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B2",
+    "vibe": "travel",
+    "ru": "Мы заказали такси, только когда убедились, что уже собрали все вещи.",
+    "referenceAnswers": [
+      "We only ordered a taxi when we made sure we had already packed everything.",
+      "We called a cab only after we checked that we had packed all our things."
+    ],
+    "tenseLogicHint": "Опора на past_simple и past_perfect: заказали и убедились — Past Simple, а сборы вещей завершились до этого — Past Perfect."
+  },
+  {
+    "id": "b5_ps_pp_15",
+    "type": "translation",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "C1",
+    "vibe": "tech",
+    "ru": "Как только они отключили старый сервер, трафик сразу переключился на облако.",
+    "referenceAnswers": [
+      "As soon as they had shut down the old server, the traffic immediately switched to the cloud.",
+      "Once they turned off the old server, traffic instantly switched to the cloud."
+    ],
+    "tenseLogicHint": "Опора на past_simple и past_perfect: отключение сервера (Past Perfect) предшествовало мгновенному переключению трафика (Past Simple)."
+  },
+  {
+    "id": "b5_ps_pp_16",
+    "type": "rewriting",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B1",
+    "vibe": "anime",
+    "sourceSentence": "I read the manga first. Later, I watched the anime adaptation.",
+    "instruction": "Объедини предложения в одно с помощью after, используя Past Perfect и Past Simple.",
+    "referenceAnswers": [
+      "I watched the anime adaptation after I had read the manga.",
+      "After I had read the manga, I watched the anime adaptation."
+    ],
+    "explanation": "Более раннее чтение манги ставим в Past Perfect (had read), а просмотр аниме — в Past Simple (watched)."
+  },
+  {
+    "id": "b5_ps_pp_17",
+    "type": "rewriting",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B2",
+    "vibe": "tech",
+    "sourceSentence": "The intern pushed broken code to production. Then the payment page went down.",
+    "instruction": "Перепиши предложение, начав с The payment page went down because... и используя Past Simple и Past Perfect.",
+    "referenceAnswers": [
+      "The payment page went down because the intern had pushed broken code to production."
+    ],
+    "explanation": "Следствие (went down) остаётся в Past Simple, а причина (had pushed) уходит в Past Perfect."
+  },
+  {
+    "id": "b5_ps_pp_18",
+    "type": "rewriting",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "C1",
+    "vibe": "daily_life",
+    "sourceSentence": "I locked the front door, and immediately my keys snapped inside the lock.",
+    "instruction": "Перепиши предложение с помощью Hardly ... when, сочетая Past Perfect и Past Simple.",
+    "referenceAnswers": [
+      "Hardly had I locked the front door when my keys snapped inside the lock."
+    ],
+    "explanation": "В первой части ставим инверсию в Past Perfect (Hardly had I locked), а после when — мгновенное событие в Past Simple (snapped)."
+  },
+  {
+    "id": "b5_ps_pp_19",
+    "type": "micro_dialogue",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "contextLabel": "Сообщение от друга после вечеринки",
+    "incomingMessage": "Hey, did you manage to grab the last slice of cake yesterday?",
+    "taskHintRu": "Ответь, что нет: когда ты зашёл на кухню (Past Simple), кто-то уже его съел (Past Perfect).",
+    "sampleAnswers": [
+      "Nope! When I walked into the kitchen, someone had already eaten it.",
+      "No luck—by the time I got to the kitchen, it had already disappeared."
+    ]
+  },
+  {
+    "id": "b5_ps_pp_20",
+    "type": "micro_dialogue",
+    "topics": ["past_simple", "past_perfect"],
+    "level": "B2",
+    "vibe": "gaming",
+    "contextLabel": "Обсуждение матча в чате команды",
+    "incomingMessage": "Wait, how did you know they were going to ambush us at mid?",
+    "taskHintRu": "Ответь, что ты заметил их раньше (Past Simple), потому что поставил вард за минуту до этого (Past Perfect).",
+    "sampleAnswers": [
+      "I spotted them on the minimap because I had placed a ward there a minute earlier.",
+      "I saw them coming—I'd dropped a ward in the river right before that."
+    ]
+  },
+  {
+    "id": "b5_fp_fpc_01",
+    "type": "mc",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "By 11 p.m. tonight, I ___ all three essays for my literature class.",
+    "options": [
+      "will finish",
+      "will have finished",
+      "will be finishing",
+      "am finishing"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Предлог By (к 11 вечера) и фокус на завершённом результате (all three essays) требуют Future Perfect: will have finished.",
+    "optionExplanations": {
+      "0": "Future Simple не подчёркивает, что работа уже будет полностью закончена к конкретному дедлайну.",
+      "1": "Верно! Future Perfect показывает действие, которое завершится к определённому моменту в будущем.",
+      "2": "Future Continuous означает, что в 11 вечера ты всё ещё будешь в процессе написания.",
+      "3": "Present Continuous выражает планы, но не результат к дедлайну с By 11 p.m."
+    }
+  },
+  {
+    "id": "b5_fp_fpc_02",
+    "type": "mc",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "By next Friday, Maya ___ at this game studio for exactly five years.",
+    "options": [
+      "will work",
+      "will be working",
+      "will have been working",
+      "is going to work"
+    ],
+    "correctIndex": 2,
+    "correctExplanation": "Акцент на длительности непрерывного процесса (for exactly five years) к моменту в будущем (By next Friday) — классический Future Perfect Continuous.",
+    "optionExplanations": {
+      "0": "Future Simple не используется для подсчёта стажа/длительности к будущей дате.",
+      "1": "Future Continuous описывает процесс в момент времени, но не сочетается с подсчётом накопленного стажа (for exactly five years к дате By next Friday).",
+      "2": "Верно! Future Perfect Continuous измеряет длительность действия к будущей точке.",
+      "3": "Be going to выражает намерение, а не накопленный срок работы."
+    }
+  },
+  {
+    "id": "b5_fp_fpc_03",
+    "type": "mc",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "Do you think the servers ___ back online by the time our raid starts?",
+    "options": [
+      "will come",
+      "will be coming",
+      "will have come",
+      "will have been coming"
+    ],
+    "correctIndex": 2,
+    "correctExplanation": "Вопрос о том, завершится ли событие (возвращение серверов в онлайн) к моменту начала рейда (by the time our raid starts), требует Future Perfect: will have come.",
+    "optionExplanations": {
+      "0": "Future Simple не подчёркивает завершённость именно к моменту начала рейда.",
+      "1": "Future Continuous здесь неуместен: серверы либо уже работают, либо нет.",
+      "2": "Верно! Future Perfect фиксирует ожидаемый результат к моменту в будущем.",
+      "3": "Future Perfect Continuous с глаголом мгновенного перехода в состояние (come online) не используется."
+    }
+  },
+  {
+    "id": "b5_fp_fpc_04",
+    "type": "mc",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "C1",
+    "vibe": "youtube",
+    "prompt": "When the clock hits midnight, he ___ the charity livestream for 24 hours nonstop.",
+    "options": [
+      "will stream",
+      "will have streamed",
+      "will have been streaming",
+      "is streaming"
+    ],
+    "correctIndex": 2,
+    "correctExplanation": "Указана продолжительность непрерывного действия (for 24 hours nonstop) к моменту в будущем (When the clock hits midnight) — нужен Future Perfect Continuous.",
+    "optionExplanations": {
+      "0": "Future Simple не передаёт 24-часовую длительность процесса к полуночи.",
+      "1": "Future Perfect сфокусировался бы на завершённом факте, а не на непрерывном 24-часовом марафоне.",
+      "2": "Верно! Future Perfect Continuous подчёркивает, как долго уже будет идти стрим к полуночи.",
+      "3": "Present Continuous не умеет отсчитывать длительность до будущей отметки."
+    }
+  },
+  {
+    "id": "b5_fp_fpc_05",
+    "type": "mc",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "C1",
+    "vibe": "travel",
+    "prompt": "By the end of this summer, we ___ to four different countries on a budget.",
+    "options": [
+      "will travel",
+      "will have traveled",
+      "will have been traveling",
+      "are traveling"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Указано количество (four different countries) как итог к концу лета (By the end of this summer) — нужен Future Perfect, а не Continuous.",
+    "optionExplanations": {
+      "0": "Future Simple не передаёт подведение итогов к будущей дате.",
+      "1": "Верно! Когда важен количественный результат (4 страны) к моменту в будущем, используем Future Perfect.",
+      "2": "Future Perfect Continuous не используется с конкретным количеством завершённых поездок.",
+      "3": "Present Continuous описывает текущие планы, а не итог к концу лета."
+    }
+  },
+  {
+    "id": "b5_fp_fpc_06",
+    "type": "mc",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "C1",
+    "vibe": "daily_life",
+    "prompt": "Don't call me at 7 a.m. — I won't be awake, and I ___ enough sleep yet.",
+    "options": [
+      "won't have gotten",
+      "won't be getting",
+      "won't have been getting",
+      "don't get"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "К 7 утра результат (выспаться — get enough sleep) ещё не будет достигнут, поэтому нужен отрицательный Future Perfect: won't have gotten.",
+    "optionExplanations": {
+      "0": "Верно! Future Perfect в отрицании показывает, что результат ещё не наступит к указанному моменту.",
+      "1": "Future Continuous означал бы процесс засыпания в 7 утра.",
+      "2": "Future Perfect Continuous не подходит, так как речь о факте/результате (выспаться достаточно), а не о длительности.",
+      "3": "Present Simple описывает регулярное действие, а не конкретное утро."
+    }
+  },
+  {
+    "id": "b5_fp_fpc_07",
+    "type": "cloze",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "By the time you finish downloading the 100 GB update, I ___ (already / reach) level 20.",
+    "acceptedAnswers": ["will have already reached", "'ll have already reached"],
+    "explanation": "К моменту завершения загрузки результат (достичь 20-го уровня) уже будет выполнен — используем Future Perfect."
+  },
+  {
+    "id": "b5_fp_fpc_08",
+    "type": "cloze",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "Next month, I ___ (study) Japanese for two whole years.",
+    "acceptedAnswers": ["will have been studying", "'ll have been studying"],
+    "explanation": "Счёт длительности процесса (for two whole years) к моменту в будущем (Next month) требует Future Perfect Continuous."
+  },
+  {
+    "id": "b5_fp_fpc_09",
+    "type": "cloze",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "They ___ (not / migrate) the entire database before the Monday morning rush.",
+    "acceptedAnswers": ["won't have migrated", "will not have migrated"],
+    "explanation": "Действие не завершится к утру понедельника — отрицательная форма Future Perfect: won't have migrated / will not have migrated."
+  },
+  {
+    "id": "b5_fp_fpc_10",
+    "type": "cloze",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "C1",
+    "vibe": "travel",
+    "prompt": "By the time our plane lands in Seoul, we ___ (fly) for over eleven hours.",
+    "acceptedAnswers": ["will have been flying", "'ll have been flying"],
+    "explanation": "Длительность перелёта (for over eleven hours) к моменту посадки в будущем — Future Perfect Continuous."
+  },
+  {
+    "id": "b5_fp_fpc_11",
+    "type": "cloze",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "C1",
+    "vibe": "anime",
+    "prompt": "If she keeps binge-watching at this pace, she ___ (watch) all 500 episodes by Sunday.",
+    "acceptedAnswers": ["will have watched", "'ll have watched"],
+    "explanation": "Акцент на конкретном объёме/результате (all 500 episodes) к воскресенью (by Sunday) — Future Perfect."
+  },
+  {
+    "id": "b5_fp_fpc_12",
+    "type": "translation",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "ru": "К пяти часам я уже закончу всю уборку и закажу пиццу.",
+    "referenceAnswers": [
+      "By five o'clock, I will have finished all the cleaning and ordered pizza.",
+      "By 5 p.m., I'll have already done all the cleaning and ordered a pizza."
+    ],
+    "tenseLogicHint": "Опора на future_perfect: завершённый результат к будущему времени (By 5 p.m. -> will have + V3)."
+  },
+  {
+    "id": "b5_fp_fpc_13",
+    "type": "translation",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "ru": "В следующем году мы будем играть в одной команде уже три года.",
+    "referenceAnswers": [
+      "Next year, we will have been playing on the same team for three years.",
+      "By next year, we'll have been playing together in the same squad for three years."
+    ],
+    "tenseLogicHint": "Опора на future_perfect_continuous: продолжительность совместной игры к дате в будущем (will have been playing ... for three years)."
+  },
+  {
+    "id": "b5_fp_fpc_14",
+    "type": "translation",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "ru": "К концу спринта команда уже исправит все критические баги.",
+    "referenceAnswers": [
+      "By the end of the sprint, the team will have fixed all the critical bugs.",
+      "The team will have resolved all critical bugs by the end of the sprint."
+    ],
+    "tenseLogicHint": "Опора на future_perfect: результат работы к дедлайну (By the end of the sprint) — will have + V3."
+  },
+  {
+    "id": "b5_fp_fpc_15",
+    "type": "rewriting",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "youtube",
+    "sourceSentence": "I started editing this documentary at 2 p.m. It will be 8 p.m. when I finally export it.",
+    "instruction": "Перепиши мысль в одно предложение, используя By 8 p.m. и Future Perfect Continuous.",
+    "referenceAnswers": [
+      "By 8 p.m., I will have been editing this documentary for six hours.",
+      "By 8 p.m., I'll have been editing this documentary for six hours."
+    ],
+    "explanation": "С 14:00 до 20:00 пройдёт 6 часов; длительность процесса к 8 вечера оформляем через Future Perfect Continuous."
+  },
+  {
+    "id": "b5_fp_fpc_16",
+    "type": "rewriting",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "sourceSentence": "My plan is to submit the lab report before Friday.",
+    "instruction": "Перепиши предложение, начав с By Friday, I... и используя Future Perfect.",
+    "referenceAnswers": [
+      "By Friday, I will have submitted the lab report.",
+      "By Friday, I'll have submitted the lab report."
+    ],
+    "explanation": "Чтобы показать завершение действия к пятнице, используем Future Perfect: will have submitted."
+  },
+  {
+    "id": "b5_fp_fpc_17",
+    "type": "micro_dialogue",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "B2",
+    "vibe": "discord",
+    "contextLabel": "Планирование кооп-сессии в Discord",
+    "incomingMessage": "Think you'll still be busy around 9 p.m.?",
+    "taskHintRu": "Ответь, что нет: к девяти вечера ты уже закончишь делать домашку (Future Perfect).",
+    "sampleAnswers": [
+      "Nah, I'll have finished all my homework by 9 p.m., so I'm down to play.",
+      "I'm free! By 9, I will have wrapped up my assignment."
+    ]
+  },
+  {
+    "id": "b5_fp_fpc_18",
+    "type": "micro_dialogue",
+    "topics": ["future_perfect", "future_perfect_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "contextLabel": "Чат с коллегой о годовщине работы в компании",
+    "incomingMessage": "Wait, isn't your work anniversary coming up next week?",
+    "taskHintRu": "Подтверди: к следующей среде ты уже будешь работать в этой компании ровно два года (Future Perfect Continuous).",
+    "sampleAnswers": [
+      "Yep! By next Wednesday, I'll have been working here for exactly two years.",
+      "Crazy, right? Next Wednesday, I will have been working on this team for two full years."
+    ]
+  }
+]

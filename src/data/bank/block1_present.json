@@ -1,0 +1,856 @@
+[
+  {
+    "id": "b1_ps_01",
+    "type": "mc",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "Every Friday night, our team captain ___ ranked matches until 2 a.m.",
+    "options": ["plays", "is playing", "play", "are playing"],
+    "correctIndex": 0,
+    "correctExplanation": "Подлежащее «our team captain» — 3-е лицо ед. ч., поэтому требуется глагол с окончанием -s (plays), а «Every Friday night» указывает на регулярное действие — Present Simple.",
+    "optionExplanations": {
+      "0": "Верно: регулярное действие (Every Friday night) с подлежащим в 3-м лице ед. ч. (our team captain).",
+      "1": "Present Continuous здесь не подходит, так как речь идёт о привычном расписании, а не о действии прямо сейчас.",
+      "2": "Глаголу не хватает окончания -s для 3-го лица единственного числа (our team captain).",
+      "3": "Форма для множественного числа в Present Continuous, что неверно ни по числу, ни по времени."
+    }
+  },
+  {
+    "id": "b1_ps_02",
+    "type": "mc",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "That tech reviewer rarely ___ sponsored segments in his main videos.",
+    "options": ["include", "includes", "is including", "do include"],
+    "correctIndex": 1,
+    "correctExplanation": "Наречие «rarely» (редко) указывает на регулярную практику, поэтому используется Present Simple. Подлежащее «That tech reviewer» — 3-е лицо ед. ч., значит нужен глагол с -s (includes).",
+    "optionExplanations": {
+      "0": "Нет окончания -s для 3-го лица ед. ч.",
+      "1": "Верно: Present Simple для регулярного действия, 3-е лицо ед. ч.",
+      "2": "Present Continuous не используется для описания постоянной привычки с «rarely».",
+      "3": "С «That tech reviewer» вспомогательный глагол должен быть «does», а не «do», и он здесь не нужен для эмфазы."
+    }
+  },
+  {
+    "id": "b1_ps_03",
+    "type": "mc",
+    "topics": ["present_simple"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "___ the backup script run automatically whenever you push to main?",
+    "options": ["Do", "Is", "Does", "Are"],
+    "correctIndex": 2,
+    "correctExplanation": "Вопрос о регулярном механизме («whenever you push») в Present Simple. Подлежащее «the backup script» (ед. ч.) и смысловой глагол «run» требуют вспомогательного глагола «Does».",
+    "optionExplanations": {
+      "0": "«Do» используется с I/you/we/they, а «the backup script» — 3-е лицо ед. ч.",
+      "1": "«Is» не сочетается с инфинитивом «run» в вопросе Present Simple.",
+      "2": "Верно: вспомогательный глагол «Does» для 3-го лица ед. ч. в Present Simple.",
+      "3": "«Are» не подходит ни по числу, ни по грамматической конструкции с «run»."
+    }
+  },
+  {
+    "id": "b1_ps_04",
+    "type": "mc",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "travel",
+    "prompt": "The night express to Kyoto ___ at 23:15 from platform 4 every day.",
+    "options": ["is departing", "depart", "departs", "are departing"],
+    "correctIndex": 2,
+    "correctExplanation": "Для официальных расписаний транспорта (поездов, самолётов, автобусов) в английском всегда используется Present Simple. «The night express» — 3-е лицо ед. ч., поэтому «departs».",
+    "optionExplanations": {
+      "0": "Continuous не используется для фиксированного расписания поезда («every day»).",
+      "1": "Пропущено окончание -s для 3-го лица ед. ч.",
+      "2": "Верно: расписание транспорта передаётся через Present Simple.",
+      "3": "Неверное число и неверное время для расписания."
+    }
+  },
+  {
+    "id": "b1_ps_05",
+    "type": "mc",
+    "topics": ["present_simple"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "Most first-year students ___ that the library stays open 24/7 during finals.",
+    "options": ["don't realize", "doesn't realize", "aren't realizing", "not realize"],
+    "correctIndex": 0,
+    "correctExplanation": "«Realize» — глагол состояния (stative verb), он не употребляется в Continuous. Подлежащее «Most first-year students» (мн. ч.) требует отрицания «don't realize».",
+    "optionExplanations": {
+      "0": "Верно: Present Simple, множественное число, глагол состояния.",
+      "1": "«Doesn't» используется только для 3-го лица ед. ч.",
+      "2": "Глагол «realize» (осознавать) не используется в Continuous.",
+      "3": "В английском отрицание в Present Simple требует вспомогательного глагола do/does."
+    }
+  },
+  {
+    "id": "b1_ps_06",
+    "type": "mc",
+    "topics": ["present_simple"],
+    "level": "C1",
+    "vibe": "anime",
+    "prompt": "In the opening scene, the protagonist ___ his old mech and vows never to pilot again.",
+    "options": ["abandon", "abandons", "is abandoning", "do abandon"],
+    "correctIndex": 1,
+    "correctExplanation": "При пересказе сюжета фильмов, аниме и книг используется так называемое «историческое настоящее» — Present Simple. Подлежащее «the protagonist» (ед. ч.) требует «abandons».",
+    "optionExplanations": {
+      "0": "Не хватает окончания -s для 3-го лица ед. ч.",
+      "1": "Верно: пересказ сюжета (narrative present) оформляется в Present Simple.",
+      "2": "Continuous не используется в стандартном пересказе последовательности событий сюжета (тем более в паре с «and vows»).",
+      "3": "Форма «do abandon» грамматически неверна для 3-го лица ед. ч."
+    }
+  },
+  {
+    "id": "b1_ps_07",
+    "type": "cloze",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "discord",
+    "prompt": "Our Discord bot usually ___ (ping) everyone when a new patch drops.",
+    "acceptedAnswers": ["pings"],
+    "explanation": "Наречие «usually» указывает на регулярное действие (Present Simple). «Our Discord bot» — 3-е лицо ед. ч., добавляем окончание -s: «pings»."
+  },
+  {
+    "id": "b1_ps_08",
+    "type": "cloze",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "She ___ (not / stream) on Wednesdays because she has evening seminars.",
+    "acceptedAnswers": ["doesn't stream", "does not stream"],
+    "explanation": "Постоянное расписание («on Wednesdays») передаётся через Present Simple. Для отрицания с «she» нужен вспомогательный глагол «does not» или «doesn't» и начальная форма глагола."
+  },
+  {
+    "id": "b1_ps_09",
+    "type": "cloze",
+    "topics": ["present_simple"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "How often ___ (this server / restart) to clear cached memory?",
+    "acceptedAnswers": ["does this server restart"],
+    "explanation": "Вопрос о регулярности («How often») строится в Present Simple. Подлежащее «this server» — 3-е лицо ед. ч., поэтому ставим «does» перед подлежащим и инфинитив «restart» после него."
+  },
+  {
+    "id": "b1_ps_10",
+    "type": "cloze",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "I ___ (not / drink) energy drinks late at night; they ruin my sleep.",
+    "acceptedAnswers": ["don't drink", "do not drink"],
+    "explanation": "Привычка и общее правило для себя — Present Simple. С местоимением «I» отрицание строится через «don't» или «do not»."
+  },
+  {
+    "id": "b1_ps_11",
+    "type": "cloze",
+    "topics": ["present_simple"],
+    "level": "B2",
+    "vibe": "series",
+    "prompt": "The new sci-fi series ___ (take) place on a mining colony near Europa.",
+    "acceptedAnswers": ["takes"],
+    "explanation": "Описание сеттинга и сюжета сериала даётся в Present Simple. «The new sci-fi series» здесь в единственном числе (один сериал), поэтому «takes»."
+  },
+  {
+    "id": "b1_ps_12",
+    "type": "translation",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "gaming",
+    "ru": "Мой ноутбук обычно сильно греется, когда я запускаю тяжелые игры.",
+    "referenceAnswers": [
+      "My laptop usually gets really hot when I run heavy games.",
+      "My laptop usually heats up a lot when I launch demanding games.",
+      "My laptop usually gets very hot when I run demanding games."
+    ],
+    "tenseLogicHint": "Постоянная закономерность и привычная ситуация («обычно») -> Present Simple в обеих частях предложения."
+  },
+  {
+    "id": "b1_ps_13",
+    "type": "translation",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "university",
+    "ru": "Во сколько начинается твоя первая пара по понедельникам?",
+    "referenceAnswers": [
+      "What time does your first class start on Mondays?",
+      "When does your first lecture start on Mondays?",
+      "What time does your first lecture begin on Mondays?"
+    ],
+    "tenseLogicHint": "Вопрос о регулярном расписании занятий («по понедельникам») -> Present Simple со вспомогательным глаголом does."
+  },
+  {
+    "id": "b1_ps_14",
+    "type": "translation",
+    "topics": ["present_simple"],
+    "level": "B2",
+    "vibe": "discord",
+    "ru": "Модераторы на этом сервере не банят людей без предупреждения.",
+    "referenceAnswers": [
+      "The moderators on this server don't ban people without a warning.",
+      "Moderators on this server do not ban people without warning.",
+      "The mods on this server don't ban people without a warning."
+    ],
+    "tenseLogicHint": "Общее правило поведения на сервере -> Present Simple. «Moderators» во мн. ч., поэтому отрицание через don't / do not."
+  },
+  {
+    "id": "b1_ps_15",
+    "type": "translation",
+    "topics": ["present_simple"],
+    "level": "B2",
+    "vibe": "travel",
+    "ru": "Этот прямой рейс в Сеул занимает около девяти часов.",
+    "referenceAnswers": [
+      "This direct flight to Seoul takes about nine hours.",
+      "This nonstop flight to Seoul takes around nine hours."
+    ],
+    "tenseLogicHint": "Факт и постоянная характеристика маршрута -> Present Simple (takes)."
+  },
+  {
+    "id": "b1_ps_16",
+    "type": "rewriting",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "sourceSentence": "Alex commutes to campus by metro every morning.",
+    "instruction": "Перепишите предложение в отрицательной форме в Present Simple.",
+    "referenceAnswers": [
+      "Alex doesn't commute to campus by metro every morning.",
+      "Alex does not commute to campus by metro every morning."
+    ],
+    "explanation": "Для отрицания в Present Simple с подлежащим в 3-м лице ед. ч. (Alex) используется «doesn't» / «does not», а у основного глагола «commute» убирается окончание -s."
+  },
+  {
+    "id": "b1_ps_17",
+    "type": "rewriting",
+    "topics": ["present_simple"],
+    "level": "B2",
+    "vibe": "tech",
+    "sourceSentence": "The API returns a JSON payload on every request.",
+    "instruction": "Преобразуйте утверждение в общий вопрос (Yes/No question) в Present Simple.",
+    "referenceAnswers": [
+      "Does the API return a JSON payload on every request?"
+    ],
+    "explanation": "В вопросе Present Simple для 3-го лица ед. ч. выносим «Does» в начало, а глагол «return» ставим в начальную форму без -s."
+  },
+  {
+    "id": "b1_ps_18",
+    "type": "micro_dialogue",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "gaming",
+    "contextLabel": "Чат в Discord: друг спрашивает про твой график стримов",
+    "incomingMessage": "Yo, when do you usually go live on Twitch?",
+    "taskHintRu": "Ответь, в какие дни и во сколько ты обычно стримишь (используй Present Simple).",
+    "sampleAnswers": [
+      "I usually stream on Tuesdays and Fridays at 8 p.m.",
+      "I normally go live every weekend around 7 p.m."
+    ]
+  },
+  {
+    "id": "b1_ps_19",
+    "type": "micro_dialogue",
+    "topics": ["present_simple"],
+    "level": "B1",
+    "vibe": "anime",
+    "contextLabel": "Обсуждение аниме с одногруппником",
+    "incomingMessage": "Do you watch anime with subs or dubs?",
+    "taskHintRu": "Скажи, какой вариант ты предпочитаешь и почему (в Present Simple).",
+    "sampleAnswers": [
+      "I always watch with subtitles because the original voice acting sounds much better.",
+      "I prefer subs; I rarely watch dubbed anime."
+    ]
+  },
+  {
+    "id": "b1_ps_20",
+    "type": "micro_dialogue",
+    "topics": ["present_simple"],
+    "level": "B2",
+    "vibe": "university",
+    "contextLabel": "Переписка с напарником по проекту",
+    "incomingMessage": "How does your team split tasks for the weekly lab?",
+    "taskHintRu": "Кратко опиши, как вы обычно распределяете задачи (используй Present Simple).",
+    "sampleAnswers": [
+      "I usually handle the backend code, and Maya writes the tests and docs.",
+      "We divide the work evenly at the start of each week."
+    ]
+  },
+  {
+    "id": "b1_pc_01",
+    "type": "mc",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "prompt": "Hold on, don't unplug the router — I ___ a 60 GB update right now!",
+    "options": ["download", "am downloading", "downloads", "are downloading"],
+    "correctIndex": 1,
+    "correctExplanation": "Действие происходит прямо в момент речи («Hold on», «right now»), поэтому нужен Present Continuous. С местоимением «I» — «am downloading».",
+    "optionExplanations": {
+      "0": "Present Simple описывает регулярные действия, а здесь речь о процессе прямо сейчас.",
+      "1": "Верно: действие в процессе в момент речи (Present Continuous, 1-е лицо ед. ч.).",
+      "2": "Неверное время и неверное лицо.",
+      "3": "С местоимением «I» используется «am», а не «are»."
+    }
+  },
+  {
+    "id": "b1_pc_02",
+    "type": "mc",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "tech",
+    "prompt": "Why ___ the CI pipeline ___ so slowly this afternoon?",
+    "options": ["does / run", "is / running", "are / running", "do / run"],
+    "correctIndex": 1,
+    "correctExplanation": "Речь идёт о временной ситуации в текущий период («this afternoon»), а не о постоянном свойстве. «The CI pipeline» — ед. ч., значит «is ... running».",
+    "optionExplanations": {
+      "0": "Present Simple описывает постоянное поведение, а «this afternoon» указывает на текущий процесс.",
+      "1": "Верно: Present Continuous для временного процесса в настоящий момент/период.",
+      "2": "«Are» не согласуется с подлежащим в ед. ч. «the CI pipeline».",
+      "3": "Неверное время и неверное число."
+    }
+  },
+  {
+    "id": "b1_pc_03",
+    "type": "mc",
+    "topics": ["present_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "My roommate ___ in the library this week because our AC is broken.",
+    "options": ["studies", "study", "is studying", "are studying"],
+    "correctIndex": 2,
+    "correctExplanation": "«This week» и временная причина («because our AC is broken») указывают на временную ситуацию вокруг настоящего момента — Present Continuous («is studying»).",
+    "optionExplanations": {
+      "0": "Present Simple используется для постоянных привычек, а не временного изменения на одну неделю.",
+      "1": "Неверное время и нет согласования в 3-м лице ед. ч.",
+      "2": "Верно: временная ситуация (this week) в Present Continuous.",
+      "3": "«Are» используется для мн. ч., а «My roommate» — ед. ч."
+    }
+  },
+  {
+    "id": "b1_pc_04",
+    "type": "mc",
+    "topics": ["present_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "We ___ to Osaka tomorrow morning; our bags are already packed.",
+    "options": ["fly", "flies", "are flying", "is flying"],
+    "correctIndex": 2,
+    "correctExplanation": "Запланированное личное действие на ближайшее будущее с подготовкой («our bags are already packed») передаётся через Present Continuous («are flying»).",
+    "optionExplanations": {
+      "0": "Present Simple в будущем значении используется для расписаний транспорта (The plane flies...), а не для личных планов («We»).",
+      "1": "Неверное лицо и неверное время.",
+      "2": "Верно: личная договорённость/план на ближайшее будущее в Present Continuous.",
+      "3": "«Is» не подходит для местоимения «We»."
+    }
+  },
+  {
+    "id": "b1_pc_05",
+    "type": "mc",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "Look at the live chat — viewers ___ crazy over that surprise collab!",
+    "options": ["go", "goes", "are going", "is going"],
+    "correctIndex": 2,
+    "correctExplanation": "«Look at the live chat» обращает внимание на то, что происходит прямо сейчас на глазах. Подлежащее «viewers» во мн. ч. -> «are going».",
+    "optionExplanations": {
+      "0": "Present Simple не передаёт реакцию, происходящую прямо сейчас в прямом эфире.",
+      "1": "Неверное время и неверное число.",
+      "2": "Верно: действие происходит прямо сейчас, подлежащее во мн. ч.",
+      "3": "«Is» не согласуется с «viewers» (мн. ч.)."
+    }
+  },
+  {
+    "id": "b1_pc_06",
+    "type": "mc",
+    "topics": ["present_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "prompt": "More and more indie studios ___ Unreal Engine 5 for stylized projects these days.",
+    "options": ["adopt", "are adopting", "adopts", "is adopting"],
+    "correctIndex": 1,
+    "correctExplanation": "«More and more» и «these days» описывают развивающийся тренд и изменение ситуации. Для трендов и перемен используется Present Continuous («are adopting»).",
+    "optionExplanations": {
+      "0": "Present Simple описывает статичный факт, а «more and more» подчёркивает динамику изменений.",
+      "1": "Верно: меняющаяся ситуация / тренд передаётся через Present Continuous.",
+      "2": "Неверное время и неверное число.",
+      "3": "«More and more indie studios» — множественное число, нужен глагол «are»."
+    }
+  },
+  {
+    "id": "b1_pc_07",
+    "type": "cloze",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "discord",
+    "prompt": "Can you hear me? My mic ___ (not / work) properly in this voice channel.",
+    "acceptedAnswers": ["isn't working", "is not working", "'s not working"],
+    "explanation": "Проблема происходит прямо сейчас во время разговора в голосовом канале, поэтому используем Present Continuous в отрицательной форме."
+  },
+  {
+    "id": "b1_pc_08",
+    "type": "cloze",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "series",
+    "prompt": "Shh, I ___ (try) to catch what the detective just whispered.",
+    "acceptedAnswers": ["'m trying", "am trying"],
+    "explanation": "«Shh» указывает на действие в момент речи. С «I» в Present Continuous ставим «'m trying» или «am trying»."
+  },
+  {
+    "id": "b1_pc_09",
+    "type": "cloze",
+    "topics": ["present_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "prompt": "They ___ (renovate) the main lecture hall this month, so we're in room 204.",
+    "acceptedAnswers": ["'re renovating", "are renovating"],
+    "explanation": "Временный проект в текущий период («this month») оформляется в Present Continuous: «are renovating» / «'re renovating»."
+  },
+  {
+    "id": "b1_pc_10",
+    "type": "cloze",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "daily_life",
+    "prompt": "What ___ (you / cook)? It smells amazing in here!",
+    "acceptedAnswers": ["are you cooking"],
+    "explanation": "Вопрос о том, что человек готовит прямо сейчас -> Present Continuous, инверсия «are» перед «you»."
+  },
+  {
+    "id": "b1_pc_11",
+    "type": "cloze",
+    "topics": ["present_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "I ___ (not / play) ranked tonight because my ping is spiking.",
+    "acceptedAnswers": ["'m not playing", "am not playing"],
+    "explanation": "Личный план/решение на сегодняшний вечер («tonight») передаётся через Present Continuous: «'m not playing» или «am not playing»."
+  },
+  {
+    "id": "b1_pc_12",
+    "type": "translation",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "tech",
+    "ru": "Я сейчас переустанавливаю драйверы, так что экран может моргать.",
+    "referenceAnswers": [
+      "I'm reinstalling the drivers right now, so the screen might flicker.",
+      "I am reinstalling the drivers now, so the screen may flicker."
+    ],
+    "tenseLogicHint": "Действие происходит прямо в момент речи («сейчас») -> Present Continuous (I'm reinstalling)."
+  },
+  {
+    "id": "b1_pc_13",
+    "type": "translation",
+    "topics": ["present_continuous"],
+    "level": "B2",
+    "vibe": "youtube",
+    "ru": "На этой неделе она монтирует большой видеоразбор нового сезона.",
+    "referenceAnswers": [
+      "This week she's editing a big video breakdown of the new season.",
+      "She is editing a long video review of the new season this week."
+    ],
+    "tenseLogicHint": "Временная задача, над которой работают в текущий период («на этой неделе») -> Present Continuous."
+  },
+  {
+    "id": "b1_pc_14",
+    "type": "translation",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "travel",
+    "ru": "Мы встречаемся с ребятами у входа в аэропорт в шесть вечера.",
+    "referenceAnswers": [
+      "We're meeting the guys at the airport entrance at 6 p.m.",
+      "We are meeting our friends at the airport entrance at six in the evening."
+    ],
+    "tenseLogicHint": "Фиксированная договорённость о встрече на ближайшее будущее -> Present Continuous."
+  },
+  {
+    "id": "b1_pc_15",
+    "type": "translation",
+    "topics": ["present_continuous"],
+    "level": "C1",
+    "vibe": "daily_life",
+    "ru": "Цены на аренду рядом с кампусом стремительно растут в последнее время.",
+    "referenceAnswers": [
+      "Rent prices near campus are rising rapidly lately.",
+      "Rental prices near the campus are going up fast these days."
+    ],
+    "tenseLogicHint": "Постепенно развивающееся изменение / тренд -> Present Continuous (are rising / are going up)."
+  },
+  {
+    "id": "b1_pc_16",
+    "type": "rewriting",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "sourceSentence": "Liam is testing the new VR headset in the living room.",
+    "instruction": "Перепишите предложение в вопросительной форме (общий вопрос) в Present Continuous.",
+    "referenceAnswers": [
+      "Is Liam testing the new VR headset in the living room?"
+    ],
+    "explanation": "Для образования вопроса в Present Continuous вспомогательный глагол «Is» выносится перед подлежащим «Liam»."
+  },
+  {
+    "id": "b1_pc_17",
+    "type": "rewriting",
+    "topics": ["present_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "sourceSentence": "We are deploying the hotfix to production tonight.",
+    "instruction": "Перепишите предложение в отрицательной форме в Present Continuous.",
+    "referenceAnswers": [
+      "We aren't deploying the hotfix to production tonight.",
+      "We are not deploying the hotfix to production tonight.",
+      "We're not deploying the hotfix to production tonight."
+    ],
+    "explanation": "Отрицание в Present Continuous строится добавлением «not» после вспомогательного глагола «are» («aren't» / «are not»)."
+  },
+  {
+    "id": "b1_pc_18",
+    "type": "micro_dialogue",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "discord",
+    "contextLabel": "Сообщение от тиммейта в Discord",
+    "incomingMessage": "Hey, why are you AFK? Ready to queue?",
+    "taskHintRu": "Объясни, что ты делаешь прямо сейчас, используя Present Continuous.",
+    "sampleAnswers": [
+      "Sorry, I'm making coffee right now — give me two minutes!",
+      "I'm rebooting my PC, I'll be back in a sec."
+    ]
+  },
+  {
+    "id": "b1_pc_19",
+    "type": "micro_dialogue",
+    "topics": ["present_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "contextLabel": "Одногруппник спрашивает о твоих планах на выходные",
+    "incomingMessage": "Are you doing anything special this Saturday?",
+    "taskHintRu": "Расскажи о своих запланированных делах на субботу, используя Present Continuous.",
+    "sampleAnswers": [
+      "Yes, I'm visiting my cousin in the afternoon and then going to a concert.",
+      "I'm studying with my group in the morning, and we're grabbing ramen after."
+    ]
+  },
+  {
+    "id": "b1_pc_20",
+    "type": "micro_dialogue",
+    "topics": ["present_continuous"],
+    "level": "B1",
+    "vibe": "series",
+    "contextLabel": "Друг спрашивает, что ты сейчас смотришь",
+    "incomingMessage": "What show are you watching these days?",
+    "taskHintRu": "Назови сериал или аниме, которое ты смотришь в этот период (Present Continuous).",
+    "sampleAnswers": [
+      "I'm watching the new season of Severance right now — it's intense.",
+      "I'm binging Cyberpunk: Edgerunners this week."
+    ]
+  },
+  {
+    "id": "b1_mix_01",
+    "type": "mc",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B1",
+    "vibe": "tech",
+    "prompt": "I usually ___ VS Code, but this week I ___ Neovim just to try it out.",
+    "options": [
+      "use / am trying",
+      "am using / try",
+      "use / try",
+      "am using / am trying"
+    ],
+    "correctIndex": 0,
+    "correctExplanation": "Первая часть — постоянная привычка («usually») -> Present Simple (use). Вторая часть — временный эксперимент («this week») -> Present Continuous (am trying).",
+    "optionExplanations": {
+      "0": "Верно: постоянная привычка (Simple) противопоставлена временному эксперименту (Continuous).",
+      "1": "Времена перепутаны местами.",
+      "2": "Для временной ситуации «this week» нужен Continuous, а не Simple.",
+      "3": "Для постоянной привычки «usually» нужен Simple, а не Continuous."
+    }
+  },
+  {
+    "id": "b1_mix_02",
+    "type": "mc",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "This indie game ___ super promising, even though the devs ___ still ___ the combat.",
+    "options": [
+      "is looking / polish",
+      "looks / are ... polishing",
+      "is looking / are ... polishing",
+      "looks / polish"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "«Look» в значении «казаться, выглядеть» (впечатление) — глагол состояния (looks). «Still» с процессом разработки прямо сейчас требует Present Continuous (are polishing).",
+    "optionExplanations": {
+      "0": "«Look» в значении «казаться» не ставится в Continuous, а текущий процесс разработки требует Continuous.",
+      "1": "Верно: глагол состояния в Present Simple + незавершённый процесс в Present Continuous.",
+      "2": "Глагол состояния «look» («казаться») здесь неуместен в Continuous.",
+      "3": "Во второй части «still» указывает на текущий процесс разработки, поэтому нужен Continuous."
+    }
+  },
+  {
+    "id": "b1_mix_03",
+    "type": "mc",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "discord",
+    "prompt": "Ugh, he ___ his mic unmuted while eating chips! It drives the whole call crazy.",
+    "options": [
+      "always leaves",
+      "is always leaving",
+      "always leave",
+      "are always leaving"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Наречие «always» в связке с Present Continuous («is always leaving») выражает раздражение по поводу повторяющейся дурной привычки.",
+    "optionExplanations": {
+      "0": "Present Simple звучит нейтрально, тогда как «Ugh» и «drives crazy» явно передают раздражение — здесь нужен «always + Continuous».",
+      "1": "Верно: конструкция «always + Present Continuous» для выражения раздражения.",
+      "2": "Грамматическая ошибка (нет -s) и не та конструкция.",
+      "3": "«Are» не согласуется с «he»."
+    }
+  },
+  {
+    "id": "b1_mix_04",
+    "type": "mc",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "prompt": "Our ferry ___ at 8:30 a.m. tomorrow, so we ___ a cab at 7:15.",
+    "options": [
+      "is leaving / take",
+      "leaves / are taking",
+      "leaves / take",
+      "is leaving / are taking"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Расписание транспорта (паром) передаётся через Present Simple (leaves), а личная договорённость/план (мы берём такси) — через Present Continuous (are taking).",
+    "optionExplanations": {
+      "0": "Времена перепутаны: расписание требует Simple, а личный план — Continuous.",
+      "1": "Верно: Present Simple для расписания транспорта и Present Continuous для личного плана.",
+      "2": "Личный план на завтра лучше передать через Present Continuous, а не Simple.",
+      "3": "Официальное расписание парома (8:30 a.m.) в учебном и стандартном контексте требует Present Simple."
+    }
+  },
+  {
+    "id": "b1_mix_05",
+    "type": "mc",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "C1",
+    "vibe": "daily_life",
+    "prompt": "I ___ about upgrading my GPU, though I ___ it's really necessary right now.",
+    "options": [
+      "think / am not thinking",
+      "am thinking / don't think",
+      "think / don't think",
+      "am thinking / am not thinking"
+    ],
+    "correctIndex": 1,
+    "correctExplanation": "Глагол «think» в значении «обдумывать, размышлять» является динамическим (am thinking), а в значении «иметь мнение, полагать» — стативным (don't think).",
+    "optionExplanations": {
+      "0": "Значения глагола «think» перепутаны местами.",
+      "1": "Верно: «am thinking» (размышляю) vs «don't think» (не считаю).",
+      "2": "Для процесса обдумывания прямо сейчас нужен Continuous.",
+      "3": "Во второй части выражено мнение, поэтому Continuous невозможен."
+    }
+  },
+  {
+    "id": "b1_mix_06",
+    "type": "mc",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "C1",
+    "vibe": "university",
+    "prompt": "Usually Mia ___ super patient, but today she ___ very impatient with the lab TA.",
+    "options": [
+      "is / is",
+      "is being / is",
+      "is / is being",
+      "is being / is being"
+    ],
+    "correctIndex": 2,
+    "correctExplanation": "«Is» описывает постоянную черту характера (Usually), а «is being» (Present Continuous с «be») подчёркивает нетипичное временное поведение именно сегодня.",
+    "optionExplanations": {
+      "0": "Вторая часть потеряла контраст временного поведения («today»).",
+      "1": "Первая часть описывает постоянную черту, там нельзя ставить «is being».",
+      "2": "Верно: постоянное качество (is) vs временное нехарактерное поведение (is being).",
+      "3": "«Usually» исключает «is being» в первой части."
+    }
+  },
+  {
+    "id": "b1_mix_07",
+    "type": "cloze",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B1",
+    "vibe": "youtube",
+    "prompt": "I ___ (not / understand) why this video has two million views already.",
+    "acceptedAnswers": ["don't understand", "do not understand"],
+    "explanation": "«Understand» — глагол состояния (stative verb), он не используется в Continuous, даже если речь о моменте прямо сейчас."
+  },
+  {
+    "id": "b1_mix_08",
+    "type": "cloze",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "gaming",
+    "prompt": "Why ___ (you / smell) the keyboard? Did you spill soda on it again?",
+    "acceptedAnswers": ["are you smelling"],
+    "explanation": "Здесь «smell» означает активное действие («нюхать»), а не свойство («пахнуть»), поэтому для процесса прямо сейчас нужен Present Continuous: «are you smelling»."
+  },
+  {
+    "id": "b1_mix_09",
+    "type": "cloze",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "tech",
+    "prompt": "Normally our backend ___ (handle) 10k requests per second, but right now it ___ (struggle) with a traffic spike.",
+    "acceptedAnswers": ["handles / is struggling", "handles / 's struggling"],
+    "explanation": "Первая часть — постоянная способность системы (Normally -> Present Simple: handles). Вторая — временная ситуация прямо сейчас (right now -> Present Continuous: is struggling)."
+  },
+  {
+    "id": "b1_mix_10",
+    "type": "cloze",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "prompt": "He ___ (always / forget) to lock the dorm door — it's honestly so annoying!",
+    "acceptedAnswers": ["is always forgetting", "'s always forgetting"],
+    "explanation": "Раздражение по поводу частого повторения («so annoying!») передаётся конструкцией «always + Present Continuous»."
+  },
+  {
+    "id": "b1_mix_11",
+    "type": "cloze",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "C1",
+    "vibe": "series",
+    "prompt": "I ___ (see) what you mean about the ending, though I ___ (see) my friends tonight to debate it further.",
+    "acceptedAnswers": ["see / am seeing", "see / 'm seeing"],
+    "explanation": "«See» в значении «понимать» — глагол состояния (Present Simple: see), а в значении «встречаться» — динамический глагол для планов на вечер (Present Continuous: am seeing)."
+  },
+  {
+    "id": "b1_mix_12",
+    "type": "translation",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B1",
+    "vibe": "gaming",
+    "ru": "Обычно я играю за саппорта, но сегодня я пробую роль лесника.",
+    "referenceAnswers": [
+      "I usually play support, but today I'm trying jungle.",
+      "Normally I play as a support, but today I am trying out the jungler role."
+    ],
+    "tenseLogicHint": "Привычная роль («обычно») -> Present Simple; временный эксперимент («сегодня») -> Present Continuous."
+  },
+  {
+    "id": "b1_mix_13",
+    "type": "translation",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "discord",
+    "ru": "Ты вечно перебиваешь меня во время созвонов!",
+    "referenceAnswers": [
+      "You're always interrupting me during calls!",
+      "You are always interrupting me on calls!"
+    ],
+    "tenseLogicHint": "Эмоциональная жалоба на раздражающую привычку («вечно») -> always + Present Continuous."
+  },
+  {
+    "id": "b1_mix_14",
+    "type": "translation",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "ru": "Поезд отправляется в 7:40, а мы выезжаем из отеля в 6:30.",
+    "referenceAnswers": [
+      "The train leaves at 7:40, and we're leaving the hotel at 6:30.",
+      "The train departs at 7:40, and we are leaving the hotel at 6:30."
+    ],
+    "tenseLogicHint": "Расписание поезда -> Present Simple (leaves/departs); личный план выезда -> Present Continuous (we're leaving)."
+  },
+  {
+    "id": "b1_mix_15",
+    "type": "translation",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "C1",
+    "vibe": "tech",
+    "ru": "Мне нравится этот дизайн, но мне кажется, что шрифт выглядит слишком мелким.",
+    "referenceAnswers": [
+      "I like this design, but I think the font looks too small.",
+      "I love this design, but I feel the font looks too small."
+    ],
+    "tenseLogicHint": "Все три глагола (like, think в значении мнения, look в значении «выглядеть») — глаголы состояния, поэтому везде Present Simple."
+  },
+  {
+    "id": "b1_mix_16",
+    "type": "rewriting",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "daily_life",
+    "sourceSentence": "He constantly leaves dirty mugs on my desk, and it annoys me.",
+    "instruction": "Перепишите предложение, используя Present Continuous с «always», чтобы выразить раздражение (без отдельной части «and it annoys me»).",
+    "referenceAnswers": [
+      "He is always leaving dirty mugs on my desk.",
+      "He's always leaving dirty mugs on my desk."
+    ],
+    "explanation": "Конструкция «is always + V-ing» сама по себе передаёт раздражение говорящего от повторяющегося действия."
+  },
+  {
+    "id": "b1_mix_17",
+    "type": "rewriting",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "university",
+    "sourceSentence": "She lives in Berlin, but for this semester she has a temporary dorm room in Munich.",
+    "instruction": "Перепишите вторую часть предложения (после «but»), используя Present Continuous с глаголом «stay».",
+    "referenceAnswers": [
+      "She lives in Berlin, but for this semester she's staying in a dorm room in Munich.",
+      "She lives in Berlin, but for this semester she is staying in a temporary dorm room in Munich."
+    ],
+    "explanation": "Постоянное место жительства остаётся в Present Simple (lives), а временное проживание на один семестр передаётся через Present Continuous (is staying)."
+  },
+  {
+    "id": "b1_mix_18",
+    "type": "micro_dialogue",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B1",
+    "vibe": "tech",
+    "contextLabel": "Коллега спрашивает о твоём рабочем окружении",
+    "incomingMessage": "Wait, are you using Linux now? I thought you were on Windows.",
+    "taskHintRu": "Ответь, чем ты пользуешься обычно и почему сейчас временно сидишь на другой ОС (Simple + Continuous).",
+    "sampleAnswers": [
+      "I usually use Windows for gaming, but this month I'm running Ubuntu for a course project.",
+      "Yeah, I normally stick to Windows, but I'm testing Fedora this week."
+    ]
+  },
+  {
+    "id": "b1_mix_19",
+    "type": "micro_dialogue",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "travel",
+    "contextLabel": "Друг уточняет детали поездки на завтра",
+    "incomingMessage": "Remind me: what time does our bus leave tomorrow, and when are we meeting?",
+    "taskHintRu": "Ответь, используя Present Simple для расписания автобуса и Present Continuous для вашей встречи.",
+    "sampleAnswers": [
+      "The bus leaves at 9:00 a.m., and we're meeting at the station café at 8:30.",
+      "It departs at 9:15, so we're meeting outside the main gate at 8:45."
+    ]
+  },
+  {
+    "id": "b1_mix_20",
+    "type": "micro_dialogue",
+    "topics": ["present_simple", "present_continuous"],
+    "level": "B2",
+    "vibe": "anime",
+    "contextLabel": "Спор в чате про новый сезон аниме",
+    "incomingMessage": "Honestly, I'm not loving the pacing of this arc. What do you think?",
+    "taskHintRu": "Вырази своё мнение (используя глагол состояния в Present Simple) и упомяни, что вы сейчас смотрите/ждёте (Present Continuous).",
+    "sampleAnswers": [
+      "I agree, I think the pacing feels slow, though I'm still enjoying the animation.",
+      "I actually like it so far, and I'm looking forward to next week's fight."
+    ]
+  }
+]
