@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronUp,
   Flame,
+  RotateCcw,
   Scale,
   Sparkles,
   X,
@@ -65,12 +66,18 @@ export function ArticlesView() {
   const setGroqKeys = useAppStore((s) => s.setGroqKeys);
 
   const [category, setCategory] = useState<'all' | ArticleCategory>('all');
-  const [cheatSheetOpen, setCheatSheetOpen] = useState(true);
+  const [cheatSheetOpen, setCheatSheetOpen] = useState(false);
+  const [missedIds, setMissedIds] = useState<string[]>([]);
+  const [mistakesOnlyMode, setMistakesOnlyMode] = useState(false);
 
-  const filteredPool = useMemo(
-    () => (category === 'all' ? ARTICLES_BANK : ARTICLES_BANK.filter((q) => q.category === category)),
-    [category]
-  );
+  const filteredPool = useMemo(() => {
+    if (mistakesOnlyMode) {
+      const missedSet = new Set(missedIds);
+      const subset = ARTICLES_BANK.filter((q) => missedSet.has(q.id));
+      if (subset.length > 0) return subset;
+    }
+    return category === 'all' ? ARTICLES_BANK : ARTICLES_BANK.filter((q) => q.category === category);
+  }, [category, mistakesOnlyMode, missedIds]);
 
   const [deck, setDeck] = useState<ArticleQuestion[]>(() => shuffleAntiRepeat(ARTICLES_BANK));
   const [deckIdx, setDeckIdx] = useState(0);
@@ -99,12 +106,25 @@ export function ArticlesView() {
   );
 
   const handleCategoryChange = (nextCategory: 'all' | ArticleCategory) => {
+    setMistakesOnlyMode(false);
     setCategory(nextCategory);
     const nextPool =
       nextCategory === 'all'
         ? ARTICLES_BANK
         : ARTICLES_BANK.filter((q) => q.category === nextCategory);
     setDeck(shuffleAntiRepeat(nextPool, currentQuestion?.id));
+    setDeckIdx(0);
+    setSelected(null);
+    setAppealError(null);
+    setAppealResult(null);
+  };
+
+  const handleStartMistakesMode = () => {
+    const missedSet = new Set(missedIds);
+    const subset = ARTICLES_BANK.filter((q) => missedSet.has(q.id));
+    if (subset.length === 0) return;
+    setMistakesOnlyMode(true);
+    setDeck(shuffleAntiRepeat(subset, currentQuestion?.id));
     setDeckIdx(0);
     setSelected(null);
     setAppealError(null);
@@ -127,8 +147,12 @@ export function ArticlesView() {
         setStreak(nextStreak);
         setSessionXp((x) => x + gained);
         addXp(gained);
+        setMissedIds((prev) => prev.filter((id) => id !== currentQuestion.id));
       } else {
         setStreak(0);
+        setMissedIds((prev) =>
+          prev.includes(currentQuestion.id) ? prev : [...prev, currentQuestion.id]
+        );
       }
     },
     [selected, currentQuestion, isCorrectSelection, streak, addXp]
@@ -140,13 +164,24 @@ export function ArticlesView() {
     setAppealError(null);
     setAppealResult(null);
 
+    if (mistakesOnlyMode && missedIds.length === 0) {
+      setMistakesOnlyMode(false);
+      const fallbackPool =
+        category === 'all'
+          ? ARTICLES_BANK
+          : ARTICLES_BANK.filter((q) => q.category === category);
+      setDeck(shuffleAntiRepeat(fallbackPool, currentQuestion.id));
+      setDeckIdx(0);
+      return;
+    }
+
     if (deckIdx + 1 < deck.length) {
       setDeckIdx((i) => i + 1);
     } else {
       setDeck(shuffleAntiRepeat(filteredPool, currentQuestion.id));
       setDeckIdx(0);
     }
-  }, [currentQuestion, deckIdx, deck.length, filteredPool]);
+  }, [currentQuestion, mistakesOnlyMode, missedIds.length, category, deckIdx, deck.length, filteredPool]);
 
   const handleAppeal = async () => {
     if (!currentQuestion || selected === null || appealLoading) return;
@@ -180,6 +215,7 @@ export function ArticlesView() {
         setStreak(nextStreak);
         setSessionXp((x) => x + gained);
         addXp(gained);
+        setMissedIds((prev) => prev.filter((id) => id !== currentQuestion.id));
       }
     } catch (err) {
       setAppealError(err instanceof Error ? err.message : 'Ошибка проверки через Groq');
@@ -238,9 +274,7 @@ export function ArticlesView() {
               Тренажёр артиклей: <span className="font-mono text-indigo-500">a / an / the / ∅</span>
             </h2>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
-              5 минут в день, чтобы убрать главную ошибку в письме и речи — ситуативное{' '}
-              <span className="font-mono font-semibold">the</span> и перевёртыши вроде{' '}
-              <span className="font-mono font-semibold">coffee / a coffee</span>.
+              {ARTICLES_BANK.length} живых примеров от базы до реальных исключений — без лишнего жаргона.
             </p>
           </div>
 
@@ -250,7 +284,7 @@ export function ArticlesView() {
             className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-500/20 dark:text-indigo-300"
           >
             <BookOpen className="h-3.5 w-3.5" />
-            <span>Шпаргалка (5 правил)</span>
+            <span>Шпаргалка ({ARTICLE_RULES.length} правил и исключений)</span>
             {cheatSheetOpen ? (
               <ChevronUp className="h-3.5 w-3.5" />
             ) : (
@@ -317,7 +351,7 @@ export function ArticlesView() {
             cat === 'all'
               ? ARTICLES_BANK.length
               : ARTICLES_BANK.filter((q) => q.category === cat).length;
-          const active = category === cat;
+          const active = !mistakesOnlyMode && category === cat;
           return (
             <button
               key={cat}
@@ -333,7 +367,28 @@ export function ArticlesView() {
             </button>
           );
         })}
+
+        {missedIds.length > 0 && (
+          <button
+            type="button"
+            onClick={handleStartMistakesMode}
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+              mistakesOnlyMode
+                ? 'bg-rose-600 text-white shadow'
+                : 'border border-rose-500/40 bg-rose-500/10 text-rose-700 hover:bg-rose-500/20 dark:text-rose-300'
+            }`}
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>Повторить ошибки ({missedIds.length})</span>
+          </button>
+        )}
       </div>
+
+      {mistakesOnlyMode && (
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-medium text-rose-700 dark:text-rose-200">
+          Режим: работа над ошибками — ответь верно, чтобы убрать вопрос из списка.
+        </div>
+      )}
 
       {/* Main Drill Card */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6 dark:border-slate-800 dark:bg-slate-900">
