@@ -1134,6 +1134,11 @@ export function PracticeView() {
               className="w-full rounded-xl border border-slate-300 bg-slate-50 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
 
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              Чек-лист перед отправкой: артикли (<span className="font-mono">a / the / ∅</span>) ·{' '}
+              <span className="font-mono">-s / has</span> · формы <span className="font-mono">V2 / V3</span>
+            </p>
+
             {speechNotice && <p className="text-xs text-amber-500">{speechNotice}</p>}
 
             <div className="flex flex-wrap items-center justify-between gap-2">

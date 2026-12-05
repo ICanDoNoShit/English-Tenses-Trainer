@@ -14,6 +14,7 @@ import type { AppSettings, GroqKeyRecord, SessionHistoryEntry } from '../types/s
 export type AppTab =
   | 'ladder'
   | 'practice'
+  | 'articles'
   | 'chat'
   | 'writing'
   | 'reference'

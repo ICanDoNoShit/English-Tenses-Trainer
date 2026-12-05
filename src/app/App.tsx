@@ -7,8 +7,10 @@ import {
   PlayCircle,
   Settings,
   Sparkles,
+  Type,
 } from 'lucide-react';
 import { useEffect } from 'react';
+import { ArticlesView } from '../components/articles/ArticlesView';
 import { RoleplayChatView } from '../components/chat/RoleplayChatView';
 import { QuickCheatSheetModal } from '../components/common/QuickCheatSheetModal';
 import { getRankProgress } from '../data/rewards';
@@ -52,6 +54,7 @@ export function App() {
       icon: <PlayCircle className="h-4 w-4" />,
       badge: session ? Math.max(0, session.questions.length - session.currentIndex) : undefined,
     },
+    { id: 'articles', label: 'Артикли a/the', icon: <Type className="h-4 w-4" /> },
     { id: 'chat', label: 'Диалог с ИИ', icon: <MessageSquare className="h-4 w-4" /> },
     {
       id: 'writing',
@@ -150,6 +153,7 @@ export function App() {
         <main className="min-w-0 flex-1 p-3 sm:p-6 lg:p-8">
           {activeTab === 'ladder' && <LadderView />}
           {activeTab === 'practice' && <PracticeView />}
+          {activeTab === 'articles' && <ArticlesView />}
           {activeTab === 'chat' && <RoleplayChatView />}
           {activeTab === 'writing' && <WritingView />}
           {activeTab === 'reference' && <ReferenceView />}
