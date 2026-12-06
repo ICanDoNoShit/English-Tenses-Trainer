@@ -71,7 +71,7 @@ function getShuffledOptionOrder(seedKey: string, count = 4): number[] {
 function fillPromptBlanks(prompt: string, answer: string): string {
   const parts = answer.split(' / ').map((s) => s.trim());
   let idx = 0;
-  return prompt.replace(/___\s*(\([^)]*\))?/g, () => parts[idx++] ?? parts[0] ?? '');
+  return prompt.replace(/___(?:\s*\([^)]*\))?/g, () => parts[idx++] ?? parts[0] ?? '');
 }
 
 export function PracticeView() {
@@ -90,6 +90,7 @@ export function PracticeView() {
   const recordCompletedSession = useAppStore((s) => s.recordCompletedSession);
   const replaySession = useAppStore((s) => s.replaySession);
   const startSession = useAppStore((s) => s.startSession);
+  const removeQuestionFromSession = useAppStore((s) => s.removeQuestionFromSession);
   const setGroqKeys = useAppStore((s) => s.setGroqKeys);
   const refreshCounts = useAppStore((s) => s.refreshCounts);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
@@ -201,6 +202,17 @@ export function PracticeView() {
     setClozeInputs(Array(clozeBlankCount).fill(''));
     scoredKeyRef.current = null;
   }, [activeKey, clozeBlankCount, resetLocalQuestionState]);
+
+  useEffect(() => {
+    setBlindOverride(null);
+  }, [session?.runId]);
+
+  useEffect(
+    () => () => {
+      activeKeyRef.current = '';
+    },
+    []
+  );
 
   // Speed Blitz countdown
   useEffect(() => {
@@ -578,7 +590,7 @@ export function PracticeView() {
       setAppealResult(res);
       if (res.acceptable) {
         overrideAnswerToCorrect(currentQuestion.topics, currentQuestion.type);
-        await markSrsResult(currentQuestion.id, true, { forceRemove: true });
+        await markSrsResult(currentQuestion.id, true, { revertWrong: true });
         const inferred = inferErrorTagFromTopics(currentQuestion.topics);
         if (inferred) {
           await decrementCanonicalErrorTag(inferred.tag);
@@ -600,7 +612,7 @@ export function PracticeView() {
 
   const handleCheckCloze = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (currentQuestion.type !== 'cloze') return;
+    if (currentQuestion.type !== 'cloze' || effectiveClozeResult !== null) return;
     const filled = clozeInputs.slice(0, clozeBlankCount).map((v) => v.trim());
     if (filled.some((v) => !v)) return;
     const submitted = clozeBlankCount > 1 ? filled.join(' / ') : filled[0];
@@ -650,7 +662,16 @@ export function PracticeView() {
 
   const handleCheckWithGroq = async () => {
     const info = getPromptContextAndRefs(currentQuestion);
-    if (!info || !textInput.trim() || aiLoading || effectiveAiResult !== null) return;
+    if (
+      !info ||
+      !textInput.trim() ||
+      aiLoading ||
+      effectiveAiResult !== null ||
+      effectiveOfflineGraded !== null ||
+      scoredKeyRef.current === activeKey
+    ) {
+      return;
+    }
 
     const reqKey = activeKey;
     setAiLoading(true);
@@ -793,6 +814,7 @@ export function PracticeView() {
             onClick={async () => {
               await deleteQuestionById(currentQuestion.id);
               await deleteSrsRecord(currentQuestion.id);
+              removeQuestionFromSession(currentQuestion.id);
               await refreshCounts();
               goNextQuestion();
             }}
@@ -964,7 +986,7 @@ export function PracticeView() {
                       {showOtherMc ? 'Скрыть остальные варианты' : 'Разбор всех 4 вариантов'}
                     </button>
                     {effectiveMcSelected !== currentQuestion.correctIndex &&
-                      !effectiveAppealResult?.acceptable && (
+                      effectiveAppealResult === null && (
                         <button
                           type="button"
                           disabled={appealLoading}
@@ -1135,7 +1157,7 @@ export function PracticeView() {
                       )}
                       label="Озвучить"
                     />
-                    {!effectiveClozeResult.correct && !effectiveAppealResult?.acceptable && (
+                    {!effectiveClozeResult.correct && effectiveAppealResult === null && (
                       <button
                         type="button"
                         disabled={appealLoading}
@@ -1257,6 +1279,7 @@ export function PracticeView() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <MicButton
+                  key={activeKey}
                   onTranscript={(txt) =>
                     setTextInput((prev) => (prev.trim() ? `${prev.trim()} ${txt}` : txt))
                   }
@@ -1265,7 +1288,12 @@ export function PracticeView() {
 
                 <button
                   type="button"
-                  disabled={aiLoading || !textInput.trim() || effectiveAiResult !== null}
+                  disabled={
+                    aiLoading ||
+                    !textInput.trim() ||
+                    effectiveAiResult !== null ||
+                    effectiveOfflineGraded !== null
+                  }
                   onClick={handleCheckWithGroq}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
                 >
@@ -1403,8 +1431,10 @@ export function PracticeView() {
                     </span>
                     <button
                       type="button"
-                      disabled={effectiveOfflineGraded !== null}
+                      disabled={effectiveOfflineGraded !== null || aiLoading || effectiveAiResult !== null}
                       onClick={async () => {
+                        if (scoredKeyRef.current === activeKey) return;
+                        scoredKeyRef.current = activeKey;
                         setAnsweredKey(activeKey);
                         setOfflineGraded(true);
                         recordTopicAttempt(currentQuestion.topics, true, currentQuestion.type);
@@ -1422,8 +1452,10 @@ export function PracticeView() {
                     </button>
                     <button
                       type="button"
-                      disabled={effectiveOfflineGraded !== null}
+                      disabled={effectiveOfflineGraded !== null || aiLoading || effectiveAiResult !== null}
                       onClick={async () => {
+                        if (scoredKeyRef.current === activeKey) return;
+                        scoredKeyRef.current = activeKey;
                         setAnsweredKey(activeKey);
                         setOfflineGraded(false);
                         recordTopicAttempt(currentQuestion.topics, false, currentQuestion.type);

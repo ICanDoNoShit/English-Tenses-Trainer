@@ -9,13 +9,19 @@ const GUIDED_ORDER: Record<QuestionType, number> = {
   micro_dialogue: 5,
 };
 
+function shuffle<T>(items: T[]): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 function sortUnseenRandom(items: StoredQuestion[], seen: Set<string>): StoredQuestion[] {
-  return [...items].sort((a, b) => {
-    const aSeen = seen.has(a.id) ? 1 : 0;
-    const bSeen = seen.has(b.id) ? 1 : 0;
-    if (aSeen !== bSeen) return aSeen - bSeen;
-    return Math.random() - 0.5;
-  });
+  const unseen = shuffle(items.filter((item) => !seen.has(item.id)));
+  const seenItems = shuffle(items.filter((item) => seen.has(item.id)));
+  return [...unseen, ...seenItems];
 }
 
 /**
@@ -26,6 +32,7 @@ export function pickBalancedLesson(
   questions: StoredQuestion[],
   limit = 8
 ): StoredQuestion[] {
+  if (limit <= 0 || questions.length === 0) return [];
   const seen = loadSeenQuestionIds();
 
   const mcPool = sortUnseenRandom(
@@ -51,36 +58,62 @@ export function pickBalancedLesson(
 
   const picked: StoredQuestion[] = [];
   const usedIds = new Set<string>();
+  const usedHashes = new Set<string>();
+
+  const takeOne = (pool: StoredQuestion[]): boolean => {
+    while (pool.length > 0 && picked.length < limit) {
+      const item = pool.shift()!;
+      if (usedIds.has(item.id)) continue;
+      if (item.contentHash && usedHashes.has(item.contentHash)) continue;
+      usedIds.add(item.id);
+      if (item.contentHash) usedHashes.add(item.contentHash);
+      picked.push(item);
+      return true;
+    }
+    return false;
+  };
 
   const take = (pool: StoredQuestion[], count: number) => {
-    for (const item of pool) {
-      if (count <= 0 || picked.length >= limit) break;
-      if (!usedIds.has(item.id)) {
-        usedIds.add(item.id);
-        picked.push(item);
-        count--;
-      }
+    for (let i = 0; i < count && picked.length < limit; i++) {
+      if (!takeOne(pool)) break;
     }
   };
 
-  // Strict balanced quotas: 2 MC warm-up + 6 active output
-  take(mcPool, 2);
-  take(clozePool, 2);
-  take(transPool, 2);
-  take(dialoguePool, 1);
-  take(rewritePool, 1);
+  if (limit >= 8) {
+    const scale = limit / 8;
+    const mcQuota = Math.max(1, Math.round(2 * scale));
+    const clozeQuota = Math.max(1, Math.round(2 * scale));
+    const transQuota = Math.max(1, Math.round(2 * scale));
+    const dialogueQuota = Math.max(1, Math.round(1 * scale));
+    const rewriteQuota = Math.max(1, limit - mcQuota - clozeQuota - transQuota - dialogueQuota);
 
-  // If rewriting or dialogue was missing, top up from the other
-  if (picked.length < limit) {
-    take(dialoguePool, limit - picked.length);
-    take(rewritePool, limit - picked.length);
+    take(mcPool, mcQuota);
+    take(clozePool, clozeQuota);
+    take(transPool, transQuota);
+    take(dialoguePool, dialogueQuota);
+    take(rewritePool, rewriteQuota);
+  } else {
+    // Round-robin across types for smaller limits so every type gets represented
+    const pools = [mcPool, clozePool, transPool, dialoguePool, rewritePool];
+    let progressed = true;
+    while (picked.length < limit && progressed) {
+      progressed = false;
+      for (const pool of pools) {
+        if (picked.length >= limit) break;
+        if (takeOne(pool)) progressed = true;
+      }
+    }
   }
 
-  // Top up any remaining slots with active-output first, then MC
-  if (picked.length < limit) {
-    take(transPool, limit - picked.length);
-    take(clozePool, limit - picked.length);
-    take(mcPool, limit - picked.length);
+  // Top up any remaining slots in round-robin across active-output pools, then MC
+  const fallbackPools = [transPool, clozePool, dialoguePool, rewritePool, mcPool];
+  let progressed = true;
+  while (picked.length < limit && progressed) {
+    progressed = false;
+    for (const pool of fallbackPools) {
+      if (picked.length >= limit) break;
+      if (takeOne(pool)) progressed = true;
+    }
   }
 
   return picked.sort((a, b) => GUIDED_ORDER[a.type] - GUIDED_ORDER[b.type]);

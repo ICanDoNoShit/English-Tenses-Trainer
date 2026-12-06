@@ -10,9 +10,21 @@ import { recordCanonicalErrorTags } from './errorLogService';
 import { callGroqWithRotation } from './groqClient';
 import { extractJsonString } from './jsonImportService';
 
+const safeScoreSchema = (fallback = 75) =>
+  z.preprocess(
+    (v) => (v === null || v === undefined || v === '' ? undefined : Number(v)),
+    z.number().finite().min(0).max(100).catch(fallback)
+  );
+
+const safeBooleanSchema = (fallback = false) =>
+  z.preprocess(
+    (v) => (typeof v === 'string' ? v.toLowerCase() === 'true' : v),
+    z.boolean().default(fallback)
+  );
+
 const AiEvaluationSchema = z.object({
-  status: z.enum(['perfect', 'acceptable', 'tense_error', 'grammar_error']).default('acceptable'),
-  score: z.number().min(0).max(100).default(75),
+  status: z.enum(['perfect', 'acceptable', 'tense_error', 'grammar_error']).catch('acceptable'),
+  score: safeScoreSchema(75),
   tenseFeedbackRu: z.string().default(''),
   grammarFeedbackRu: z.string().default(''),
   correctedUserVersion: z.string().default(''),
@@ -20,8 +32,8 @@ const AiEvaluationSchema = z.object({
   errorTags: z
     .array(
       z.object({
-        tag: z.string(),
-        labelRu: z.string(),
+        tag: z.string().default(''),
+        labelRu: z.string().default(''),
       })
     )
     .default([]),
@@ -133,7 +145,7 @@ export async function reviewJournalEntriesViaGroq(
 }
 
 const RoleplayReviewSchema = z.object({
-  overallScore: z.coerce.number().min(0).max(100).catch(75),
+  overallScore: safeScoreSchema(75),
   summaryRu: z.string().default(''),
   corrections: z
     .array(
@@ -252,7 +264,7 @@ Return ONLY valid JSON:
 }
 
 const AlternativeCheckSchema = z.object({
-  acceptable: z.boolean().default(false),
+  acceptable: safeBooleanSchema(false),
   verdictRu: z.string().default(''),
   nuanceRu: z.string().default(''),
 });

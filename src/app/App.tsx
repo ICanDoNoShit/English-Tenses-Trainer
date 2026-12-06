@@ -9,7 +9,7 @@ import {
   Sparkles,
   Type,
 } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ArticlesView } from '../components/articles/ArticlesView';
 import { RoleplayChatView } from '../components/chat/RoleplayChatView';
 import { QuickCheatSheetModal } from '../components/common/QuickCheatSheetModal';
@@ -34,12 +34,17 @@ export function App() {
   const session = useAppStore((s) => s.session);
   const settings = useAppStore((s) => s.settings);
   const rank = getRankProgress(settings.xp ?? 0);
+  const [initError, setInitError] = useState<string | null>(null);
 
   useEffect(() => {
-    void initApp();
+    initApp().catch((err) => {
+      setInitError(err instanceof Error ? err.message : 'Не удалось инициализировать приложение');
+    });
   }, [initApp]);
 
-  const readyKeys = groqKeys.filter((k) => k.enabled && k.status !== 'invalid').length;
+  const readyKeys = groqKeys.filter(
+    (k) => k.enabled && k.status !== 'invalid' && (k.cooldownUntil ?? 0) <= Date.now()
+  ).length;
 
   const navItems: {
     id: AppTab;
@@ -52,7 +57,10 @@ export function App() {
       id: 'practice',
       label: 'Тренировка',
       icon: <PlayCircle className="h-4 w-4" />,
-      badge: session ? Math.max(0, session.questions.length - session.currentIndex) : undefined,
+      badge:
+        session && !session.infiniteMode
+          ? Math.max(0, session.questions.length - session.currentIndex)
+          : undefined,
     },
     { id: 'articles', label: 'Артикли a/the', icon: <Type className="h-4 w-4" /> },
     { id: 'chat', label: 'Диалог с ИИ', icon: <MessageSquare className="h-4 w-4" /> },
@@ -151,6 +159,11 @@ export function App() {
 
         {/* Main Content */}
         <main className="min-w-0 flex-1 p-3 sm:p-6 lg:p-8">
+          {initError && (
+            <div className="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-700 dark:text-rose-300">
+              Ошибка инициализации базы данных: {initError}
+            </div>
+          )}
           {activeTab === 'ladder' && <LadderView />}
           {activeTab === 'practice' && <PracticeView />}
           {activeTab === 'articles' && <ArticlesView />}

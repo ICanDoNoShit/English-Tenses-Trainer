@@ -536,7 +536,7 @@
     "vibe": "university",
     "prompt": "Although she ___ all the lecture notes, she still ___ nervous before the oral exam.",
     "options": [
-      "reviewed / felt",
+      "reviews / felt",
       "had reviewed / felt",
       "reviewed / had felt",
       "had reviewed / had felt"
@@ -544,7 +544,7 @@
     "correctIndex": 1,
     "correctExplanation": "Повторение конспектов завершилось до экзамена (had reviewed — Past Perfect), а волнение было в момент перед экзаменом (felt — Past Simple).",
     "optionExplanations": {
-      "0": "Past Simple не подчёркивает, что повторение уже было полностью завершено к моменту экзамена.",
+      "0": "Present Simple (reviews) не согласуется с прошедшим временем остального предложения (before the oral exam).",
       "1": "Верно! Контраст между завершённой подготовкой (Past Perfect) и состоянием в прошлом (Past Simple).",
       "2": "Нарушена хронология: получается, она волновалась ещё до того, как повторила конспекты.",
       "3": "Основное состояние (felt nervous) должно быть в Past Simple."
@@ -580,7 +580,7 @@
     "vibe": "travel",
     "prompt": "Only after we ___ through customs did we notice that the airline ___ our suitcase.",
     "options": [
-      "passed / lost",
+      "pass / had lost",
       "had passed / lost",
       "passed / had lost",
       "were passing / lost"
@@ -588,7 +588,7 @@
     "correctIndex": 2,
     "correctExplanation": "Мы заметили после прохождения таможни (passed — точка отсчёта в Past Simple, т.к. уже есть инверсия did we notice), а чемодан авиакомпания потеряла ещё раньше (had lost — Past Perfect).",
     "optionExplanations": {
-      "0": "Потеря чемодана произошла до того, как они заметили это на таможне, поэтому нужен Past Perfect.",
+      "0": "Present Simple (pass) не подходит для рассказа о прошлом событии (did we notice).",
       "1": "Здесь времена перепутаны: получается, они потеряли чемодан уже после того, как прошли таможню.",
       "2": "Верно! Прошли таможню (Past Simple) и поняли, что чемодан потеряли ещё до прилёта (Past Perfect).",
       "3": "Past Continuous не подходит для завершённого прохождения таможни перед осознанием."
@@ -816,7 +816,7 @@
     "vibe": "gaming",
     "prompt": "Do you think the servers ___ back online by the time our raid starts?",
     "options": [
-      "will come",
+      "have come",
       "will be coming",
       "will have come",
       "will have been coming"
@@ -824,7 +824,7 @@
     "correctIndex": 2,
     "correctExplanation": "Вопрос о том, завершится ли событие (возвращение серверов в онлайн) к моменту начала рейда (by the time our raid starts), требует Future Perfect: will have come.",
     "optionExplanations": {
-      "0": "Future Simple не подчёркивает завершённость именно к моменту начала рейда.",
+      "0": "Present Perfect (have come) говорит о результате к настоящему моменту, а не к будущему началу рейда.",
       "1": "Future Continuous здесь неуместен: серверы либо уже работают, либо нет.",
       "2": "Верно! Future Perfect фиксирует ожидаемый результат к моменту в будущем.",
       "3": "Future Perfect Continuous с глаголом мгновенного перехода в состояние (come online) не используется."
@@ -922,9 +922,9 @@
     "topics": ["future_perfect", "future_perfect_continuous"],
     "level": "B2",
     "vibe": "tech",
-    "prompt": "They ___ (not / migrate) the entire database before the Monday morning rush.",
+    "prompt": "By 9 a.m. Monday, they still ___ (not / migrate) the entire database.",
     "acceptedAnswers": ["won't have migrated", "will not have migrated"],
-    "explanation": "Действие не завершится к утру понедельника — отрицательная форма Future Perfect: won't have migrated / will not have migrated."
+    "explanation": "Действие ещё не завершится к конкретной точке в будущем (By 9 a.m. Monday) — отрицательная форма Future Perfect: won't have migrated / will not have migrated."
   },
   {
     "id": "b5_fp_fpc_10",

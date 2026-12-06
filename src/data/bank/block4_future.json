@@ -74,14 +74,14 @@
     "level": "C1",
     "vibe": "university",
     "prompt": "___ me the lecture slides once the professor uploads them?",
-    "options": ["Are you sending", "Will you send", "Do you send", "Will you be sending"],
+    "options": ["Are you sending", "Will you send", "Do you send", "Did you send"],
     "correctIndex": 1,
     "correctExplanation": "Вежливая просьба что-то сделать в будущем (Will you...?) строится с помощью Future Simple.",
     "optionExplanations": {
       "0": "Are you sending спрашивает о заранее принятом плане, а не выражает просьбу.",
       "1": "Верно: конструкция Will you + V1...? — стандартный способ попросить о чём-то в будущем.",
       "2": "Do you send спрашивает о регулярной привычке.",
-      "3": "Will you be sending? — это деликатный вопрос о планах, чтобы не показаться навязчивым, но с once the professor uploads them нужна прямая просьба о конкретном действии."
+      "3": "Past Simple (Did you send) спрашивает о прошлом, что противоречит будущему условию once the professor uploads them."
     }
   },
   {
@@ -100,9 +100,9 @@
     "topics": ["future_simple"],
     "level": "B1",
     "vibe": "anime",
-    "prompt": "I don't think this anime ___ (get) a second season anytime soon.",
-    "acceptedAnswers": ["will get", "'ll get"],
-    "explanation": "После I don't think для прогноза о будущем используется Future Simple (will get). Отрицание уже есть в первой части предложения."
+    "prompt": "Oh, you haven't seen this anime yet? Hang on, I ___ (send) you the watch order right now.",
+    "acceptedAnswers": ["will send", "'ll send"],
+    "explanation": "Спонтанное решение в момент разговора (Hang on, ... right now) передаётся только через Future Simple (will send / 'll send)."
   },
   {
     "id": "b4_fs_08",
@@ -110,9 +110,9 @@
     "topics": ["future_simple"],
     "level": "B2",
     "vibe": "gaming",
-    "prompt": "If we rush mid without smokes, we ___ (not / win) this round.",
-    "acceptedAnswers": ["won't win", "will not win"],
-    "explanation": "В главном предложении условного предложения 1-го типа (First Conditional) для результата в будущем используется Future Simple (won't win / will not win)."
+    "prompt": "I promise I ___ (not / rush) mid without smokes again!",
+    "acceptedAnswers": ["won't rush", "will not rush"],
+    "explanation": "Для обещаний о будущем (I promise) используется Future Simple (won't rush / will not rush)."
   },
   {
     "id": "b4_fs_09",
@@ -290,14 +290,14 @@
     "level": "B2",
     "vibe": "travel",
     "prompt": "We checked the forecast and booked the Airbnb; we ___ a week in Lisbon this autumn.",
-    "options": ["will spend", "are going to spend", "spend", "will be spending"],
+    "options": ["will spend", "are going to spend", "spend", "spent"],
     "correctIndex": 1,
     "correctExplanation": "Заранее принятое решение и намерение на отпуск (checked... booked...) передаётся через are going to spend.",
     "optionExplanations": {
       "0": "Will не подходит, так как решение не спонтанное, а уже подкреплённое бронью.",
       "1": "Верно: чёткий заранее принятый план на осень (are going to spend).",
       "2": "Present Simple здесь не используется, это не расписание транспорта.",
-      "3": "Future Continuous здесь лишний, нет акцента на конкретном моменте процесса."
+      "3": "Past Simple (spent) относится к прошлому, а поездка запланирована на эту осень (this autumn)."
     }
   },
   {
@@ -324,14 +324,14 @@
     "level": "C1",
     "vibe": "university",
     "prompt": "___ your thesis topic before the semester ends, or are you sticking with AI ethics?",
-    "options": ["Will you change", "Are you going to change", "Do you change", "Will you be changing"],
+    "options": ["Will you change", "Are you going to change", "Do you change", "Have you changed"],
     "correctIndex": 1,
     "correctExplanation": "Вопрос о намерениях и планах собеседника («собираешься ли ты менять... или остаёшься с...») строится через Are you going to...?",
     "optionExplanations": {
       "0": "Will you change звучит как просьба «поменяй, пожалуйста», а не вопрос о намерении.",
       "1": "Верно: вопрос о сформированном решении/намерении (Are you going to change).",
       "2": "Do you change спрашивает о регулярном действии.",
-      "3": "Will you be changing в паре с or are you sticking звучит менее естественно, чем прямое сравнение планов через going to."
+      "3": "Present Perfect (Have you changed) спрашивает об уже совершённом действии, что противоречит вопросу о будущих планах (before the semester ends)."
     }
   },
   {
@@ -380,9 +380,9 @@
     "topics": ["future_going_to"],
     "level": "C1",
     "vibe": "tech",
-    "prompt": "With all these layoffs in the studio, the sequel ___ (obviously / get) delayed.",
-    "acceptedAnswers": ["is obviously going to get", "'s obviously going to get"],
-    "explanation": "Очевидный прогноз, основанный на текущей ситуации в студии (all these layoffs), строится с be going to: is obviously going to get."
+    "prompt": "— Why did you spin up a new staging server yesterday? — We ___ (migrate) the database this weekend.",
+    "acceptedAnswers": ["are going to migrate", "'re going to migrate"],
+    "explanation": "Решение было принято заранее (ещё вчера, когда подняли сервер), поэтому для намерения на выходные используется be going to: are going to migrate / 're going to migrate."
   },
   {
     "id": "b4_gt_11",
@@ -768,13 +768,13 @@
     "level": "B1",
     "vibe": "youtube",
     "prompt": "I've already written the script and booked the studio — I ___ the documentary next Monday.",
-    "options": ["will film", "am going to film", "will be filming", "film"],
+    "options": ["will film", "am going to film", "filmed", "film"],
     "correctIndex": 1,
     "correctExplanation": "Наличие предварительной подготовки (already written... booked...) ясно указывает на заранее принятый план — be going to.",
     "optionExplanations": {
       "0": "Will не подходит, так как решение было принято давно, о чём говорит подготовка.",
       "1": "Верно: заранее сформированный план и намерение (am going to film).",
-      "2": "Здесь не указан конкретный час процесса (например, at 3 PM), речь о самом факте плана на понедельник.",
+      "2": "Past Simple (filmed) относится к прошлому и не сочетается с next Monday.",
       "3": "Present Simple не используется для личных планов съёмок."
     }
   },

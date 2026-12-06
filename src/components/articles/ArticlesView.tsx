@@ -100,6 +100,7 @@ export function ArticlesView() {
   const currentQuestion = deck[deckIdx] ?? filteredPool[0];
   const activeQuestionIdRef = useRef<string | undefined>(currentQuestion?.id);
   activeQuestionIdRef.current = currentQuestion?.id;
+  const prevStreakRef = useRef(0);
   const isSentenceStart = currentQuestion.sentenceBefore.trim().length === 0;
 
   const isCorrectSelection = useCallback(
@@ -148,12 +149,14 @@ export function ArticlesView() {
         const nextStreak = streak + 1;
         const bonus = nextStreak % 5 === 0 ? 15 : 0;
         const gained = 5 + bonus;
+        prevStreakRef.current = 0;
         setCorrectCount((c) => c + 1);
         setStreak(nextStreak);
         setSessionXp((x) => x + gained);
         addXp(gained);
         setMissedIds((prev) => prev.filter((id) => id !== currentQuestion.id));
       } else {
+        prevStreakRef.current = streak;
         setStreak(0);
         setMissedIds((prev) =>
           prev.includes(currentQuestion.id) ? prev : [...prev, currentQuestion.id]
@@ -190,7 +193,7 @@ export function ArticlesView() {
   }, [currentQuestion, mistakesOnlyMode, missedIds.length, category, deckIdx, deck.length, filteredPool]);
 
   const handleAppeal = async () => {
-    if (!currentQuestion || selected === null || appealLoading) return;
+    if (!currentQuestion || selected === null || appealLoading || appealResult !== null) return;
     const reqQuestionId = currentQuestion.id;
     setAppealLoading(true);
     setAppealError(null);
@@ -216,7 +219,8 @@ export function ArticlesView() {
       if (activeQuestionIdRef.current !== reqQuestionId) return;
       setAppealResult(res);
       if (res.acceptable) {
-        const nextStreak = streak + 1;
+        const nextStreak = prevStreakRef.current + 1;
+        prevStreakRef.current = 0;
         const bonus = nextStreak % 5 === 0 ? 15 : 0;
         const gained = 5 + bonus;
         setCorrectCount((c) => c + 1);
@@ -527,7 +531,7 @@ export function ArticlesView() {
                   text={buildSpokenSentence(currentQuestion, currentQuestion.answer)}
                   label="Озвучить фразу"
                 />
-                {!answeredCorrectly && (
+                {!answeredCorrectly && appealResult === null && (
                   <button
                     type="button"
                     disabled={appealLoading}

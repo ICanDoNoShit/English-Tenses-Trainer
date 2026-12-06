@@ -12,8 +12,11 @@ export function normalizeClozeText(input: string): string {
     .replace(/\s+/g, ' ')
     .trim();
 
-  // Strip trailing punctuation if user added a period
-  text = text.replace(/[.!?]+$/, '').trim();
+  // Strip trailing punctuation per slash-separated blank segment if user added a period
+  text = text
+    .split(' / ')
+    .map((s) => s.replace(/[.!?]+$/, '').trim())
+    .join(' / ');
 
   // Expand ONLY unambiguous contractions
   text = text

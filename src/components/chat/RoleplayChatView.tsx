@@ -112,10 +112,15 @@ export function RoleplayChatView() {
       );
       if (sessionTokenRef.current !== token) return;
       setMessages([{ role: 'assistant', content: opener }]);
-    } catch {
+    } catch (err) {
       if (sessionTokenRef.current !== token) return;
-      // Fallback: let the user send the first message
+      // Fallback: let the user send the first message, but surface the error
       setMessages([]);
+      setError(
+        err instanceof Error
+          ? `Не удалось сгенерировать первую реплику: ${err.message}. Можешь начать диалог сам.`
+          : 'Не удалось сгенерировать первую реплику. Можешь начать диалог сам.'
+      );
     } finally {
       if (sessionTokenRef.current === token) {
         setLoading(false);
@@ -126,7 +131,7 @@ export function RoleplayChatView() {
   const handleSendTurn = async (e: React.FormEvent) => {
     e.preventDefault();
     const text = input.trim();
-    if (!text || loading) return;
+    if (!text || loading || reviewLoading) return;
 
     const token = sessionTokenRef.current;
     const nextMessages = [...messages, { role: 'user' as const, content: text }];
@@ -157,7 +162,7 @@ export function RoleplayChatView() {
   };
 
   const handleFinishAndReview = async () => {
-    if (userTurns === 0 || reviewLoading) return;
+    if (userTurns === 0 || loading || reviewLoading) return;
     const token = sessionTokenRef.current;
     setReviewLoading(true);
     setError('');
@@ -291,7 +296,7 @@ export function RoleplayChatView() {
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
         <div>
           <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
-            {activePreset.title}
+            {customScenario.trim() || activePreset.title}
           </p>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
             Твоих реплик: {userTurns} / 5 (можно завершить в любой момент)
@@ -302,7 +307,7 @@ export function RoleplayChatView() {
           {!review && (
             <button
               type="button"
-              disabled={userTurns === 0 || reviewLoading}
+              disabled={userTurns === 0 || loading || reviewLoading}
               onClick={handleFinishAndReview}
               className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
             >
@@ -372,7 +377,7 @@ export function RoleplayChatView() {
             />
             <button
               type="submit"
-              disabled={loading || !input.trim()}
+              disabled={loading || reviewLoading || !input.trim()}
               className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
             >
               <Send className="h-3.5 w-3.5" />

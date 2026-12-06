@@ -49,13 +49,33 @@ type MarkdownBlock =
   | { kind: 'heading'; text: string }
   | { kind: 'ul'; items: string[] }
   | { kind: 'ol'; items: string[] }
+  | { kind: 'code'; lines: string[] }
   | { kind: 'p'; lines: string[] };
 
 function parseMarkdownBlocks(text: string): MarkdownBlock[] {
   const lines = text.trim().split('\n').map((l) => l.trimEnd());
   const blocks: MarkdownBlock[] = [];
+  let inCodeBlock = false;
+  let codeLines: string[] = [];
 
   for (const rawLine of lines) {
+    if (/^\s*```/.test(rawLine)) {
+      if (!inCodeBlock) {
+        inCodeBlock = true;
+        codeLines = [];
+      } else {
+        blocks.push({ kind: 'code', lines: codeLines });
+        inCodeBlock = false;
+        codeLines = [];
+      }
+      continue;
+    }
+
+    if (inCodeBlock) {
+      codeLines.push(rawLine);
+      continue;
+    }
+
     if (!rawLine.trim()) {
       // Blank line terminates any open paragraph or list
       if (blocks.length > 0 && blocks[blocks.length - 1].kind !== 'heading') {
@@ -100,6 +120,10 @@ function parseMarkdownBlocks(text: string): MarkdownBlock[] {
     }
   }
 
+  if (inCodeBlock) {
+    blocks.push({ kind: 'code', lines: codeLines });
+  }
+
   return blocks.filter((b) => !(b.kind === 'p' && b.lines.length === 0));
 }
 
@@ -140,6 +164,17 @@ export function MarkdownText({
             <p key={bIdx} className="font-bold text-slate-900 dark:text-white">
               {renderInline(block.text)}
             </p>
+          );
+        }
+
+        if (block.kind === 'code') {
+          return (
+            <pre
+              key={bIdx}
+              className="overflow-x-auto rounded-lg border border-slate-200 bg-slate-100 p-2.5 font-mono text-[11px] text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+            >
+              <code>{block.lines.join('\n')}</code>
+            </pre>
           );
         }
 

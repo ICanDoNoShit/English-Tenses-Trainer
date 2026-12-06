@@ -201,7 +201,7 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
     ],
     contrasts: [
       {
-        vsTitleRu: 'Present Continuous vs Present Simple (временно vs постоянно)',
+        vsTitleRu: 'Present Simple vs Present Continuous (постоянно vs временно)',
         explanationRu:
           'Continuous подчёркивает временный характер ситуации или процесс в развитии; Simple — постоянное положение дел.',
         pairA: {
@@ -433,7 +433,7 @@ export const PART1_THEORY: Record<string, DetailedTopicTheory> = {
         },
       },
       {
-        vsTitleRu: 'Present Perfect Continuous vs Present Continuous (сколько времени vs прямо сейчас)',
+        vsTitleRu: 'Present Continuous vs Present Perfect Continuous (прямо сейчас vs сколько времени)',
         explanationRu:
           'Present Continuous говорит о том, что происходит в моменте; Present Perfect Continuous добавляет «историю» — сколько времени это уже длится.',
         pairA: {

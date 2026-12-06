@@ -107,6 +107,17 @@ export function LadderView() {
     void getAllQuestions().then(setQuestions);
   }, []);
 
+  useEffect(() => {
+    if (!theoryStep) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setTheoryStep(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [theoryStep]);
+
   const getMatchingForTopics = (topics: string[], types?: QuestionType[]) => {
     return questions.filter(
       (q) =>

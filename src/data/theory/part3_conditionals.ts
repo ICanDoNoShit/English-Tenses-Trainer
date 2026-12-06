@@ -73,12 +73,12 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
         explanationRu:
           'Zero Conditional описывает универсальное правило (верно всегда: «если нажать кнопку, дверь открывается»). First Conditional — конкретную ситуацию в будущем («если нажмёшь сейчас, дверь откроется»).',
         pairA: {
-          en: 'If you skip lectures, you fall behind. (общее правило для всех)',
-          ru: 'Если пропускать лекции, отстаёшь от программы.',
+          en: 'If you skip lectures, you fall behind.',
+          ru: 'Если пропускать лекции, отстаёшь от программы (общее правило для всех).',
         },
         pairB: {
-          en: "If you skip tomorrow's lecture, you'll miss the exam hints. (конкретно завтра)",
-          ru: 'Если пропустишь завтрашнюю лекцию, пропустишь подсказки к экзамену.',
+          en: "If you skip tomorrow's lecture, you'll miss the exam hints.",
+          ru: 'Если пропустишь завтрашнюю лекцию, пропустишь подсказки к экзамену (конкретно завтра).',
         },
       },
       {
@@ -86,12 +86,12 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
         explanationRu:
           'В Zero Conditional оба союза грамматически верны, но оттенки разные: when подчёркивает, что условие точно происходит регулярно, а if звучит чуть более гипотетически («в тех случаях, когда»).',
         pairA: {
-          en: 'When the sun sets, it gets dark. (неизбежно каждый день)',
-          ru: 'Когда солнце садится, темнеет.',
+          en: 'When the sun sets, it gets dark.',
+          ru: 'Когда солнце садится, темнеет (неизбежно каждый день).',
         },
         pairB: {
-          en: 'If a file is corrupted, the installer stops. (происходит не всегда, а при ошибке)',
-          ru: 'Если файл повреждён, установщик останавливается.',
+          en: 'If a file is corrupted, the installer stops.',
+          ru: 'Если файл повреждён, установщик останавливается (происходит не всегда, а при ошибке).',
         },
       },
     ],
@@ -175,12 +175,12 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
         explanationRu:
           'Разница не в грамматической «правильности», а в том, как говорящий оценивает шансы: First — это реальный план или высокая вероятность; Second — маловероятная фантазия или гипотеза.',
         pairA: {
-          en: "If I get the internship, I'll move to Berlin. (реальный шанс, жду оффер)",
-          ru: 'Если получу стажировку, перееду в Берлин.',
+          en: "If I get the internship, I'll move to Berlin.",
+          ru: 'Если получу стажировку, перееду в Берлин (реальный шанс, жду оффер).',
         },
         pairB: {
-          en: 'If I got a job at Nintendo, I would move to Kyoto. (пока скорее мечта)',
-          ru: 'Если бы я получил работу в Nintendo, я бы переехал в Киото.',
+          en: 'If I got a job at Nintendo, I would move to Kyoto.',
+          ru: 'Если бы я получил работу в Nintendo, я бы переехал в Киото (пока скорее мечта).',
         },
       },
       {
@@ -188,12 +188,12 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
         explanationRu:
           'С if вы делаете действие в ответ на проблему; с in case вы готовитесь заранее, до того как проблема возникнет.',
         pairA: {
-          en: "I'll buy a power bank if my phone battery dies on the trip. (куплю, когда сядет)",
-          ru: 'Я куплю пауэрбанк, если телефон сядет в поездке.',
+          en: "I'll buy a power bank if my phone battery dies on the trip.",
+          ru: 'Я куплю пауэрбанк, если телефон сядет в поездке (куплю, когда сядет).',
         },
         pairB: {
-          en: "I'll buy a power bank in case my phone battery dies on the trip. (куплю заранее)",
-          ru: 'Я куплю пауэрбанк на случай, если телефон сядет в поездке.',
+          en: "I'll buy a power bank in case my phone battery dies on the trip.",
+          ru: 'Я куплю пауэрбанк на случай, если телефон сядет в поездке (куплю заранее).',
         },
       },
     ],
@@ -265,8 +265,8 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
             ru: 'Если бы мне довелось переделывать приложение, я бы упростил экран знакомства.',
           },
           {
-            en: 'Had it not been for your carry in the final round, we would be stuck in Silver.',
-            ru: 'Если бы не твой керри в финальном раунде, мы бы так и сидели в Серебре.',
+            en: 'Were it not for the loud construction outside, I would be asleep right now.',
+            ru: 'Если бы не громкая стройка за окном, я бы сейчас уже спал.',
           },
         ],
       },
@@ -277,12 +277,12 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
         explanationRu:
           'Second Conditional — про настоящее или будущее («если бы сейчас/завтра...»). Third Conditional — про прошлое, которое уже закрыто и не изменится («если бы тогда...»).',
         pairA: {
-          en: "If I knew Python well, I'd automate this report. (я и сейчас не знаю)",
-          ru: 'Если бы я хорошо знал Python, я бы автоматизировал этот отчёт.',
+          en: "If I knew Python well, I'd automate this report.",
+          ru: 'Если бы я хорошо знал Python, я бы автоматизировал этот отчёт (я и сейчас не знаю).',
         },
         pairB: {
-          en: "If I had known Python back then, I would've automated it. (тогда в прошлом)",
-          ru: 'Если бы я тогда знал Python, я бы его автоматизировал.',
+          en: "If I had known Python back then, I would've automated it.",
+          ru: 'Если бы я тогда знал Python, я бы его автоматизировал (тогда в прошлом).',
         },
       },
       {
@@ -294,8 +294,8 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
           ru: 'Если бы я был богаче, я бы собрал кастомную механическую клавиатуру.',
         },
         pairB: {
-          en: 'If the server was down, nobody could log in anyway. (разговорный вариант)',
-          ru: 'Если бы сервер лежал, всё равно никто не смог бы войти.',
+          en: 'If the server was down, nobody could log in anyway.',
+          ru: 'Если бы сервер лежал, всё равно никто не смог бы войти (разговорный вариант).',
         },
       },
     ],
@@ -379,12 +379,12 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
         explanationRu:
           'В чистом Third Conditional и причина, и результат остались в прошлом. В Mixed (3+2) причина в прошлом, но её последствие ощущается прямо сейчас.',
         pairA: {
-          en: 'If I had gone to sleep earlier, I would have woken up on time. (и то, и то было утром)',
-          ru: 'Если бы я лёг раньше, я бы проснулся вовремя.',
+          en: 'If I had gone to sleep earlier, I would have woken up on time.',
+          ru: 'Если бы я лёг раньше, я бы проснулся вовремя (и то, и то было утром).',
         },
         pairB: {
-          en: "If I had gone to sleep earlier, I wouldn't be exhausted right now. (последствие сейчас)",
-          ru: 'Если бы я лёг раньше, я бы сейчас не был таким выжатым.',
+          en: "If I had gone to sleep earlier, I wouldn't be exhausted right now.",
+          ru: 'Если бы я лёг раньше, я бы сейчас не был таким выжатым (последствие сейчас).',
         },
       },
       {
@@ -462,29 +462,29 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
     ],
     contrasts: [
       {
-        vsTitleRu: 'Mixed (прошлое -> сейчас) vs Third Conditional (прошлое -> прошлое)',
+        vsTitleRu: 'Third Conditional (прошлое -> прошлое) vs Mixed (прошлое -> сейчас)',
         explanationRu:
           'Смотрите на время результата: если результат уже закончился в прошлом — это Third. Если результат длится в момент речи (now, today) — это Mixed.',
         pairA: {
-          en: 'If I had taken the map, we wouldn’t have got lost yesterday. (всё в прошлом)',
-          ru: 'Если бы я взял карту, мы бы вчера не заблудились.',
+          en: 'If I had taken the map, we wouldn’t have got lost yesterday.',
+          ru: 'Если бы я взял карту, мы бы вчера не заблудились (всё в прошлом).',
         },
         pairB: {
-          en: 'If I had taken the map, we wouldn’t be lost right now. (сидим в лесу сейчас)',
-          ru: 'Если бы я взял карту, мы бы сейчас не потерялись.',
+          en: 'If I had taken the map, we wouldn’t be lost right now.',
+          ru: 'Если бы я взял карту, мы бы сейчас не потерялись (сидим в лесу сейчас).',
         },
       },
       {
-        vsTitleRu: 'Mixed (факт сейчас -> прошлое) vs Second Conditional (факт сейчас -> сейчас)',
+        vsTitleRu: 'Second Conditional (факт сейчас -> сейчас) vs Mixed (факт сейчас -> прошлое)',
         explanationRu:
           'Во втором смешанном типе условие постоянно верно сейчас, но нас интересует конкретный прошлый поступок. В Second Conditional и результат относится к настоящему/будущему.',
         pairA: {
-          en: 'If he were more organized, he wouldn’t miss deadlines. (обычно, вообще)',
-          ru: 'Если бы он был более организованным, он бы не срывал дедлайны.',
+          en: 'If he were more organized, he wouldn’t miss deadlines.',
+          ru: 'Если бы он был более организованным, он бы не срывал дедлайны (обычно, вообще).',
         },
         pairB: {
-          en: 'If he were more organized, he wouldn’t have missed yesterday’s deadline. (вчерашний случай)',
-          ru: 'Если бы он был более организованным, он бы не сорвал вчерашний дедлайн.',
+          en: 'If he were more organized, he wouldn’t have missed yesterday’s deadline.',
+          ru: 'Если бы он был более организованным, он бы не сорвал вчерашний дедлайн (вчерашний случай).',
         },
       },
     ],
@@ -567,12 +567,12 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
         explanationRu:
           'Past Simple описывает статичное состояние, которое вам не нравится («сейчас факт такой»). Would выражает динамичное недовольство действием, привычкой или ожиданием перемен от кого-то другого.',
         pairA: {
-          en: 'I wish my room were quieter. (факт: сейчас шумно)',
-          ru: 'Жаль, что у меня в комнате не так тихо.',
+          en: 'I wish my room were quieter.',
+          ru: 'Жаль, что у меня в комнате не так тихо (факт: сейчас шумно).',
         },
         pairB: {
-          en: 'I wish my neighbor would stop drilling at 8 a.m. (раздражающее действие)',
-          ru: 'Вот бы сосед перестал сверлить в 8 утра.',
+          en: 'I wish my neighbor would stop drilling at 8 a.m.',
+          ru: 'Вот бы сосед перестал сверлить в 8 утра (раздражающее действие).',
         },
       },
       {
@@ -580,12 +580,12 @@ export const PART3_THEORY: Record<string, DetailedTopicTheory> = {
         explanationRu:
           'Past Simple относится к настоящему («жаль, что сейчас не знаю»), а Past Perfect — к прошлому («жаль, что тогда не сделал»).',
         pairA: {
-          en: 'I wish I knew how to edit videos well. (сейчас не умею)',
-          ru: 'Жаль, что я не умею хорошо монтировать видео.',
+          en: 'I wish I knew how to edit videos well.',
+          ru: 'Жаль, что я не умею хорошо монтировать видео (сейчас не умею).',
         },
         pairB: {
-          en: 'I wish I had learned video editing last summer. (упустил время тогда)',
-          ru: 'Жаль, что я не научился монтажу видео прошлым летом.',
+          en: 'I wish I had learned video editing last summer.',
+          ru: 'Жаль, что я не научился монтажу видео прошлым летом (упустил время тогда).',
         },
       },
     ],

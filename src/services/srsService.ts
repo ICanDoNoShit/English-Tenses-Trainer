@@ -6,7 +6,7 @@ const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 export async function markSrsResult(
   questionId: string,
   isCorrect: boolean,
-  options?: { forceRemove?: boolean }
+  options?: { revertWrong?: boolean }
 ): Promise<void> {
   const all = await getAllSrsRecords();
   const existing = all.find((r) => r.questionId === questionId);
@@ -23,10 +23,17 @@ export async function markSrsResult(
     return;
   }
 
-  if (options?.forceRemove) {
-    if (existing) {
+  if (options?.revertWrong) {
+    if (!existing) return;
+    if (existing.wrongCount <= 1) {
       await deleteSrsRecord(questionId);
+      return;
     }
+    await saveSrsRecord({
+      ...existing,
+      wrongCount: existing.wrongCount - 1,
+      lastReviewedAt: Date.now(),
+    });
     return;
   }
 

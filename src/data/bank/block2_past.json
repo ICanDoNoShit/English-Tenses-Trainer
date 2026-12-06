@@ -347,12 +347,12 @@
     "level": "B2",
     "vibe": "tech",
     "prompt": "The server ___ every few minutes all afternoon before the reboot.",
-    "options": ["was crashing", "crashed", "crashes", "has crashed"],
+    "options": ["was crashing", "is crashing", "crashes", "has crashed"],
     "correctIndex": 0,
     "correctExplanation": "Повторяющийся процесс на протяжении периода в прошлом (all afternoon) — Past Continuous (was crashing).",
     "optionExplanations": {
       "0": "Верно: was crashing показывает продолжавшуюся проблему в течение всего дня.",
-      "1": "Past Simple звучит как один единичный сбой, а не серия падений every few minutes all afternoon.",
+      "1": "Present Continuous описывает то, что происходит прямо сейчас, а не до прошлой перезагрузки (before the reboot).",
       "2": "Present Simple не согласуется с контекстом до перезагрузки (before the reboot).",
       "3": "Present Perfect не подходит, если период уже закончился до перезагрузки."
     }
@@ -684,8 +684,8 @@
     "level": "B2",
     "vibe": "university",
     "prompt": "She ___ (take) notes on her iPad while the lecturer was explaining the theorem.",
-    "acceptedAnswers": ["was taking"],
-    "explanation": "Два параллельных длительных действия в прошлом (while... was explaining) -> Past Continuous (was taking)."
+    "acceptedAnswers": ["was taking", "took"],
+    "explanation": "Два параллельных длительных действия в прошлом (while... was explaining) — обычно Past Continuous (was taking), хотя разговорный Past Simple (took) здесь тоже допустим."
   },
   {
     "id": "b2_mix_11",

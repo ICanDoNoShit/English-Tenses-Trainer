@@ -157,7 +157,7 @@
     "topics": ["present_perfect"],
     "level": "B2",
     "vibe": "youtube",
-    "prompt": "The creator ___ (already / delete) the controversial clip from the channel.",
+    "prompt": "You can't watch it now — the creator ___ (already / delete) the controversial clip from the channel.",
     "acceptedAnswers": ["'s already deleted", "has already deleted"],
     "explanation": "Действие уже совершено и имеет результат сейчас (клипа на канале больше нет), поэтому нужен Present Perfect: has/'s already deleted."
   },

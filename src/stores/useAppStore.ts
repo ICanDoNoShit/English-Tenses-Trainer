@@ -46,6 +46,7 @@ export interface PracticeSession {
   blitzMode?: boolean;
   infiniteMode?: boolean;
   comboStreak?: number;
+  prevComboStreak?: number;
   bestCombo?: number;
   infiniteEarnedXp?: number;
   lastSessionReward?: SessionReward;
@@ -59,6 +60,7 @@ type StartSessionInput = Omit<
   | 'correctCount'
   | 'answeredCount'
   | 'comboStreak'
+  | 'prevComboStreak'
   | 'bestCombo'
   | 'infiniteEarnedXp'
   | 'lastSessionReward'
@@ -94,6 +96,7 @@ interface AppState {
   recordCompletedSession: (entry: SessionHistoryEntry, stepId?: string) => void;
   replaySession: () => void;
   nextQuestion: () => void;
+  removeQuestionFromSession: (questionId: string) => void;
   finishInfiniteSession: () => void;
   endSession: () => void;
   setCheatSheetOpen: (open: boolean) => void;
@@ -236,6 +239,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       };
     }
 
+    const prevBestStreak = Math.max(current.bestStreakDays ?? 0, current.streakDays ?? 0);
     let streakDays = current.streakDays;
     if (current.lastPracticeDate !== today) {
       const yesterdayDate = new Date();
@@ -249,7 +253,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       topicStats: updatedStats,
       modeStats: updatedModes,
       streakDays,
-      bestStreakDays: Math.max(current.bestStreakDays ?? 0, streakDays),
+      bestStreakDays: Math.max(prevBestStreak, streakDays),
       lastPracticeDate: today,
     };
     saveSettings(next);
@@ -266,6 +270,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         correctCount: 0,
         answeredCount: 0,
         comboStreak: 0,
+        prevComboStreak: undefined,
         bestCombo: 0,
         infiniteEarnedXp: 0,
         lessonPhase: session.lessonPhase ?? (session.isGuidedLesson ? 'theory' : 'practice'),
@@ -299,6 +304,7 @@ export const useAppStore = create<AppState>((set, get) => ({
           answeredCount: s.answeredCount + 1,
           correctCount: s.correctCount + (isCorrect ? 1 : 0),
           comboStreak: nextCombo,
+          prevComboStreak: isCorrect ? undefined : (s.comboStreak ?? 0),
           bestCombo: nextBestCombo,
           infiniteEarnedXp: (s.infiniteEarnedXp ?? 0) + deltaXp,
         },
@@ -319,7 +325,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     let deltaXp = 0;
     if (s) {
       if (s.infiniteMode) {
-        const nextCombo = (s.comboStreak ?? 0) + 1;
+        const nextCombo = (s.prevComboStreak ?? s.comboStreak ?? 0) + 1;
         const nextBestCombo = Math.max(s.bestCombo ?? 0, nextCombo);
         deltaXp = 10 + (nextCombo % 5 === 0 ? 15 : 0);
         set({
@@ -327,6 +333,7 @@ export const useAppStore = create<AppState>((set, get) => ({
             ...s,
             correctCount: Math.min(s.answeredCount, s.correctCount + 1),
             comboStreak: nextCombo,
+            prevComboStreak: undefined,
             bestCombo: nextBestCombo,
             infiniteEarnedXp: (s.infiniteEarnedXp ?? 0) + deltaXp,
           },
@@ -471,6 +478,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         correctCount: 0,
         answeredCount: 0,
         comboStreak: 0,
+        prevComboStreak: undefined,
         bestCombo: 0,
         infiniteEarnedXp: 0,
         lessonPhase: 'practice',
@@ -491,6 +499,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         set({
           session: {
             ...s,
+            runId: createRunId(),
             questions: shuffled,
             currentIndex: 0,
           },
@@ -511,6 +520,19 @@ export const useAppStore = create<AppState>((set, get) => ({
     } else {
       set({ session: { ...s, currentIndex: s.currentIndex + 1 } });
     }
+  },
+
+  removeQuestionFromSession: (questionId) => {
+    const s = get().session;
+    if (!s) return;
+    const nextQuestions = s.questions.filter((q) => q.id !== questionId);
+    set({
+      session: {
+        ...s,
+        questions: nextQuestions,
+        currentIndex: Math.min(s.currentIndex, nextQuestions.length),
+      },
+    });
   },
 
   finishInfiniteSession: () => {

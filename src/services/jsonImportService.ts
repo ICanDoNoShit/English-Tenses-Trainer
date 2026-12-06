@@ -33,7 +33,7 @@ export function isOffTopicQuestion(q: AnyQuestionRaw): boolean {
     if (hasSlashHint) return true;
   }
 
-  if (q.type === 'cloze') {
+  if (q.type === 'cloze' && !q.topics.includes('connectors')) {
     const allNonVerb = q.acceptedAnswers.every((ans) =>
       NON_VERB_WORDS.has(ans.trim().toLowerCase())
     );
@@ -107,7 +107,7 @@ export function isMismatchedSingleTopicQuestion(q: AnyQuestionRaw): boolean {
     if (/present perfect|past simple|past continuous/i.test(expl) && !/в отличие|не\s+present|вместо/i.test(expl)) {
       return true;
     }
-    if (q.type === 'cloze') {
+    if (q.type === 'cloze' && !q.topics.includes('connectors')) {
       const hasNonContinuousAux = q.acceptedAnswers.some((a) =>
         /\b(have|has|haven't|hasn't|had|hadn't|did|didn't|was|were|will)\b/i.test(a)
       );
@@ -139,25 +139,53 @@ export function extractJsonString(rawText: string): string {
   const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (fenceMatch && fenceMatch[1]) {
     cleaned = fenceMatch[1].trim();
+  } else {
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
   }
 
   const firstObj = cleaned.indexOf('{');
   const firstArr = cleaned.indexOf('[');
   let start = -1;
-  let end = -1;
-
   if (firstObj !== -1 && (firstArr === -1 || firstObj < firstArr)) {
     start = firstObj;
-    end = cleaned.lastIndexOf('}');
   } else if (firstArr !== -1) {
     start = firstArr;
-    end = cleaned.lastIndexOf(']');
+  }
+  if (start === -1) return cleaned;
+
+  const openChar = cleaned[start];
+  const closeChar = openChar === '{' ? '}' : ']';
+  let depth = 0;
+  let inString = false;
+  let escape = false;
+
+  for (let i = start; i < cleaned.length; i++) {
+    const ch = cleaned[i];
+    if (escape) {
+      escape = false;
+      continue;
+    }
+    if (ch === '\\' && inString) {
+      escape = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      continue;
+    }
+    if (inString) continue;
+    if (ch === openChar) {
+      depth++;
+    } else if (ch === closeChar) {
+      depth--;
+      if (depth === 0) {
+        return cleaned.slice(start, i + 1);
+      }
+    }
   }
 
-  if (start !== -1 && end > start) {
-    cleaned = cleaned.slice(start, end + 1);
-  }
-  return cleaned;
+  const fallbackEnd = cleaned.lastIndexOf(closeChar);
+  return fallbackEnd > start ? cleaned.slice(start, fallbackEnd + 1) : cleaned.slice(start);
 }
 
 export function parseAndValidateQuestionPack(

@@ -10,9 +10,12 @@ export async function recordCanonicalErrorTags(
   const existing = await getAllErrorLogs();
   const map = new Map(existing.map((e) => [e.tag, e]));
 
+  const seenCanonicalTags = new Set<string>();
+
   for (const item of tags) {
     const canonical = CANONICAL_TAG_MAP[item.tag];
-    if (!canonical) continue;
+    if (!canonical || seenCanonicalTags.has(canonical.tag)) continue;
+    seenCanonicalTags.add(canonical.tag);
 
     const prev = map.get(canonical.tag);
     const updated: ErrorLogEntry = {

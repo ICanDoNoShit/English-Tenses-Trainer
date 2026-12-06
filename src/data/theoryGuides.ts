@@ -299,9 +299,9 @@ export const TOPIC_THEORY: Record<string, TopicTheory> = {
     ],
     mistakes: [
       {
-        wrongEn: 'While I was watching anime, I was eating pizza and then I was going to bed.',
-        rightEn: 'While I was watching anime, I ate pizza and then went to bed.',
-        whyRu: 'Последовательные законченные действия («поел, потом лёг спать») всегда идут в Past Simple.',
+        wrongEn: 'While I was watching anime, my friend was knocking on the door.',
+        rightEn: 'While I was watching anime, my friend knocked on the door.',
+        whyRu: 'Фоновый процесс идёт в Past Continuous (was watching), а внезапное короткое действие, которое его прерывает, — всегда в Past Simple (knocked).',
       },
     ],
     markersRu: 'while, when, at 8 PM yesterday, all evening.',
@@ -422,7 +422,7 @@ export const TOPIC_THEORY: Record<string, TopicTheory> = {
         translationRu: 'Я собираюсь начать тренировать говорение каждое утро.',
       },
       {
-        scenarioRu: 'Точная договорённость с другими людьми / расписание',
+        scenarioRu: 'Точная договорённость с другими людьми',
         exampleEn: 'We’re playing co-op tonight at 9.',
         translationRu: 'Мы сегодня в 9 вечера играем в кооп (уже договорились).',
       },
@@ -832,7 +832,7 @@ export const TOPIC_THEORY: Record<string, TopicTheory> = {
     formulas: {
       pos: 'although / even though + S + V  |  despite / in spite of + Noun / V-ing',
       neg: 'unless (= if not) + Present Simple',
-      q: 'Even though it was late, I kept reading.',
+      q: 'Did you keep reading even though it was late?',
     },
     whenToUse: [
       {

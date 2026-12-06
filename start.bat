@@ -18,7 +18,6 @@ if not exist "node_modules" (
 )
 
 echo [2/2] Запуск локального сервера и открытие браузера...
-start "" cmd /c "timeout /t 2 /nobreak >nul && start http://localhost:5173"
-call npm run dev -- --port 5173 --strictPort
+call npm run dev -- --port 5173 --strictPort --open
 
 pause

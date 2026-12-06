@@ -1,5 +1,5 @@
 import { MessageCircleQuestion, Send } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { askFollowUpViaGroq } from '../../services/aiService';
 import { useAppStore } from '../../stores/useAppStore';
 import type { FollowUpMessage } from '../../types/storage';
@@ -22,11 +22,21 @@ export function FollowUpChat({
   const [history, setHistory] = useState<FollowUpMessage[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const contextTokenRef = useRef(0);
+
+  useEffect(() => {
+    contextTokenRef.current += 1;
+    setHistory([]);
+    setQuestion('');
+    setError('');
+    setLoading(false);
+  }, [promptContext, userAnswer]);
 
   const handleAsk = async (e: React.FormEvent) => {
     e.preventDefault();
     const q = question.trim();
     if (!q || loading) return;
+    const reqToken = contextTokenRef.current;
     setLoading(true);
     setError('');
     try {
@@ -40,6 +50,7 @@ export function FollowUpChat({
         },
         setGroqKeys
       );
+      if (contextTokenRef.current !== reqToken) return;
       setHistory((prev) => [
         ...prev,
         { role: 'user', content: q, createdAt: Date.now() },
@@ -47,9 +58,12 @@ export function FollowUpChat({
       ]);
       setQuestion('');
     } catch (err) {
+      if (contextTokenRef.current !== reqToken) return;
       setError(err instanceof Error ? err.message : 'Ошибка запроса к Groq');
     } finally {
-      setLoading(false);
+      if (contextTokenRef.current === reqToken) {
+        setLoading(false);
+      }
     }
   };
 

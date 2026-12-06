@@ -53,8 +53,9 @@ export function MistakesView() {
       getAllSrsRecords(),
       getAllErrorLogs(),
     ]);
+    const existingIds = new Set(allQ.map((q) => q.id));
     setDueQuestions(allQ.filter((q) => dueIds.includes(q.id)));
-    setSrsAll(allSrs);
+    setSrsAll(allSrs.filter((r) => existingIds.has(r.questionId)));
     setErrorLogs(logs);
   };
 
@@ -422,63 +423,69 @@ export function MistakesView() {
           </label>
         </div>
 
-        <div className="grid items-start gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleTopics.map((t) => {
-            const barColor =
-              t.accuracy === null
-                ? 'bg-slate-400'
-                : t.accuracy >= 85
-                  ? 'bg-emerald-500'
-                  : t.accuracy >= 60
-                    ? 'bg-amber-500'
-                    : 'bg-rose-500';
+        {visibleTopics.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500 dark:border-slate-800">
+            Пока нет тем с зафиксированными ошибками.
+          </p>
+        ) : (
+          <div className="grid items-start gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleTopics.map((t) => {
+              const barColor =
+                t.accuracy === null
+                  ? 'bg-slate-400'
+                  : t.accuracy >= 85
+                    ? 'bg-emerald-500'
+                    : t.accuracy >= 60
+                      ? 'bg-amber-500'
+                      : 'bg-rose-500';
 
-            return (
-              <div
-                key={t.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate font-semibold text-slate-800 dark:text-slate-200">
-                    {t.shortTitle}
-                  </span>
-                  {t.accuracy !== null ? (
-                    <span
-                      className={`font-bold ${
-                        t.accuracy >= 85
-                          ? 'text-emerald-600 dark:text-emerald-400'
-                          : t.accuracy >= 60
-                            ? 'text-amber-600 dark:text-amber-400'
-                            : 'text-rose-600 dark:text-rose-400'
-                      }`}
-                    >
-                      {t.accuracy}% ({t.errors} ош.)
+              return (
+                <div
+                  key={t.id}
+                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/60"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-semibold text-slate-800 dark:text-slate-200">
+                      {t.shortTitle}
                     </span>
-                  ) : (
-                    <span className="text-slate-400">Нет попыток</span>
+                    {t.accuracy !== null ? (
+                      <span
+                        className={`font-bold ${
+                          t.accuracy >= 85
+                            ? 'text-emerald-600 dark:text-emerald-400'
+                            : t.accuracy >= 60
+                              ? 'text-amber-600 dark:text-amber-400'
+                              : 'text-rose-600 dark:text-rose-400'
+                        }`}
+                      >
+                        {t.accuracy}% ({t.errors} ош.)
+                      </span>
+                    ) : (
+                      <span className="text-slate-400">Нет попыток</span>
+                    )}
+                  </div>
+
+                  {t.accuracy !== null && (
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                      <div className={`h-full ${barColor}`} style={{ width: `${t.accuracy}%` }} />
+                    </div>
+                  )}
+
+                  {t.errors > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => handleStartWeakTopic(t.id)}
+                      className="mt-2.5 inline-flex items-center justify-center gap-1 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-medium text-indigo-600 hover:bg-indigo-500/20 dark:text-indigo-300"
+                    >
+                      <Play className="h-3 w-3" />
+                      <span>Отработать тему</span>
+                    </button>
                   )}
                 </div>
-
-                {t.accuracy !== null && (
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                    <div className={`h-full ${barColor}`} style={{ width: `${t.accuracy}%` }} />
-                  </div>
-                )}
-
-                {t.errors > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => handleStartWeakTopic(t.id)}
-                    className="mt-2.5 inline-flex items-center justify-center gap-1 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-medium text-indigo-600 hover:bg-indigo-500/20 dark:text-indigo-300"
-                  >
-                    <Play className="h-3 w-3" />
-                    <span>Отработать тему</span>
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Section 4: Session History Chart */}

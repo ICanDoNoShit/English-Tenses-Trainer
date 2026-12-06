@@ -30,7 +30,7 @@ interface TrainerDBSchema extends DBSchema {
 const DB_NAME = 'english-tenses-trainer-db';
 const DB_VERSION = 1;
 const CURATED_BANK_V2_FLAG = 'tense_lab_curated_bank_v2';
-const BUILTIN_SYNC_V3_FLAG = 'tense_lab_builtin_sync_v3';
+const BUILTIN_SYNC_V4_FLAG = 'tense_lab_builtin_sync_v4';
 
 let dbPromise: Promise<IDBPDatabase<TrainerDBSchema>> | null = null;
 let initPromise: Promise<void> | null = null;
@@ -63,24 +63,24 @@ async function seedAndMigrateDB(db: IDBPDatabase<TrainerDBSchema>): Promise<void
     await delTx.done;
   }
 
-  const syncBuiltinV3 =
-    typeof localStorage !== 'undefined' && !localStorage.getItem(BUILTIN_SYNC_V3_FLAG);
-  if (syncBuiltinV3) {
+  const syncBuiltinV4 =
+    typeof localStorage !== 'undefined' && !localStorage.getItem(BUILTIN_SYNC_V4_FLAG);
+  if (syncBuiltinV4) {
     const syncTx = db.transaction('questions', 'readwrite');
     for (const item of STARTER_QUESTIONS) {
       await syncTx.store.put(item);
     }
     await syncTx.done;
-    localStorage.setItem(BUILTIN_SYNC_V3_FLAG, '1');
+    localStorage.setItem(BUILTIN_SYNC_V4_FLAG, '1');
   }
 
-  const syncedIds = syncBuiltinV3 ? new Set(STARTER_QUESTIONS.map((q) => q.id)) : new Set<string>();
+  const syncedIds = syncBuiltinV4 ? new Set(STARTER_QUESTIONS.map((q) => q.id)) : new Set<string>();
   const existingHashes = new Set(
     existing
       .filter((q) => !badIdSet.has(q.id))
       .map((q) => q.contentHash)
   );
-  if (syncBuiltinV3) {
+  if (syncBuiltinV4) {
     for (const item of STARTER_QUESTIONS) {
       existingHashes.add(item.contentHash);
     }

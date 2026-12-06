@@ -178,7 +178,7 @@ export function computeBadges(settings: AppSettings): AchievementBadge[] {
       id: 'block_7_master',
       icon: '🎙️',
       title: 'Идеальный Блок 7',
-      description: 'Закрыть весь Блок 7 (Залог, герундий) на 100%',
+      description: 'Закрыть весь Блок 7 (Залог, герундий, модальные в прошлом и связки) на 100%',
       unlocked: isBlockPerfect('block_7'),
     },
     {

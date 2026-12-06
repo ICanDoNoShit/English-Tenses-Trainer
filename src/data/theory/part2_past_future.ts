@@ -169,7 +169,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
         },
       },
       {
-        vsTitleRu: 'Past Perfect Continuous vs Past Continuous',
+        vsTitleRu: 'Past Continuous vs Past Perfect Continuous',
         explanationRu:
           'Past Continuous просто показывает срез момента в прошлом («что делал в 8 вечера?»), без указания, сколько времени это уже длилось до того. Past Perfect Continuous обязательно считает «пробег» процесса до этой точки.',
         pairA: {
@@ -270,16 +270,16 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
         },
       },
       {
-        vsTitleRu: 'Future Simple vs Present Simple в придаточных времени',
+        vsTitleRu: 'Present Simple vs Present Perfect в придаточном времени',
         explanationRu:
-          'После союзов when, as soon as, until, before, after, if носители НЕ ставят will — используется Present Simple, хотя перевод на русский идёт будущим временем.',
+          'После союзов when, as soon as, until, before, after, if носители НЕ ставят will — используется Present Simple, а чтобы подчеркнуть полную завершённость к моменту главного действия — Present Perfect.',
         pairA: {
           en: 'I’ll text you as soon as the render finishes.',
           ru: 'Я напишу тебе, как только рендер закончится (верно: Present Simple после as soon as).',
         },
         pairB: {
           en: 'I’ll text you as soon as the render has finished.',
-          ru: 'Я напишу тебе, как только рендер полностью завершится (Present Perfect в придаточном подчёркивает полную завершённость; `will` здесь не ставится).',
+          ru: 'Я напишу тебе, как только рендер полностью завершится (Present Perfect в придаточном подчёркивает полную завершённость; will здесь не ставится).',
         },
       },
     ],
@@ -431,7 +431,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
     ],
     contrasts: [
       {
-        vsTitleRu: 'Future Continuous vs Future Simple',
+        vsTitleRu: 'Future Simple vs Future Continuous',
         explanationRu:
           'Future Simple называет факт или решение («сделаю»), а Future Continuous показывает процесс в разгаре («буду делать в тот момент») либо мягкий запрос без давления.',
         pairA: {
@@ -444,7 +444,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
         },
       },
       {
-        vsTitleRu: 'Future Continuous vs Present Continuous (для будущего)',
+        vsTitleRu: 'Present Continuous (для будущего) vs Future Continuous',
         explanationRu:
           'Present Continuous говорит о договорённости («что я делаю завтра вечером»). Future Continuous фокус делает именно на срезе времени или на том, что событие случится «само собой» по расписанию.',
         pairA: {
@@ -517,7 +517,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
     ],
     contrasts: [
       {
-        vsTitleRu: 'Future Perfect vs Future Simple',
+        vsTitleRu: 'Future Simple vs Future Perfect',
         explanationRu:
           'Future Simple просто сообщает, что действие случится («я сделаю это в пятницу»). Future Perfect гарантирует, что к пятнице оно уже будет готово.',
         pairA: {
@@ -601,7 +601,7 @@ export const PART2_THEORY: Record<string, DetailedTopicTheory> = {
         },
       },
       {
-        vsTitleRu: 'Future Perfect Continuous vs Future Continuous',
+        vsTitleRu: 'Future Continuous vs Future Perfect Continuous',
         explanationRu:
           'Future Continuous просто показывает, что действие будет идти в заданный момент; Future Perfect Continuous добавляет «счётчик времени» — сколько оно уже будет тянуться к этому моменту.',
         pairA: {

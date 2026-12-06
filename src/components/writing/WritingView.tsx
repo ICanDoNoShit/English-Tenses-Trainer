@@ -113,9 +113,15 @@ export function WritingView() {
     }
   };
 
+  const visibleEntries = filterUnreviewed
+    ? entries.filter((e) => e.status === 'unreviewed')
+    : entries;
+
   const handleBatchGroqCheck = async () => {
-    const targets = entries.filter((e) =>
-      selectedIds.length > 0 ? selectedIds.includes(e.id) : e.status === 'unreviewed'
+    const visibleIds = new Set(visibleEntries.map((e) => e.id));
+    const visibleSelectedIds = selectedIds.filter((id) => visibleIds.has(id));
+    const targets = visibleEntries.filter((e) =>
+      visibleSelectedIds.length > 0 ? visibleSelectedIds.includes(e.id) : e.status === 'unreviewed'
     );
     if (targets.length === 0) {
       setStatusMsg('Нет непроверенных или отмеченных предложений.');
@@ -128,7 +134,6 @@ export function WritingView() {
       const count = await reviewJournalEntriesViaGroq(batchTargets, setGroqKeys);
       const reviewedIds = new Set(batchTargets.slice(0, count).map((e) => e.id));
       const all = await getAllJournalEntries();
-      setEntries(all);
       for (const id of reviewedIds) {
         const updated = all.find((e) => e.id === id);
         if (updated?.aiFeedback) {
@@ -138,7 +143,6 @@ export function WritingView() {
         }
       }
       setSelectedIds((prev) => prev.filter((id) => !reviewedIds.has(id)));
-      await refreshCounts();
       setStatusMsg(
         targets.length > 8
           ? `Проверено через Groq: ${count} предл. (максимум 8 за один запрос — осталось ещё ${targets.length - count}).`
@@ -147,6 +151,8 @@ export function WritingView() {
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : 'Ошибка пакетной проверки');
     } finally {
+      await loadJournal();
+      await refreshCounts();
       setLoading(false);
     }
   };
@@ -170,10 +176,6 @@ export function WritingView() {
     await loadJournal();
     await refreshCounts();
   };
-
-  const visibleEntries = filterUnreviewed
-    ? entries.filter((e) => e.status === 'unreviewed')
-    : entries;
 
   const isDuplicateDraft = savedDraftText !== null && userText.trim() === savedDraftText;
 

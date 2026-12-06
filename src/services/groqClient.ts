@@ -29,6 +29,22 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function parseRetryAfterMs(header: string | null): number {
+  if (!header) return FIXED_COOLDOWN_MS;
+  const trimmed = header.trim();
+  let ms: number | null = null;
+  if (/^\d+(\.\d+)?$/.test(trimmed)) {
+    ms = Math.round(Number(trimmed) * 1000);
+  } else {
+    const parsedDate = Date.parse(trimmed);
+    if (!Number.isNaN(parsedDate)) {
+      ms = parsedDate - Date.now();
+    }
+  }
+  if (ms === null || !Number.isFinite(ms)) return FIXED_COOLDOWN_MS;
+  return Math.min(300_000, Math.max(5_000, ms));
+}
+
 function selectNextKey(keys: GroqKeyRecord[], startIndex: number): { record: GroqKeyRecord; index: number } | null {
   const now = Date.now();
   const len = keys.length;
@@ -137,19 +153,21 @@ export async function callGroqWithRotation(
       }
 
       if (res.status === 429) {
+        const cooldownMs = parseRetryAfterMs(res.headers.get('retry-after'));
+        const cooldownSec = Math.ceil(cooldownMs / 1000);
         keys = keys.map((k) =>
           k.id === record.id
             ? {
                 ...k,
                 status: 'cooldown',
-                cooldownUntil: Date.now() + FIXED_COOLDOWN_MS,
-                lastError: '429 Rate Limit (cooldown 60с)',
+                cooldownUntil: Date.now() + cooldownMs,
+                lastError: `429 Rate Limit (cooldown ${cooldownSec}с)`,
               }
             : k
         );
         saveGroqKeys(keys);
         onKeysUpdated?.(keys);
-        lastErrorMsg = 'Rate limit (429)';
+        lastErrorMsg = `Rate limit (429, ${cooldownSec}с)`;
         continue;
       }
 
@@ -173,6 +191,11 @@ export async function callGroqWithRotation(
         lastErrorMsg = `Groq server error (${res.status})`;
         await sleep(1200);
         continue;
+      }
+
+      if (res.status === 413 || res.status === 422) {
+        const errBody = await res.text();
+        throw new Error(`Groq HTTP ${res.status}: ${errBody.slice(0, 200)}`);
       }
 
       if (res.status === 404) {
@@ -219,6 +242,8 @@ export async function callGroqWithRotation(
       lastErrorMsg = err instanceof Error ? err.message : String(err);
       if (
         lastErrorMsg.startsWith('Groq HTTP 400') ||
+        lastErrorMsg.startsWith('Groq HTTP 413') ||
+        lastErrorMsg.startsWith('Groq HTTP 422') ||
         lastErrorMsg.startsWith('HTTP 400') ||
         lastErrorMsg.startsWith('Модель "')
       ) {
@@ -232,6 +257,8 @@ export async function callGroqWithRotation(
 }
 
 export async function testGroqKeyRecord(record: GroqKeyRecord, model: string): Promise<GroqKeyRecord> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 20_000);
   try {
     const res = await fetch(GROQ_ENDPOINT, {
       method: 'POST',
@@ -245,6 +272,7 @@ export async function testGroqKeyRecord(record: GroqKeyRecord, model: string): P
         max_completion_tokens: 32,
         temperature: 0,
       }),
+      signal: controller.signal,
     });
 
     if (res.ok) {
@@ -257,11 +285,13 @@ export async function testGroqKeyRecord(record: GroqKeyRecord, model: string): P
       };
     }
     if (res.status === 429) {
+      const cooldownMs = parseRetryAfterMs(res.headers.get('retry-after'));
+      const cooldownSec = Math.ceil(cooldownMs / 1000);
       return {
         ...record,
         status: 'cooldown',
-        cooldownUntil: Date.now() + FIXED_COOLDOWN_MS,
-        lastError: '429 Rate Limit (cooldown 60с)',
+        cooldownUntil: Date.now() + cooldownMs,
+        lastError: `429 Rate Limit (cooldown ${cooldownSec}с)`,
       };
     }
     if (res.status === 401 || res.status === 403) {
@@ -280,27 +310,48 @@ export async function testGroqKeyRecord(record: GroqKeyRecord, model: string): P
       ...record,
       lastError: err instanceof Error ? err.message : 'Сетевая ошибка',
     };
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
 export async function fetchAvailableGroqModels(): Promise<string[]> {
   const keys = loadGroqKeys();
-  const active = keys.find((k) => k.enabled && k.status !== 'invalid');
-  if (!active) {
+  const candidates = keys.filter((k) => k.enabled && k.status !== 'invalid');
+  if (candidates.length === 0) {
     throw new Error('Нет активного ключа Groq для загрузки списка моделей.');
   }
 
-  const res = await fetch(GROQ_MODELS_ENDPOINT, {
-    headers: { Authorization: `Bearer ${active.key}` },
-  });
-  if (!res.ok) {
-    throw new Error(`Не удалось загрузить модели Groq (HTTP ${res.status})`);
+  let lastError = 'Неизвестная ошибка';
+  for (const active of candidates) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 20_000);
+    try {
+      const res = await fetch(GROQ_MODELS_ENDPOINT, {
+        headers: { Authorization: `Bearer ${active.key}` },
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        lastError = `HTTP ${res.status}`;
+        if (res.status === 401 || res.status === 403 || res.status === 429) {
+          continue;
+        }
+        throw new Error(`Не удалось загрузить модели Groq (HTTP ${res.status})`);
+      }
+
+      const data = (await res.json()) as { data?: { id: string }[] };
+      const ignored = ['whisper', 'orpheus', 'guard', 'safeguard', 'tts'];
+      return (data.data ?? [])
+        .map((m) => m.id)
+        .filter((id) => !ignored.some((word) => id.toLowerCase().includes(word)))
+        .sort();
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : 'Сетевая ошибка';
+      continue;
+    } finally {
+      clearTimeout(timeoutId);
+    }
   }
 
-  const data = (await res.json()) as { data?: { id: string }[] };
-  const ignored = ['whisper', 'orpheus', 'guard', 'safeguard', 'tts'];
-  return (data.data ?? [])
-    .map((m) => m.id)
-    .filter((id) => !ignored.some((word) => id.toLowerCase().includes(word)))
-    .sort();
+  throw new Error(`Не удалось загрузить модели Groq (${lastError})`);
 }

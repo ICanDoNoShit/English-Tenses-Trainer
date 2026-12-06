@@ -17,16 +17,27 @@ export function isSpeechRecognitionSupported(): boolean {
   return Boolean(w.SpeechRecognition || w.webkitSpeechRecognition);
 }
 
+let pendingSpeakTimer: number | null = null;
+
+function clearPendingSpeakTimer(): void {
+  if (pendingSpeakTimer !== null) {
+    window.clearTimeout(pendingSpeakTimer);
+    pendingSpeakTimer = null;
+  }
+}
+
 export function isSpeechSynthesisSupported(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
 export function stopEnglishSpeech(): void {
+  clearPendingSpeakTimer();
   if (!isSpeechSynthesisSupported()) return;
   window.speechSynthesis.cancel();
 }
 
 export function speakEnglish(text: string): void {
+  clearPendingSpeakTimer();
   if (!isSpeechSynthesisSupported() || !text.trim()) return;
   const synth = window.speechSynthesis;
   const utterance = new SpeechSynthesisUtterance(text);
@@ -44,7 +55,10 @@ export function speakEnglish(text: string): void {
 
   if (synth.speaking || synth.pending) {
     synth.cancel();
-    setTimeout(() => synth.speak(utterance), 40);
+    pendingSpeakTimer = window.setTimeout(() => {
+      pendingSpeakTimer = null;
+      synth.speak(utterance);
+    }, 40);
   } else {
     synth.speak(utterance);
   }

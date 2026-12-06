@@ -31,6 +31,7 @@ export function SettingsView() {
 
   useEffect(() => {
     if (!hasActiveCooldown) return;
+    setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, [hasActiveCooldown]);
@@ -55,18 +56,23 @@ export function SettingsView() {
   };
 
   const handleTestAllKeys = async () => {
-    if (groqKeys.length === 0) return;
+    const keysSnapshot = useAppStore.getState().groqKeys;
+    if (keysSnapshot.length === 0) return;
     setTestingKeys(true);
     const model = getActiveGroqModel(settings);
-    const updated = [];
-    for (const k of groqKeys) {
-      if (!k.enabled) {
-        updated.push(k);
-        continue;
-      }
-      updated.push(await testGroqKeyRecord(k, model));
+    const resultsById = new Map<string, (typeof keysSnapshot)[number]>();
+    for (const k of keysSnapshot) {
+      if (!k.enabled) continue;
+      const tested = await testGroqKeyRecord(k, model);
+      resultsById.set(k.id, tested);
     }
-    setGroqKeys(updated);
+    const latestKeys = useAppStore.getState().groqKeys;
+    setGroqKeys(
+      latestKeys.map((k) => {
+        const tested = resultsById.get(k.id);
+        return tested ? { ...k, ...tested, enabled: k.enabled, label: k.label } : k;
+      })
+    );
     setTestingKeys(false);
   };
 
@@ -258,6 +264,11 @@ export function SettingsView() {
                   {id}
                 </option>
               ))}
+            {settings.groqModel &&
+              !AVAILABLE_GROQ_MODELS.some((m) => m.id === settings.groqModel) &&
+              !liveModels.includes(settings.groqModel) && (
+                <option value={settings.groqModel}>{settings.groqModel}</option>
+              )}
           </select>
           {modelsMsg && <p className="text-[11px] text-indigo-600 dark:text-indigo-300">{modelsMsg}</p>}
           <input

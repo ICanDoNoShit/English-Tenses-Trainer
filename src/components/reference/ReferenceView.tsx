@@ -72,7 +72,7 @@ export function ReferenceView() {
         </div>
 
         {tab === 'matrix' && (
-          <div className="inline-flex rounded-xl border border-slate-700 bg-slate-900 p-1 text-xs">
+          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 text-xs dark:border-slate-700 dark:bg-slate-900">
             {(
               [
                 ['pos', '+ Утверждение'],
@@ -85,7 +85,9 @@ export function ReferenceView() {
                 type="button"
                 onClick={() => setPolarity(p)}
                 className={`rounded-lg px-2.5 py-1 font-medium transition ${
-                  polarity === p ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                  polarity === p
+                    ? 'bg-indigo-600 text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 {label}
@@ -149,7 +151,7 @@ export function ReferenceView() {
                 if (items.length === 0) return null;
                 return (
                   <div key={cat.id}>
-                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       {cat.label}
                     </p>
                     <div className="flex flex-wrap gap-1.5 lg:flex-col">
@@ -190,7 +192,7 @@ export function ReferenceView() {
               {ASPECTS.map((aspect) => (
                 <div
                   key={aspect}
-                  className="rounded-lg bg-slate-900 px-3 py-2 text-center text-xs font-bold uppercase tracking-wider text-indigo-300"
+                  className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-center text-xs font-bold uppercase tracking-wider text-indigo-700 dark:border-transparent dark:bg-slate-900 dark:text-indigo-300"
                 >
                   {aspect}
                 </div>
@@ -198,7 +200,7 @@ export function ReferenceView() {
 
               {TIMES.map((time) => (
                 <div key={time} className="contents">
-                  <div className="flex items-center justify-center rounded-xl bg-slate-900 px-2 text-xs font-bold uppercase tracking-wider text-amber-300">
+                  <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-100 px-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:border-transparent dark:bg-slate-900 dark:text-amber-300">
                     {time}
                   </div>
                   {ASPECTS.map((aspect) => {
@@ -214,17 +216,21 @@ export function ReferenceView() {
                         onClick={() => setSelectedCellId(active ? null : cell.id)}
                         className={`flex flex-col justify-between rounded-xl border p-3 text-left transition ${
                           active
-                            ? 'border-indigo-500 bg-indigo-950/40'
-                            : 'border-slate-800 bg-slate-900/80 hover:border-indigo-500/60'
+                            ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40'
+                            : 'border-slate-200 bg-white hover:border-indigo-500/60 dark:border-slate-800 dark:bg-slate-900/80'
                         }`}
                       >
                         <div>
-                          <code className="inline-block rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-semibold text-amber-300">
+                          <code className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-slate-800 dark:text-amber-300">
                             {form.formula}
                           </code>
-                          <p className="mt-1.5 text-[11px] text-slate-400">{cell.meaningRu}</p>
+                          <p className="mt-1.5 text-[11px] text-slate-600 dark:text-slate-400">
+                            {cell.meaningRu}
+                          </p>
                         </div>
-                        <p className="mt-2 text-xs font-medium text-emerald-300">{form.example}</p>
+                        <p className="mt-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                          {form.example}
+                        </p>
                       </button>
                     );
                   })}
@@ -234,9 +240,9 @@ export function ReferenceView() {
           </div>
 
           {selectedCell && (
-            <div className="rounded-2xl border border-indigo-500/40 bg-slate-900 p-4">
+            <div className="rounded-2xl border border-indigo-500/40 bg-white p-4 dark:bg-slate-900">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base font-bold text-white">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
                   {selectedCell.time} {selectedCell.aspect}
                 </h3>
                 <div className="flex items-center gap-2">
@@ -258,17 +264,20 @@ export function ReferenceView() {
                   )}
                 </div>
               </div>
-              <p className="mt-1 text-xs text-slate-300">{selectedCell.meaningRu}</p>
-              <p className="mt-2 text-xs text-emerald-300">
+              <p className="mt-1 text-xs text-slate-700 dark:text-slate-300">
+                {selectedCell.meaningRu}
+              </p>
+              <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-300">
                 {selectedCell.forms[polarity].example}{' '}
-                <span className="text-slate-400">
+                <span className="text-slate-600 dark:text-slate-400">
                   — {selectedCell.forms[polarity].translationRu}
                 </span>
               </p>
-              <p className="mt-2 text-xs text-slate-400">
-                <strong className="text-slate-200">Маркеры:</strong> {selectedCell.markers}
+              <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+                <strong className="text-slate-900 dark:text-slate-200">Маркеры:</strong>{' '}
+                {selectedCell.markers}
               </p>
-              <p className="mt-1 text-xs text-amber-300">
+              <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
                 <strong>Ловушка:</strong> {selectedCell.commonTrapRu}
               </p>
             </div>
@@ -282,23 +291,38 @@ export function ReferenceView() {
           {CONFUSION_PAIRS.map((pair) => (
             <div
               key={pair.id}
-              className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/90 p-4"
+              className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/90"
             >
-              <h3 className="text-sm font-bold text-indigo-300">{pair.title}</h3>
+              <h3 className="text-sm font-bold text-indigo-700 dark:text-indigo-300">
+                {pair.title}
+              </h3>
               <div className="grid gap-2.5 sm:grid-cols-2">
-                <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                  <span className="text-[11px] font-bold text-amber-300">{pair.leftLabel}</span>
-                  <p className="mt-1 text-xs font-medium text-white">{pair.leftExample}</p>
-                  <p className="mt-1 text-[11px] text-slate-400">{pair.leftMeaningRu}</p>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+                  <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
+                    {pair.leftLabel}
+                  </span>
+                  <p className="mt-1 text-xs font-medium text-slate-900 dark:text-white">
+                    {pair.leftExample}
+                  </p>
+                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
+                    {pair.leftMeaningRu}
+                  </p>
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-                  <span className="text-[11px] font-bold text-emerald-300">{pair.rightLabel}</span>
-                  <p className="mt-1 text-xs font-medium text-white">{pair.rightExample}</p>
-                  <p className="mt-1 text-[11px] text-slate-400">{pair.rightMeaningRu}</p>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+                  <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                    {pair.rightLabel}
+                  </span>
+                  <p className="mt-1 text-xs font-medium text-slate-900 dark:text-white">
+                    {pair.rightExample}
+                  </p>
+                  <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
+                    {pair.rightMeaningRu}
+                  </p>
                 </div>
               </div>
-              <p className="text-xs text-slate-300">
-                <strong className="text-indigo-300">Правило:</strong> {pair.ruleOfThumbRu}
+              <p className="text-xs text-slate-700 dark:text-slate-300">
+                <strong className="text-indigo-700 dark:text-indigo-300">Правило:</strong>{' '}
+                {pair.ruleOfThumbRu}
               </p>
             </div>
           ))}
@@ -311,23 +335,25 @@ export function ReferenceView() {
           {CONDITIONALS_REF.map((item) => (
             <div
               key={item.name}
-              className="space-y-2 rounded-2xl border border-slate-800 bg-slate-900/90 p-4"
+              className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/90"
             >
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-white">{item.name}</h3>
-                <span className="rounded bg-indigo-500/15 px-2 py-0.5 text-[11px] text-indigo-300">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">{item.name}</h3>
+                <span className="rounded bg-indigo-500/15 px-2 py-0.5 text-[11px] text-indigo-700 dark:text-indigo-300">
                   {item.reality}
                 </span>
               </div>
-              <code className="block rounded-lg bg-slate-950 px-2.5 py-1.5 text-xs text-amber-300">
+              <code className="block rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs text-amber-700 dark:bg-slate-950 dark:text-amber-300">
                 {item.formula}
               </code>
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-medium text-emerald-300">{item.example}</p>
+                <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                  {item.example}
+                </p>
                 <TTSButton text={item.example} label="" />
               </div>
-              <p className="text-xs text-slate-400">{item.translationRu}</p>
-              <p className="text-[11px] text-slate-300">{item.notesRu}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400">{item.translationRu}</p>
+              <p className="text-[11px] text-slate-700 dark:text-slate-300">{item.notesRu}</p>
             </div>
           ))}
         </div>
@@ -336,7 +362,7 @@ export function ReferenceView() {
       {/* 4. STATIVE VERBS */}
       {tab === 'stative' && (
         <div className="space-y-3">
-          <div className="rounded-xl border border-amber-500/30 bg-amber-950/30 p-4 text-xs text-slate-200">
+          <div className="rounded-xl border border-amber-500/30 bg-amber-50 p-4 text-xs text-amber-950 dark:bg-amber-950/30 dark:text-slate-200">
             <strong>Главный принцип:</strong> глаголы состояния (<em>know, want, believe, belong,
             understand, seem</em>) описывают факт, а не процесс, поэтому обычно не ставятся в
             Continuous. Но у части глаголов есть два значения — состояние vs действие:
@@ -345,16 +371,26 @@ export function ReferenceView() {
             {STATIVE_TRAPS.map((item) => (
               <div
                 key={item.verb}
-                className="space-y-2 rounded-2xl border border-slate-800 bg-slate-900/90 p-4"
+                className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/90"
               >
-                <h3 className="text-base font-bold text-indigo-300">{item.verb}</h3>
-                <div className="rounded-lg bg-slate-950/60 p-2.5 text-xs">
-                  <span className="text-slate-400">Состояние ({item.stativeMeaning}):</span>
-                  <p className="mt-0.5 font-medium text-emerald-300">{item.stativeExample}</p>
+                <h3 className="text-base font-bold text-indigo-700 dark:text-indigo-300">
+                  {item.verb}
+                </h3>
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs dark:border-transparent dark:bg-slate-950/60">
+                  <span className="text-slate-600 dark:text-slate-400">
+                    Состояние ({item.stativeMeaning}):
+                  </span>
+                  <p className="mt-0.5 font-medium text-emerald-700 dark:text-emerald-300">
+                    {item.stativeExample}
+                  </p>
                 </div>
-                <div className="rounded-lg bg-slate-950/60 p-2.5 text-xs">
-                  <span className="text-slate-400">Действие ({item.actionMeaning}):</span>
-                  <p className="mt-0.5 font-medium text-amber-300">{item.actionExample}</p>
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs dark:border-transparent dark:bg-slate-950/60">
+                  <span className="text-slate-600 dark:text-slate-400">
+                    Действие ({item.actionMeaning}):
+                  </span>
+                  <p className="mt-0.5 font-medium text-amber-700 dark:text-amber-300">
+                    {item.actionExample}
+                  </p>
                 </div>
               </div>
             ))}
