@@ -158,7 +158,7 @@ export function WritingView() {
   };
 
   const handleCopyBatchPrompt = async () => {
-    const targets = entries.filter((e) =>
+    const targets = visibleEntries.filter((e) =>
       selectedIds.length > 0 ? selectedIds.includes(e.id) : e.status === 'unreviewed'
     );
     if (targets.length === 0) {

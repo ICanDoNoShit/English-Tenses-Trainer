@@ -11,7 +11,72 @@ import {
   saveQuestions,
   saveSrsRecord,
 } from './db';
-import { loadGroqKeys, loadSettings, saveGroqKeys, saveSettings } from './settingsService';
+import {
+  DEFAULT_SETTINGS,
+  loadGroqKeys,
+  loadSettings,
+  saveGroqKeys,
+  saveSettings,
+} from './settingsService';
+
+function sanitizeImportedSettings(raw: Partial<AppSettings>): AppSettings {
+  return {
+    theme: raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : DEFAULT_SETTINGS.theme,
+    groqModel:
+      typeof raw.groqModel === 'string' && raw.groqModel.trim().length > 0
+        ? raw.groqModel
+        : DEFAULT_SETTINGS.groqModel,
+    customGroqModel:
+      typeof raw.customGroqModel === 'string'
+        ? raw.customGroqModel
+        : DEFAULT_SETTINGS.customGroqModel,
+    completedStepIds: Array.isArray(raw.completedStepIds)
+      ? raw.completedStepIds.filter((id): id is string => typeof id === 'string')
+      : [],
+    topicStats:
+      raw.topicStats && typeof raw.topicStats === 'object' && !Array.isArray(raw.topicStats)
+        ? (raw.topicStats as AppSettings['topicStats'])
+        : {},
+    modeStats:
+      raw.modeStats && typeof raw.modeStats === 'object' && !Array.isArray(raw.modeStats)
+        ? (raw.modeStats as AppSettings['modeStats'])
+        : {},
+    sessionHistory: Array.isArray(raw.sessionHistory)
+      ? raw.sessionHistory.filter(
+          (entry) =>
+            entry &&
+            typeof entry === 'object' &&
+            typeof entry.id === 'string' &&
+            typeof entry.title === 'string' &&
+            typeof entry.accuracy === 'number' &&
+            Number.isFinite(entry.accuracy)
+        )
+      : [],
+    stepMastery:
+      raw.stepMastery && typeof raw.stepMastery === 'object' && !Array.isArray(raw.stepMastery)
+        ? (raw.stepMastery as AppSettings['stepMastery'])
+        : {},
+    xp: typeof raw.xp === 'number' && Number.isFinite(raw.xp) && raw.xp >= 0 ? raw.xp : 0,
+    lastKeyIndex:
+      typeof raw.lastKeyIndex === 'number' &&
+      Number.isFinite(raw.lastKeyIndex) &&
+      raw.lastKeyIndex >= 0
+        ? raw.lastKeyIndex
+        : 0,
+    streakDays:
+      typeof raw.streakDays === 'number' && Number.isFinite(raw.streakDays) && raw.streakDays >= 0
+        ? raw.streakDays
+        : 0,
+    bestStreakDays:
+      typeof raw.bestStreakDays === 'number' &&
+      Number.isFinite(raw.bestStreakDays) &&
+      raw.bestStreakDays >= 0
+        ? raw.bestStreakDays
+        : undefined,
+    lastPracticeDate:
+      typeof raw.lastPracticeDate === 'string' ? raw.lastPracticeDate : undefined,
+  };
+}
 
 export interface FullBackupPayload {
   backupVersion: 1;
@@ -183,7 +248,7 @@ export async function importFullBackup(rawJson: string): Promise<{
   }
 
   if (parsed.settings) {
-    saveSettings(parsed.settings);
+    saveSettings(sanitizeImportedSettings(parsed.settings));
   }
   if (Array.isArray(parsed.groqKeys) && parsed.groqKeys.length > 0) {
     const validKeys = parsed.groqKeys.filter((rawKey): rawKey is GroqKeyRecord => {

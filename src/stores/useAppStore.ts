@@ -525,12 +525,57 @@ export const useAppStore = create<AppState>((set, get) => ({
   removeQuestionFromSession: (questionId) => {
     const s = get().session;
     if (!s) return;
+    const removedIdx = s.questions.findIndex((q) => q.id === questionId);
     const nextQuestions = s.questions.filter((q) => q.id !== questionId);
+
+    if (nextQuestions.length === 0) {
+      if (s.answeredCount === 0) {
+        get().endSession();
+      } else {
+        set({
+          session: {
+            ...s,
+            questions: [],
+            currentIndex: 0,
+            lessonPhase: 'summary',
+          },
+        });
+      }
+      return;
+    }
+
+    const shiftedIndex =
+      removedIdx !== -1 && removedIdx < s.currentIndex ? s.currentIndex - 1 : s.currentIndex;
+
+    if (s.infiniteMode && shiftedIndex >= nextQuestions.length) {
+      set({
+        session: {
+          ...s,
+          runId: createRunId(),
+          questions: nextQuestions,
+          currentIndex: 0,
+        },
+      });
+      return;
+    }
+
+    if (!s.infiniteMode && shiftedIndex >= nextQuestions.length) {
+      set({
+        session: {
+          ...s,
+          questions: nextQuestions,
+          currentIndex: nextQuestions.length,
+          lessonPhase: 'summary',
+        },
+      });
+      return;
+    }
+
     set({
       session: {
         ...s,
         questions: nextQuestions,
-        currentIndex: Math.min(s.currentIndex, nextQuestions.length),
+        currentIndex: shiftedIndex,
       },
     });
   },

@@ -262,6 +262,7 @@ export function ArticlesView() {
         }
       } else if (e.key === 'Enter' || e.key === ' ') {
         if (tag === 'BUTTON' || tag === 'A') return;
+        if (e.key === ' ' && cheatSheetOpen) return;
         e.preventDefault();
         handleNext();
       }

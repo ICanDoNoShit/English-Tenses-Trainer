@@ -814,9 +814,9 @@ export function PracticeView() {
             onClick={async () => {
               await deleteQuestionById(currentQuestion.id);
               await deleteSrsRecord(currentQuestion.id);
+              resetLocalQuestionState();
               removeQuestionFromSession(currentQuestion.id);
               await refreshCounts();
-              goNextQuestion();
             }}
             title="Удалить битый/неподходящий вопрос из базы"
             className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-500 hover:border-rose-500 hover:text-rose-500 dark:border-slate-700 dark:text-slate-400"
