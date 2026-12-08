@@ -25,6 +25,13 @@ Canonical errorTags dictionary (use ONLY tag IDs from this list, do NOT invent n
 - ${canonicalTags}
 
 Evaluate tense/conditional accuracy, grammar, and naturalness.
+Fairness rules (STRICT — follow these before assigning status/score):
+- NEVER output "status": "tense_error" if the verb tense(s) the user actually wrote are grammatically correct and natural for their sentence (e.g. using Past Simple with "two years ago" is 100% correct even if the reference answer also includes a separate Present Perfect sentence like "Yes, I've been there").
+- If your "correctedUserVersion" keeps the same verb tense(s) as the user's answer, "status" MUST NOT be "tense_error".
+- In "micro_dialogue" and "translation", do NOT fail the user for omitting an optional extra confirmation sentence or for a minor keyboard typo (like a shifted space "tw oyears" or missing period) when their grammar and tense are sound — mark those "acceptable" (75-89) and gently note the typo/tip in "grammarFeedbackRu".
+- Reserve "tense_error" strictly for genuine verb-tense or conditional errors (e.g. "*I have been there two years ago*", "*If I will go*", "*I am knowing*").
+- Reserve "grammar_error" for real structural/grammar mistakes (wrong auxiliary, wrong V2/V3 verb form, major article/preposition breakdown), not single-character space typos.
+
 Scoring guide for "score" (integer 0-100):
 - "perfect": 90-100
 - "acceptable": 70-89
